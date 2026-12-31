@@ -113,35 +113,60 @@ const relacoes=[
 // Vídeos indicados: só links para o YouTube, sem cópia de áudio ou letra. Cada linha é [tema, título, id do vídeo].
 const midias=[
  ['Orixás',[
-  ['Oxum','Deusa do Ouro e do Amor','qUSRlVJmhnw'],
-  ['Iemanjá','Rainha do Mar','N-d-VmC3UIo'],
-  ['Xangô','Oito pontos de Xangô','6AzEXYQvCxo'],
-  ['Iansã','Ela é Oyá','LGiqxlN9LDM'],
-  ['Ogum','Coletânea de Ogum','XAzEY7A8B_I'],
-  ['Oxóssi','O Rei das Matas','Fm9cbGw39jk'],
-  ['Oxalá','Trinta pontos de Oxalá','kmZH3K75-6Q'],
-  ['Nanã','Reza a Nanã e Cordeiro de Nanã','W5IPrAZAs-k'],
-  ['Oxumarê','O arco-íris','3XLjDBLUE5w'],
-  ['Obaluaiê','Obaluaê · Caboclo Treme Terra','9DBks01s24E'],
-  ['Ossaim','Ossain e as ervas','2DloK1GyErA']
+  ['Oxum','Deusa do Ouro e do Amor','qUSRlVJmhnw','Sandro Luiz'],
+  ['Iemanjá','Rainha do Mar','N-d-VmC3UIo','Batuque de Umbanda'],
+  ['Xangô','Oito pontos de Xangô','6AzEXYQvCxo','Luan Pureza'],
+  ['Iansã','Ela é Oyá','LGiqxlN9LDM','Sandro Luiz'],
+  ['Ogum','Coletânea de Ogum','XAzEY7A8B_I','Academia de Umbanda'],
+  ['Oxóssi','O Rei das Matas','Fm9cbGw39jk','Sandro Luiz'],
+  ['Oxalá','Trinta pontos de Oxalá','kmZH3K75-6Q','Terreiro Caminho da Luz'],
+  ['Nanã','Reza a Nanã e Cordeiro de Nanã','W5IPrAZAs-k','Essência de Umbanda'],
+  ['Oxumarê','O arco-íris','3XLjDBLUE5w','Raízes de Umbanda - Sandro Mattos'],
+  ['Obaluaiê','Obaluaê · Caboclo Treme Terra','9DBks01s24E','Essência de Umbanda'],
+  ['Ossaim','Ossain e as ervas','2DloK1GyErA','Pontos de Umbanda']
  ]],
  ['Linhas e entidades',[
-  ['Exus','Exu, a luz do meu caminho','IMg4xihC_54'],
-  ['Pombagiras','Maria Padilha','wIG0n8okOdA'],
-  ['Pretos-Velhos','Pontos de Pretos-Velhos','Y6ZPVOhm9Wk'],
-  ['Caboclos','Pontos de Caboclo com letra','QU0RkLsVUTA'],
-  ['Erês','Cosme e Damião, Erês e Ibejis','_iKaSktzUD4'],
-  ['Boiadeiros','Dezoito pontos de Boiadeiros','8y3wjY5vJaI'],
-  ['Marinheiros','Linha de Marinheiro','qUQUh8kLTUc'],
-  ['Baianos','Baianos na Umbanda Sagrada','5Gr24hKUVGk'],
-  ['Ciganos','Povo Cigano','AB9UP88_fks'],
-  ['Malandros','Roda de Malandro','Dut86s8eJLM']
+  ['Exus','Exu, a luz do meu caminho','IMg4xihC_54','Sandro Luiz'],
+  ['Pombagiras','Maria Padilha','wIG0n8okOdA','Radio Toques de Axé'],
+  ['Pretos-Velhos','Pontos de Pretos-Velhos','Y6ZPVOhm9Wk','Mago negro -- Umbanda --'],
+  ['Caboclos','Pontos de Caboclo com letra','QU0RkLsVUTA','Autor Ebomi'],
+  ['Erês','Cosme e Damião, Erês e Ibejis','_iKaSktzUD4','Salve Ponto - Pontos raros da Umbanda'],
+  ['Boiadeiros','Dezoito pontos de Boiadeiros','8y3wjY5vJaI','Radio Toques de Axé'],
+  ['Marinheiros','Linha de Marinheiro','qUQUh8kLTUc','Radio Toques de Axé'],
+  ['Baianos','Baianos na Umbanda Sagrada','5Gr24hKUVGk','Bàbá Diego - Ìjo Ogbéyèkú'],
+  ['Ciganos','Povo Cigano','AB9UP88_fks','Arcano 19'],
+  ['Malandros','Roda de Malandro','Dut86s8eJLM','Juliana D Passos']
  ]],
  ['Gira',[
-  ['Abertura','Abertura da gira','vvjJhNyGvbU'],
-  ['Encerramento','Abertura e encerramento nas sete linhas','NiWSuXTnLck']
+  ['Abertura','Abertura da gira','vvjJhNyGvbU','Eu na Umbanda Cria de oxumarê'],
+  ['Encerramento','Abertura e encerramento nas sete linhas','NiWSuXTnLck','Umbanda da Caridade']
+ ]],
+ ['Cantos e toques',[
+  ['Tambor de Mina','Casa de Nagô, São Luís','U0DOzLEjxLI','Centro Cultural Vale Maranhão','tradicao-tambor-de-mina'],
+  ['Tambor de Mina','Tambor de Mina, com Pai Euclides','8zmne_UfBjk','Centro Cultural Vale Maranhão','tradicao-tambor-de-mina'],
+  ['Encantados','Família da Turquia e Caboclo João Guará','WPiRHXUWxbo','Ilê Ashé Ogum Sogbô','encantados'],
+  ['Voduns','Cantiga para Gbecem','2OTv49QSTkU','Mestres Navegantes','voduns'],
+  ['Voduns','Toques para o vodum Dã','YefrmdcS1xg','Couraça','voduns'],
+  ['Nação Ketu','Cantando para Oxalá','Z4o41ov5C48','Acervo Origens','nacao-ketu'],
+  ['Nação Ketu','Cantigas para Oxum','bf5H5ksCq74','Mestres Navegantes','nacao-ketu'],
+  ['Nação Angola','Oficina Tocando Ngoma','8Doq6F2vh_U','Terreiro Tumba Junsara','nacao-angola'],
+  ['Xangô do Nordeste','Toada para Oxum','GLP8DM9IStI','Sítio de Pai Adão','tradicao-xango-do-nordeste'],
+  ['Batuque','Homenagem aos Orixás, no palco','46fhd58jU7c','Orquestra Villa-Lobos','tradicao-batuque'],
+  ['Jurema Sagrada','Mestre Carlos','fHoCNYRMOn4','Ponto de jurema','tradicao-jurema-sagrada'],
+  ['Jurema Sagrada','Malunguinho, em show','WBcotrD4a8E','Grupo Bongar','tradicao-jurema-sagrada'],
+  ['Catimbó','Cobra Coral, em show','21vGnis__wU','Alessandra Leão','tradicao-catimbo'],
+  ['Omolocô','Hino da Nação Omoloko','uC2gmDCAQPQ','Omoloko Ceará','tradicao-omoloco'],
+  ['Almas e Angola','Hino de Almas e Angola','y5Jwitd59cA','Ogãs de Floripa','umbanda-almas-e-angola']
+ ]],
+ ['Para ver e entender',[
+  ['Encantados','A Ilha de Dom Sebastião','bC0rRaHWTrA','Câmara dos Deputados','encantados'],
+  ['Pajelança','Pena e Maracá: a Encantaria do Fundo','Cman1gaUTn4','Sauá Filmes','tradicao-pajelanca'],
+  ['Terecô','Janaína, filha de Bita do Barão, explica o Terecô','cHsXy9V0gtQ','Canal GNT','tradicao-tereco'],
+  ['Nação Angola','Bate Folha: identidade ancestral','hcFehT8Lh6c','Terreiro Bate Folha','nacao-angola'],
+  ['Nação Ijexá','Nação Ijexá, documentário','7a036vUVKhU','Núcleo de Estudos Afro-Baianos e Indígenas (UESC)','nacao-ijexa'],
+  ['Quimbanda','Mãe Ieda do Ogum explica a Quimbanda','CtCM1nbQPRk','Cassia Martins','tradicao-quimbanda']
  ]]
-].flatMap(([grupo,videos])=>videos.map(([tema,titulo,youtube])=>({tema,titulo,youtube,grupo,tradicao:'tradicao-umbanda'})))
+].flatMap(([grupo,videos])=>videos.map(([tema,titulo,youtube,canal,tradicao='tradicao-umbanda'])=>({tema,titulo,youtube,canal,grupo,tradicao})))
 
 function filtrar({tipo,regiao='',matriz=''},lista=registros){
  return lista.filter(r=>r.situacao!=='rascunho'&&r.tipo===tipo&&(!regiao||r.regioes[regiao])&&(!matriz||r.matrizes[matriz]))

@@ -48,7 +48,7 @@ html:has(.withYT){scroll-padding-top:250px}
 #picks .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:8px;margin-top:12px;max-height:54dvh;overflow:auto}
 .pick,.pick a{display:flex;align-items:center;gap:10px}.pick{background:#1e201c;border-radius:9px;padding:10px}
 .pick a{flex:1;text-decoration:none;color:inherit;font-weight:bold;line-height:1.35;overflow-wrap:anywhere}
-.pick small{display:block;color:#ffca24;margin-bottom:4px;font-size:11px}
+.pick small{display:block;color:#ffca24;margin-bottom:4px;font-size:11px}.pick .channel{color:#c9c7b8;margin:4px 0 0;font-weight:normal}
 .pick .print,.playBadge{width:50px;height:54px;flex:none;border-radius:5px;background-size:204% 204%}
 .playBadge{display:grid;place-items:center;color:#fff6d8;background:repeating-radial-gradient(circle,#242720 0 3px,#393932 4px 5px);border-bottom:3px solid #29b56b}
 .pick button{border:none;font-size:23px;padding:6px;min-width:40px}
@@ -873,39 +873,47 @@ function ytPanel(){
 }
 
 const picks=Catalogo.midias
-let pickFilter='Todos',pickSearch='',pickStars=new Set()
+const pickHomes=[...new Map(picks.map(p=>[p.tradicao,p.tradicao==='tradicao-umbanda'?'Umbanda':p.tema]))]
+let pickFilter='Todos',pickHome='',pickSearch='',pickStars=new Set()
 try{pickStars=new Set(JSON.parse(localStorage.axePickStars||'[]'))}catch{}
 function catalog(){
  const area=$('#picks')
- area.innerHTML='<small>Seleção do guia · Umbanda</small><h3>Pontos para conhecer</h3><p>Os vídeos abrem no YouTube em outra aba. A estrela guarda o link neste navegador.</p><input type="search" aria-label="Pesquisar no catálogo" placeholder="Busque por nome ou título"><div class="tools"></div><small role="status"></small><div class="cards"></div><div class="warn"></div>'
- const field=area.querySelector('input'),filters=area.querySelector('.tools'),cards=area.querySelector('.cards')
+ area.innerHTML='<small>Seleção do guia</small><h3>Pontos para conhecer</h3><p>Os vídeos abrem no YouTube em outra aba. A estrela guarda o link neste navegador.</p><input type="search" aria-label="Pesquisar no catálogo" placeholder="Nome, título ou canal"><div class="filters"><label style="grid-column:1/-1">Tradição<select></select></label></div><div class="tools"></div><small role="status"></small><div class="cards"></div><div class="warn"></div>'
+ const field=area.querySelector('input'),filters=area.querySelector('.tools'),cards=area.querySelector('.cards'),home=area.querySelector('select')
  field.value=pickSearch
+ home.append(new Option('Todas',''),...pickHomes.map(([id,name])=>new Option(name,id)));home.value=pickHome
+ const inGroup=p=>pickFilter==='Favoritos'?pickStars.has(p.youtube):pickFilter==='Todos'||pickFilter===p.grupo
+ const inHome=p=>!pickHome||pickHome===p.tradicao
  const clean=x=>norm(x).replace(/[^a-z0-9]/g,'')
  function draw(){
  cards.replaceChildren()
- for(const {tema:theme,titulo:title,youtube:id,grupo:group} of picks){
- if(pickFilter==='Favoritos'?!pickStars.has(id):pickFilter!=='Todos'&&pickFilter!==group)continue
- if(!clean(theme+title).includes(clean(pickSearch)))continue
+ for(const pick of picks){
+ const {tema:theme,titulo:title,youtube:id,canal:channel}=pick
+ if(!inGroup(pick)||!inHome(pick))continue
+ if(!clean(theme+title+channel).includes(clean(pickSearch)))continue
  const row=document.createElement('div');row.className='pick'
  const link=document.createElement('a');link.href='https://www.youtube.com/watch?v='+id;link.target='_blank';link.rel='noopener noreferrer'
  const artist=orixas.findIndex(o=>o[0]===theme)
  if(artist>=0)link.innerHTML=picture(artist)
  else link.innerHTML='<span class="playBadge" aria-hidden="true">▶</span>'
- const text=document.createElement('span'),head=document.createElement('small')
- head.textContent=theme+' ↗';text.append(head,title);link.append(text);row.append(link)
+ const text=document.createElement('span'),head=document.createElement('small'),by=document.createElement('small')
+ head.textContent=theme+' ↗';by.className='channel';by.textContent='Canal ou artista: '+channel;text.append(head,title,by);link.append(text);row.append(link)
  const star=btn(row,pickStars.has(id)?'★':'☆',()=>{
  if(pickStars.has(id))pickStars.delete(id);else pickStars.add(id)
  try{localStorage.axePickStars=JSON.stringify([...pickStars])}catch{area.querySelector('.warn').textContent='Favoritos disponíveis só nesta sessão.'}
  draw()
  })
- star.setAttribute('aria-label','Favoritar '+theme);star.setAttribute('aria-pressed',pickStars.has(id))
+ star.setAttribute('aria-label','Favoritar '+theme+': '+title);star.setAttribute('aria-pressed',pickStars.has(id))
  cards.append(row)
  }
  const count=cards.childElementCount
  area.querySelector('[role=status]').textContent=count?count+(count===1?' vídeo':' vídeos'):'Nenhum vídeo nesta seleção.'
  for(const b of filters.children)b.setAttribute('aria-pressed',b.textContent===pickFilter)
  }
- for(const f of ['Todos','Orixás','Linhas e entidades','Gira','Favoritos'])btn(filters,f,()=>{pickFilter=f;draw()})
+ // Se a combinação não tem vídeo, vale a última escolha da pessoa e a outra volta ao início.
+ const empty=()=>pickFilter!=='Favoritos'&&!picks.some(p=>inGroup(p)&&inHome(p))
+ for(const f of ['Todos',...new Set(picks.map(p=>p.grupo)),'Favoritos'])btn(filters,f,()=>{pickFilter=f;if(empty())home.value=pickHome='';draw()})
+ home.onchange=()=>{pickHome=home.value;if(empty())pickFilter='Todos';draw()}
  field.oninput=()=>{pickSearch=field.value;draw()}
  draw()
 }
