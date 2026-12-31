@@ -54,6 +54,7 @@ html:has(.withYT){scroll-padding-top:250px}
 .pick button{border:none;font-size:23px;padding:6px;min-width:40px}
 #picks .tools button{padding:8px;font-size:13px}
  .tabs{flex-wrap:wrap}.tabs button{font-size:clamp(11px,3vw,16px)}.emblem{display:block;width:100%;max-height:260px;background:#1e201c}.tile.entity{font-size:23px;overflow-wrap:anywhere}.tile.entity .emblem{width:72px}.gallery .tile.entity .emblem{width:100%}#book .ename{font-size:clamp(35px,9vw,51px)}#listen button{margin:6px 6px 0 0;color:var(--ink);white-space:normal}.part a{overflow-wrap:anywhere}@media(max-width:360px){.tabs button{font-size:10.5px}}
+.guardArt{display:block;width:100%;height:auto}.guardLink{grid-column:1/-1;display:flex;align-items:center;text-align:left;width:100%;padding:0;overflow:hidden;background:#261817;border:1px solid #73372c;margin:12px 0;white-space:normal}.guardLink svg{flex:none;width:38%;min-height:104px;background:#180f10}.guardLink span{font:800 clamp(21px,4vw,30px)/1.05 BC;padding:12px}.guardLink small,#book .guardLink small{display:block;font:700 10px/1.3 DM,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#ffbd80;margin-bottom:6px}.withYT #book .jump,.withYT #book .part h3{scroll-margin-top:82px}
 </style><header><b>Guia afro-brasileiro</b><a href="#sobre">Sobre o guia</a></header><section><div><h1>Raízes<br><span>do Axé</span></h1><p>Religiões de matriz africana no Brasil</p></div></section><nav><button><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/></svg>Estudar</button><button><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3H19V18H12L7 22V18H3V3Z M9 9A3 3 0 1 1 13 12L12 13M12 15h.1"/></svg>Quiz</button><button><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5H21V21H3Z M7 3V7M17 3V7M3 10H21M8 15H11"/></svg>Agenda</button><button><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M18 12V21H3V5H11M8 16L9 12L19 2L22 5L12 15Z"/></svg>Diário</button><button><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 4H21V17H10L4 21V17H3Z M7 9H17 M7 12H14"/></svg>Sugestões</button><button><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 17V5L21 2V14M8 9L21 6"/><ellipse cx="5" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="15" rx="3" ry="2.5"/></svg>Pontos</button></nav><aside id=notice hidden>Armazenamento indisponível. Os registros desta sessão serão perdidos ao fechar.</aside><main></main>
 <footer id=sobre><b>Sobre o guia</b><p>Este guia introdutório apresenta algumas tradições afro-brasileiras. Os lugares citados são referências históricas e culturais. Cada casa tem seus próprios ensinamentos. Ao visitar, confirme as atividades abertas e peça permissão antes de gravar ou fotografar.</p><a href="https://educapes.capes.gov.br/bitstream/capes/1132889/2/Recurso%20did%C3%A1tico-%20Cartilha-%20Ros%C3%A3ngela.pdf#page=13">Leitura de apoio · eduCAPES ↗</a></footer>
 <script>
@@ -230,13 +231,56 @@ const entities=[
 'Em que parte do guia você procuraria Zé Pilintra? A dúvida entre a página dos Malandros e a dos Baianos já ensina algo sobre a maneira como as linhas se encontram na Umbanda.',
 ['Um nome em mais de uma gira',6,'A pesquisa de Gesliane Chaves retoma relatos em que Zé Pilintra se apresenta como baiano e como malandro. O nome aparece ligado a giras de diferentes grupos, inclusive de Boiadeiros e Marinheiros.','Quem procura uma classificação única pode imaginar uma contradição. Vale olhar para a ocasião do encontro. Qual gira estava acontecendo? Como a entidade se apresentou e como foi recebida?'],
 ['Como registrar uma história',6,'Imagine duas anotações feitas depois de visitas a casas diferentes. Uma pessoa ouviu o nome de Zé Pilintra durante uma gira de Baianos. Outra o encontrou entre Malandros. Ambas registraram uma experiência situada.','Ao guardar uma lembrança no diário, anote o contexto e diferencie o que você ouviu diretamente daquilo que interpretou depois. Preserve a privacidade dos presentes e deixe de fora qualquer informação reservada.']]]
+const guardIndex=entities.length,entityOrder=[10,3,0,1,2,4,5,6,7,8,9]
+const guardName='Sr. Tranca Ruas das Almas',guardId='tranca-ruas-das-almas'
+const guardHash='#entidade-'+guardId
+const grifos='https://www.paimaneco.org.br/sitenovo/wp-content/uploads/2017/12/livro_grifos_do_passado.pdf#page='
+entitySources.push('https://umbandasagrada.org/guardioes-da-casa',grifos+168,grifos+163,'https://repositorio.unipampa.edu.br/server/api/core/bitstreams/ea6c7302-eb04-436a-8f8b-534854f7b25f/content#page=45',grifos+161)
+entityLabels.push('Umbanda Sagrada · Guardiões da Casa','Terreiro Pai Maneco · Grifos do Passado, a visita ao terreiro','Terreiro Pai Maneco · Grifos do Passado, o relato da pemba','Unipampa · Centro de Umbanda em São Borja, quadro 5','Terreiro Pai Maneco · Grifos do Passado, a gira com Pai Luiz')
+entities[3].push(['Quem guarda a entrada?',12,'Em Grifos do Passado, uma visita começa diante de uma pequena construção junto à entrada. O anfitrião explica que ali fica a tronqueira, lugar de proteção espiritual da casa. Ele distingue o trabalho do guardião naquele ponto e a responsabilidade do Sr. Tranca Ruas das Almas no conjunto do terreiro.','O exemplo mostra por que vale perguntar a quem se atribui cada tarefa. Duas menções a Tranca Ruas, mesmo na fala de uma única pessoa, podem se referir a funções distintas.'])
+entities.push([guardName,guardId,'Exus · Guardiões','#ffae82','',
+'Um visitante pede para conhecer o terreiro num dia sem gira. Antes de chegar ao salão, já tem uma pergunta. Para que serve aquela pequena construção junto à entrada? É por essa porta que vamos conhecer o Sr. Tranca Ruas das Almas.',
+['A primeira pergunta do visitante',12,
+'No livro Grifos do Passado, publicado pelo Terreiro Pai Maneco, o anfitrião apresenta ao amigo a tronqueira. É o lugar a que a casa atribui a guarda espiritual de sua entrada. Ali, o visitante vê uma imagem de Tranca Ruas ao lado de outra, de Maria Padilha.',
+'O anfitrião fala primeiro de um falangeiro de Tranca Ruas. Depois menciona o Sr. Tranca Ruas das Almas, a quem atribui a chefia da quimbanda naquele terreiro. A distinção passa quase despercebida se a gente lê depressa.',
+'Na conversa, o primeiro nome aparece ligado à guarda de um lugar específico. O segundo surge quando o assunto é a responsabilidade pela segurança espiritual da casa. É assim que o próprio narrador apresenta a organização de seu terreiro.'],
+['O que significa trancar um caminho?',11,
+'Na página Guardiões da Casa, o templo Umbanda Sagrada atribui ao Sr. Tranca-Ruas das Almas tanto a abertura quanto o fechamento de caminhos. Lidas juntas, as duas ações dão outra dimensão ao nome.',
+'Imagine a porta de uma casa no fim do dia. Alguém gira a chave para receber uma pessoa que chegou. Mais tarde, a mesma mão gira a chave para que todos possam descansar. A proteção está na capacidade de reconhecer o momento de cada gesto.',
+'Essa é a imagem que escolhemos para a ilustração do guia. A porta entreaberta é uma interpretação artística. A explicação religiosa da casa inclui também a preservação do axé e o cuidado com o andamento dos trabalhos.'],
+['Uma história contada pelo templo',11,
+'Na narrativa espiritual publicada por Umbanda Sagrada, a história começa na família de um comerciante da Galícia. Um jovem deixa a família e parte para a guerra. A experiência das batalhas o faz duvidar da causa que escolheu defender.',
+'Durante a busca organizada por sua família, ele conhece a filha de um mercador. Quando decide deixar a ordem a que pertencia para construir uma vida com ela, enfrenta uma traição. A jovem é morta. Tomado pela dor, ele se vinga e acaba condenado.',
+'Perto da morte, pede uma medalha de São Jorge. Na continuação do relato, é acolhido no mundo espiritual e recebe a tarefa de auxiliar outras pessoas. Um homem que usou a força para se vingar passa a responder pela proteção de caminhos.',
+'Esta versão pertence à memória religiosa do templo. As fontes aqui reunidas não comprovam os episódios como biografia histórica nem estabelecem uma única vida anterior para todas as casas que cultuam o Sr. Tranca Ruas das Almas.'],
+['A gira de Pai Luiz de Ogum',15,
+'Em outra passagem de Grifos do Passado, a cena se desloca da entrada para o trabalho coletivo. Naquela noite, o narrador chama o Sr. Tranca Ruas das Almas. Segundo seu testemunho, a entidade se manifesta por intermédio de Pai Luiz de Ogum, o sacerdote que o havia preparado para assumir suas próprias responsabilidades religiosas.',
+'José Maria, médium da corrente, aproxima-se com uma queixa de dor nas costas. O que fica na memória de um visitante é a surpresa de ver Pai Luiz, de porte franzino, carregar José Maria pelo terreiro.',
+'A conversa depois da gira reúne dois olhares. O visitante quer entender como aquilo foi possível. O anfitrião recorre à sua compreensão da participação espiritual dos médiuns. O livro preserva tanto o espanto de quem assistiu quanto a explicação de quem conduzia o trabalho.'],
+['A pemba vermelha',13,
+'Na mesma conversa, o narrador conta uma lembrança que ainda o fazia rir. Desta vez, segundo ele, era o próprio narrador quem estava incorporado com o Sr. Tranca Ruas das Almas.',
+'Um consulente havia oferecido uma cigarrilha. A entidade pediu ajuda para acendê-la. O cambono, auxiliar que acompanhava o atendimento, entendeu outra coisa e lhe entregou uma pemba vermelha, uma espécie de giz ritual.',
+'No relato, para surpresa dos presentes, o Sr. Tranca Ruas das Almas usou a própria pemba para acender a cigarrilha. A graça da história está no contraste entre a distração do auxiliar e a naturalidade com que o guardião teria resolvido o engano. É uma lembrança narrada por um participante da gira.'],
+['Rua, Ruas e das Almas',14,
+'Em São Borja, no Rio Grande do Sul, um levantamento da Unipampa registra o Centro de Umbanda Pai José de Aruanda e Tranca Rua das Almas. Ali, Rua aparece no singular. No livro do Terreiro Pai Maneco aparece Tranca Ruas das Almas. Na apresentação dos guardiões de Umbanda Sagrada, o título usa Tranca-Ruas das Almas.',
+'Essas grafias ajudam a localizar documentos. Sozinhas, elas não permitem concluir se duas comunidades entendem da mesma maneira a identidade da entidade, a falange ou a expressão “das Almas”.',
+'Se houver uma conversa aberta para visitantes, uma boa pergunta é “Como o Sr. Tranca Ruas das Almas passou a fazer parte da história desta casa?”. A resposta talvez comece com a lembrança de uma gira, o nome de um dirigente ou a história da própria fundação.']])
+function guardArt(){
+ return '<svg class="guardArt" role="img" aria-label="Porta iluminada entre grades de ferro, com caminhos vermelhos sob um céu estrelado" viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="280" fill="#180f10"/><circle cx="300" cy="188" r="172" fill="#91261d"/><circle cx="300" cy="188" r="149" fill="#db4826"/><circle cx="300" cy="188" r="113" fill="#ffb744"/>'+Array.from({length:17},(_,i)=>'<path d="M0 '+(57+i*8)+'h600" stroke="#180f10" stroke-width="'+(i%3+1)+'" opacity=".44"/>').join('')+'<path d="M0 180H600V280H0Z" fill="#100f0e"/><path d="M289 184L45 280H157L305 189L470 280H582L315 184Z" fill="#b33422"/><path d="M286 191L92 280M313 191L538 280" stroke="#ffb744" stroke-width="3"/><path d="M222 189V99A78 78 0 0 1 378 99V189Z" fill="#100f0e"/><path d="M240 185V101A60 60 0 0 1 360 101V185L330 189H260Z" fill="#ffdf90"/><path d="M240 185V101Q240 52 283 43L322 71V209Z" fill="#571b18" stroke="#160e0e" stroke-width="6"/><circle cx="304" cy="137" r="5" fill="#ffd06a"/>'+[0,1].map(k=>'<g transform="'+(k?'translate(600 0) scale(-1 1)':'translate(0 0)')+'"><path d="M0 122L224 79M0 160H224" stroke="#100f0e" stroke-width="10"/>'+Array.from({length:8},(_,i)=>'<path transform="translate('+(10+i*29)+' '+(114-i*6)+')" d="M-5 100V0H-10L0 -22L10 0H5V100Z" fill="#100f0e"/>').join('')+'<path d="M86 25L89 37L100 40L89 43L86 55L83 43L72 40L83 37Z" fill="#ffd682"/></g>').join('')+'</svg>'
+}
+function guardButton(el){
+ const b=btn(el,'',()=>location.hash=guardHash);b.className='guardLink'
+ b.innerHTML=guardArt()+'<span><small>Exus · Leitura em destaque</small>'+guardName+' →</span>'
+ return b
+}
+
 const startEntities=data.length
-data.push(...entities.map(e=>[e[0],'Entidades',e.slice(2).flat().join(' ')+' '+e[0].replaceAll('-',' ')]))
+data.push(...entities.map(e=>[e[0],'Entidades',e.slice(2).flat().join(' ')+' '+e[0].replaceAll('-',' ')+(e[1]===guardId?' senhor tranca ruas das almas seu tranca ruas das almas exu tranca ruas das almas':'')]))
 function emblem(i){
  const [name,,,color,path]=entities[i]
  return '<svg class="emblem" aria-hidden="true" viewBox="0 0 120 110" style="color:'+color+'"><rect width="120" height="110" fill="currentColor"/><circle cx="60" cy="55" r="49" fill="#191915"/><circle cx="60" cy="55" r="45" stroke="currentColor" fill="none" stroke-dasharray="1 3"/><path d="'+path+'" stroke="currentColor" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>'
 }
-function entityTile(i,list){
+function entityTile(i,list){if(i===guardIndex){guardButton(list);return}
  const [name,id,theme]=entities[i],b=btn(list,'',()=>location.hash='entidade-'+id)
  b.className='tile entity';b.innerHTML=emblem(i)+'<span><small>'+theme+'</small>'+name+'</span>'
 }
@@ -244,19 +288,29 @@ function entityBook(i){
  const [name,id,theme,color,path,lead,...parts]=entities[i]
  if(personal){recent=name;try{localStorage.axeLast=name}catch{}quickLinks()}
  book.style.setProperty('--ink',color)
- book.innerHTML='<div class="bar"><small>Entidades · '+String(i+1).padStart(2,'0')+' / 10</small><button id="exitBook">Fechar ×</button></div>'+emblem(i)+'<div class="reading"><small>Umbanda · '+theme+'</small><h2 id="profile" class="ename">'+name+'</h2><p>'+lead+'</p><p class="note">As linhas e os nomes variam entre casas. As ilustrações são criações gráficas do guia.</p><div id="actions"></div><div id="listen"></div></div>'
+ book.innerHTML='<div class="bar"><small>Entidades · '+String(entityOrder.indexOf(i)+1).padStart(2,'0')+' / 11</small><button id="exitBook">Fechar ×</button></div>'+(i===guardIndex?guardArt():emblem(i))+'<div class="reading"><small>Umbanda · '+theme+'</small><h2 id="profile" class="ename">'+name+'</h2><p>'+lead+'</p><p class="note">As linhas e os nomes variam entre casas. As ilustrações são criações gráficas do guia.</p><div id="actions"></div><div id="listen"></div></div>'
  $('#exitBook').onclick=dismiss
  const label=()=>db[0].includes(name)?'Remover dos salvos':'Salvar'
  const fav=btn($('#actions'),label(),()=>{db[0]=db[0].includes(name)?db[0].filter(x=>x!==name):db[0].concat(name);save();fav.textContent=label();if(tab===0)$('#list').parentNode.querySelector('input[type=search]').dispatchEvent(new Event('input'))})
- const next=entities[(i+1)%entities.length]
- btn($('#actions'),next[0]+' →',()=>location.replace('#entidade-'+next[1]))
- btn($('#listen'),'Ver pontos · '+name,()=>{dismiss();pickFilter='Todos';pickSearch=name;openTab(5);$('#picks').scrollIntoView()})
+ const next=entities[entityOrder[(entityOrder.indexOf(i)+1)%entities.length]]
+ btn($('#actions'),(next[1]===guardId?'Tranca Ruas':next[0])+' →',()=>location.replace('#entidade-'+next[1]))
+ btn($('#listen'),'Ver pontos · '+(i===guardIndex?'Exus':name),()=>{dismiss();pickFilter='Todos';pickSearch=i===guardIndex?'Exus':name;openTab(5);$('#picks').scrollIntoView()})
  if(i===3||i===9||i===7)btn($('#listen'),i===3?'Exu nos Orixás':i===9?'Ler sobre Baianos':'Ler sobre Malandros',()=>location.replace(i===3?'#orixa-exu':i===9?'#entidade-baianos':'#entidade-malandros'))
  if(current)btn(book.querySelector('.bar'),audio.paused?'▶ Ouvir':'Ⅱ Pausar',toggle).id='bookPause'
  const area=book.querySelector('.reading')
+ if(i===3)area.querySelector('h2').after(guardButton(area))
+ const index=document.createElement('div')
+ if(i===guardIndex){
+ index.className='jump';index.innerHTML='<small>Seis capítulos</small>'
+ area.insertBefore(index,$('#actions'))
+ }
  for(const [heading,ref,...paragraphs] of parts){
  const section=document.createElement('div');section.className='part'
  section.innerHTML='<h3>'+heading+'</h3>'+paragraphs.map(p=>'<p>'+p+'</p>').join('')+'<a target="_blank" rel="noopener noreferrer" href="'+entitySources[ref]+'">'+entityLabels[ref]+' ↗</a>'
+ if(i===guardIndex){
+ btn(index,'0'+(index.children.length)+'   '+heading,()=>section.querySelector('h3').scrollIntoView())
+ btn(section,'Voltar ao índice ↑',()=>index.scrollIntoView())
+ }
  area.insertBefore(section,$('#actions'))
  }
  if(!book.open){if(screenYT.hidden)book.showModal();else book.show()}
@@ -303,10 +357,13 @@ function study(){
 main.innerHTML='<input type=search aria-label="Buscar em todo o guia" placeholder="Buscar tradição, lugar ou termo"><div class=tabs></div><div id=list></div>'
 let q=$('input'),list=$('#list')
 function show(){
-let search=norm(q.value.trim());list.replaceChildren();$('.tabs').replaceChildren()
+let search=norm(q.value.trim()).replace(/trancas?[ -]*ruas?/g,'tranca ruas');list.replaceChildren();$('.tabs').replaceChildren()
 ;['Tradições','Orixás','Entidades','Glossário','Salvos'].forEach((n,k)=>{const i=[0,3,4,1,2][k];btn($('.tabs'),n,()=>{filter=i;q.value='';$('#today').hidden=false;show();if(i===3||i===4)document.querySelector('.tabs').scrollIntoView()},!search&&filter===i)})
 list.classList.toggle("gallery",(filter===3||filter===4)&&!search)
+if(!search&&filter===0)guardButton(list)
+if(!search&&filter===4){guardButton(list);entityTile(3,list)}
 data.forEach(([n,l,t],i)=>{
+if(!search&&filter===4&&(i===startEntities+3||i===startEntities+guardIndex))return
 let saved=db[0].includes(n)
 if(!(search?norm(data[i].join(' ')).includes(search):filter===2?saved:filter===(i>=startEntities?4:i>=10?3:Number(i>=5))))return
 if(i>=startEntities)return entityTile(i-startEntities,list);if(i>=10)return tile(i-10,list);let d=document.createElement('details');d.innerHTML='<summary><small>'+l+'</small>'+n+'</summary><p>'+t+'</p>';d.firstChild.dataset.num=String(i+1).padStart(2,'0');list.append(d)
