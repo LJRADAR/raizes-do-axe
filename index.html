@@ -31,6 +31,19 @@ body.playing{padding-bottom:calc(185px + env(safe-area-inset-bottom))}
 #sounds details{padding:10px}#sounds summary{display:block;cursor:pointer}
 #sounds #report{color:#f9bb8d;overflow-wrap:anywhere}
 #files[hidden]{display:none}#trackName{overflow-wrap:anywhere}#bookPause{font-size:12px;padding:6px}#dock{bottom:calc(70px + env(safe-area-inset-bottom))}
+#screenYT{position:fixed;inset:0 0 auto;background:#10110f;z-index:20;border-bottom:2px solid var(--red)}
+#screenYT>div{display:flex;justify-content:space-between;align-items:center;height:42px;max-width:520px;margin:auto;padding:0 10px}
+#screenYT button{padding:4px 10px}
+#screenYT iframe{display:block;border:none;margin:auto;width:min(100%,460px);height:200px}
+.withYT{padding-top:244px}
+html:has(.withYT){scroll-padding-top:250px}
+.withYT #book[open]{position:fixed;inset:244px 0 0;height:calc(100dvh - 244px);max-height:none;z-index:10;box-shadow:0 0 0 100vw #000b}
+#youtube{padding:16px;background:#1b1c19;border-radius:12px;border-top:3px solid var(--red);margin-bottom:24px}
+#youtube h3{margin:0 0 8px;font:800 28px BC}
+#youtube input{margin-top:10px;width:100%}
+#ytLoad{background:#f44432;color:#100e0b;font-weight:bold}
+#ytMsg{color:var(--gold)}
+@media(max-height:490px) and (min-width:570px){.withYT{padding:0 12px 120px 46vw}#screenYT{width:44vw}.withYT #book[open]{inset:0 0 0 45vw;width:55vw;height:100dvh}}
 </style><header><b>Guia afro-brasileiro</b><a href="#sobre">Sobre o guia</a></header><section><div><h1>Raízes<br><span>do Axé</span></h1><p>Religiões de matriz africana no Brasil</p></div></section><nav><button><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/></svg>Estudar</button><button><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3H19V18H12L7 22V18H3V3Z M9 9A3 3 0 1 1 13 12L12 13M12 15h.1"/></svg>Quiz</button><button><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5H21V21H3Z M7 3V7M17 3V7M3 10H21M8 15H11"/></svg>Agenda</button><button><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M18 12V21H3V5H11M8 16L9 12L19 2L22 5L12 15Z"/></svg>Diário</button><button><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 4H21V17H10L4 21V17H3Z M7 9H17 M7 12H14"/></svg>Sugestões</button><button><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 17V5L21 2V14M8 9L21 6"/><ellipse cx="5" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="15" rx="3" ry="2.5"/></svg>Pontos</button></nav><aside id=notice hidden>Armazenamento indisponível. Os registros desta sessão serão perdidos ao fechar.</aside><main></main>
 <footer id=sobre><b>Sobre o guia</b><p>Este guia introdutório apresenta algumas tradições afro-brasileiras. Os lugares citados são referências históricas e culturais. Cada casa tem seus próprios ensinamentos. Ao visitar, confirme as atividades abertas e peça permissão antes de gravar ou fotografar.</p><a href="https://educapes.capes.gov.br/bitstream/capes/1132889/2/Recurso%20did%C3%A1tico-%20Cartilha-%20Ros%C3%A3ngela.pdf#page=13">Leitura de apoio · eduCAPES ↗</a></footer>
 <script>
@@ -184,7 +197,7 @@ const label=()=>db[0].includes(n)?'Remover dos salvos':'Salvar'
 const fav=btn($('#actions'),label(),()=>{db[0]=db[0].includes(n)?db[0].filter(x=>x!==n):db[0].concat(n);save();fav.textContent=label();if(tab===0&&filter===2)$('input[type=search]').dispatchEvent(new Event('input'))})
 let next=orixas[(j+1)%orixas.length]
 btn($('#actions'),next[0]+' →',()=>{location.replace('#orixa-'+next[1])})
-if(!book.open)book.showModal()
+if(!book.open){if(screenYT.hidden)book.showModal();else{book.show();$('#exitBook').focus()}}
 if(j===7||j===11){
  const a=book.querySelector('.reading>a[href*="ufca"]'),idx=j===7?22:23
  a.href=links[idx];a.textContent=sources[idx]
@@ -291,6 +304,7 @@ function resume(){let url=audio.src;audio.play().catch(e=>{if(url===audio.src&&e
 function toggle(){if(audio.paused)resume();else audio.pause()}
 function stopMusic(){audio.pause();URL.revokeObjectURL(audio.src);audio.removeAttribute('src');audio.load();current=null;deadline=0;paint()}
 function play(t){
+ if(!screenYT.hidden)closeYT()
  if(!t)return
  if(current!==t){
  URL.revokeObjectURL(audio.src);current=t;audio.src=URL.createObjectURL(t.file)
@@ -362,15 +376,77 @@ function editTrack(t){
  })
  title.focus()
 }
+const screenYT=document.createElement('div')
+screenYT.id='screenYT';screenYT.hidden=true
+document.body.append(screenYT)
+let savedYT=[]
+try{savedYT=JSON.parse(localStorage.axeYT||'[]').filter(t=>typeof t.url==='string'&&typeof t.name==='string')}catch{}
+function parseYT(raw){
+ const u=new URL(raw.trim()),host=u.hostname.replace(/^(www|m|music)\./,'')
+ if(!['https:','http:'].includes(u.protocol)||!['youtube.com','youtu.be','youtube-nocookie.com'].includes(host))throw Error()
+ const [,kind,key]=u.pathname.split('/')
+ const video=host==='youtu.be'?kind:kind==='watch'?u.searchParams.get('v'):['live','shorts','embed'].includes(kind)?key:''
+ const list=u.searchParams.get('list')
+ const v=/^[\w-]{11}$/.test(video||'')?video:''
+ const l=/^[\w-]{10,100}$/.test(list||'')?list:''
+ if(!v&&!l)throw Error()
+ const page=v?'watch?v='+v+(l?'&list='+l:''):'playlist?list='+l
+ return {url:'https://www.youtube.com/'+page,src:'https://www.youtube-nocookie.com/embed/'+v+'?playsinline=1'+(l?'&listType=playlist&list='+l:''),name:(l?'Playlist · ':'Vídeo · ')+(v||l)}
+}
+function closeYT(){
+ screenYT.replaceChildren();screenYT.hidden=true;document.body.classList.remove('withYT')
+ if(book.open&&!book.matches(':modal')){const y=book.scrollTop;book.close();book.showModal();book.scrollTop=y}
+}
+function launchYT(raw){
+ try{
+ const item=parseYT(raw)
+ if(current)stopMusic()
+ screenYT.innerHTML='<div><a target="_blank" rel="noopener noreferrer">Abrir no YouTube ↗</a><button>Fechar ×</button></div><iframe title="Player do YouTube" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'
+ screenYT.querySelector('iframe').src=item.src
+ screenYT.querySelector('a').href=item.url
+ screenYT.querySelector('button').onclick=closeYT
+ screenYT.hidden=false;document.body.classList.add('withYT')
+ $('#ytMsg').textContent='Toque em ▶ no vídeo acima. Se o canal bloquear a reprodução, use Abrir no YouTube.'
+ window.scrollTo(0,0)
+ }catch{$('#ytMsg').textContent='Cole o link de um vídeo ou de uma playlist do YouTube.'}
+}
+function ytPanel(){
+ const input=$('#ytUrl'),msg=$('#ytMsg')
+ function save(){try{localStorage.axeYT=JSON.stringify(savedYT);msg.textContent='Lista atualizada neste navegador.'}catch{msg.textContent='Alteração válida só nesta sessão.'}draw()}
+ function draw(){
+ const area=$('#ytList');area.replaceChildren()
+ savedYT.forEach((t,i)=>{
+ const row=document.createElement('div');row.className='song';area.append(row)
+ btn(row,'▶ '+t.name,()=>launchYT(t.url)).className='track'
+ btn(row,'Excluir',()=>{if(confirm('Excluir este link dos salvos?')){savedYT.splice(i,1);save()}})
+ })
+ }
+ $('#ytLoad').onclick=()=>launchYT(input.value)
+ input.onkeydown=e=>{if(e.key==='Enter')launchYT(input.value)}
+ $('#ytSave').onclick=()=>{
+ try{const t=parseYT(input.value);t.name=$('#ytTitle').value.trim()||t.name
+ savedYT=[t,...savedYT.filter(x=>x.url!==t.url)];save()}
+ catch{msg.textContent='Confira o link do vídeo ou da playlist.'}
+ }
+ draw()
+}
+
 function sounds(){
- main.innerHTML=`<div id="sounds"><div class="soundHero">${picture(5)}<div><small>Minha biblioteca</small><h2>Pontos</h2></div></div>
- <div id="now" hidden><b id="trackName"></b><div id="verse"></div><input id="seek" aria-label="Posição do áudio" type="range" step=".1"><small id="clock"></small>
+ main.innerHTML=`<div id="sounds"><div class="soundHero">${picture(5)}<div><small>YouTube e arquivos locais</small><h2>Pontos</h2></div></div>
+ <div id="youtube"><h3>▶ YouTube</h3>Copie o link em Compartilhar no YouTube e cole aqui. O vídeo fica visível enquanto você navega.
+<input id="ytUrl" type="url" aria-label="Link do YouTube" placeholder="Link de vídeo ou playlist">
+<input id="ytTitle" maxlength="90" aria-label="Nome do link" placeholder="Nome para salvar (opcional)">
+<div class="tools"><button id="ytLoad">Abrir player</button><button id="ytSave">☆ Salvar link</button></div>
+<div id="ytMsg" role="status"></div><div id="ytList"></div>
+<small>Ao abrir o player, você se conecta ao YouTube. Os links salvos ficam neste navegador.</small></div>
+<h3>Minha biblioteca</h3><div id="now" hidden><b id="trackName"></b><div id="verse"></div><input id="seek" aria-label="Posição do áudio" type="range" step=".1"><small id="clock"></small>
  <div class="tools"><button id="mix">Aleatório</button><button id="again">Repetir</button><select id="sleep" aria-label="Temporizador"><option value="0">Sem pausa</option>${[5,15,30,60].map(x=>'<option value="'+x+'">'+x+' min</option>').join('')}</select></div></div>
  <div class="tools"><button class="import">＋ Adicionar pontos</button><input hidden multiple type="file" accept="audio/*,.mp3,.m4a,.wav" id="files"></div>
  <aside>Escolha gravações que você pode usar. Elas ficam neste navegador e podem ser apagadas ao limpar os dados. Use ••• para organizar playlists, ajustar a categoria ou anexar uma letra LRC.</aside>
  <p role="status" id="report"></p><div id="editSound"></div>
  <input type="search" aria-label="Buscar ponto" placeholder="Nome, entidade ou trecho da letra">
  <div class="tools"><select aria-label="Playlist" id="collection"></select><select aria-label="Categoria" id="genre"></select></div><div id="songs"></div></div>`
+ ytPanel()
  const search=$('#sounds input[type=search]'),files=$('#files')
  search.value=query;search.oninput=()=>{query=search.value;listTracks()}
  options($('#genre'),['Todas as categorias',...categories],genre||'Todas as categorias')
