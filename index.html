@@ -9,7 +9,7 @@
 body:has(dialog[open]){overflow:hidden}#book{width:min(100%,510px);max-width:100%;max-height:96dvh;padding:0;background:#151613;color:inherit;border:0;overscroll-behavior:contain}#book::backdrop{background:#000c}#book .print{width:100%;margin:auto}#book .bar{display:flex;position:sticky;top:0;background:#151613;justify-content:space-between;align-items:center;padding:8px 18px}#book small,#book strong,#book a{color:var(--ink)}#book a{display:block;padding:8px 0}#book h2{font-size:54px;margin:6px 0 16px}#book h3{font:800 28px BC;margin:22px 0 0}.reading{padding:22px}.note{font-size:14px;color:#c6c6b9;margin:6px 0 16px}blockquote{border-left:3px solid var(--ink);padding-left:14px;margin:20px 0}#actions{display:flex;gap:8px;justify-content:space-between}#actions button{padding:10px}
 @media(min-width:760px){#list.gallery{grid-template-columns:repeat(4,1fr)}}
 .jump,.part h3{scroll-margin-top:80px}.jump{margin:22px 0;padding:16px;background:#22231f;border-top:3px solid var(--ink)}.jump button,.part button{display:block;text-align:left;border:0;padding:13px 0;width:100%;white-space:pre-wrap}.jump button+button{border-top:1px solid #47473e}.part{border-bottom:1px solid #46463d;padding-bottom:12px}#book .part h3{line-height:1.12;color:var(--ink)}#book .part a,.part button{font-size:14px}.reading p{line-height:1.7}.part button{color:#cecec2}#book .bar{z-index:2}.part h3:focus{outline:none}.print.sheet1{background-image:url(midia/gravuras-2.webp)}
-.print.sheet2{background-image:url(midia/gravuras-3.webp)}
+.print.sheet2{background-image:url(midia/gravuras-3.webp)}.print.drawn{background:none!important;overflow:hidden}.drawn svg{display:block;width:100%;height:100%}
 nav button{width:16%;min-width:0;font-size:clamp(9px,2.72vw,13px)}nav button:nth-child(5){width:20%}
 body.playing{padding-bottom:calc(185px + env(safe-area-inset-bottom))}
 #dock:not([hidden]),.song,.tools{display:flex;align-items:center;gap:7px}
@@ -57,7 +57,7 @@ html:has(.withYT){scroll-padding-top:250px}
 .guardArt{display:block;width:100%;height:auto}.guardLink{grid-column:1/-1;display:flex;align-items:center;text-align:left;width:100%;padding:0;overflow:hidden;background:#261817;border:1px solid #73372c;margin:12px 0;white-space:normal}.guardLink svg{flex:none;width:38%;min-height:104px;background:#180f10}.guardLink span{font:800 clamp(21px,4vw,30px)/1.05 BC;padding:12px}.guardLink small,#book .guardLink small{display:block;font:700 10px/1.3 DM,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#ffbd80;margin-bottom:6px}.withYT #book .jump,.withYT #book .part h3{scroll-margin-top:82px}
 .exDirectory button{display:flex;align-items:center;gap:12px}.exDirectory small{display:block;line-height:1.4}.exDirectory .emblem{width:54px;flex:none}.exDirectory span{font-size:17px}#book .exDirectory span small{margin-top:3px;font-size:10px}#book #actions button{white-space:normal;overflow-wrap:anywhere;min-width:0}.exDirectory button[hidden]{display:none}.exDirectory input{margin:12px 0;width:100%;font-size:16px}.exDirectory [role=status]{margin-bottom:6px}#book .exDirectory button span{overflow-wrap:anywhere}.falLink{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;text-align:left;background:#282119;border:1px solid #694b31;border-left:4px solid #ffbf63;padding:13px 16px;margin:0 0 16px;width:100%;font:800 25px/1.2 BC;white-space:normal}.falLink small,#book .falLink small{display:block;color:#ffbd80;font:700 10px DM,sans-serif;text-transform:uppercase;letter-spacing:.09em;margin-bottom:5px}.falLink b{color:#ffbd80}.falSources{padding:0 15px 10px;border-left:2px solid var(--ink);background:#211e19}.falSources a{font-size:15px}#book .falSources h3{font-size:24px;padding-top:12px}</style><header><b>Guia afro-brasileiro</b><a href="#sobre">Sobre o guia</a></header><section><div><h1>Raízes<br><span>do Axé</span></h1><p>Religiões de matriz africana no Brasil</p></div></section><nav><button><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/></svg>Estudar</button><button><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3H19V18H12L7 22V18H3V3Z M9 9A3 3 0 1 1 13 12L12 13M12 15h.1"/></svg>Quiz</button><button><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5H21V21H3Z M7 3V7M17 3V7M3 10H21M8 15H11"/></svg>Agenda</button><button><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M18 12V21H3V5H11M8 16L9 12L19 2L22 5L12 15Z"/></svg>Diário</button><button><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 4H21V17H10L4 21V17H3Z M7 9H17 M7 12H14"/></svg>Sugestões</button><button><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 17V5L21 2V14M8 9L21 6"/><ellipse cx="5" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="15" rx="3" ry="2.5"/></svg>Pontos</button></nav><aside id=notice hidden>Armazenamento indisponível. Os registros desta sessão serão perdidos ao fechar.</aside><main></main>
 <footer id=sobre><b>Sobre o guia</b><p>Este guia introdutório apresenta algumas tradições afro-brasileiras. Os lugares citados são referências históricas e culturais. Cada casa tem seus próprios ensinamentos. Ao visitar, confirme as atividades abertas e peça permissão antes de gravar ou fotografar.</p><a href="https://educapes.capes.gov.br/bitstream/capes/1132889/2/Recurso%20did%C3%A1tico-%20Cartilha-%20Ros%C3%A3ngela.pdf%20%282%29.pdf#page=13">Leitura de apoio · eduCAPES ↗</a></footer>
-<script src="copia.js"></script><script>
+<script src="copia.js"></script><script src="perfis.js"></script><script>
 const $=x=>document.querySelector(x),main=$('main')
 const data=[
 ['Candomblé','Bahia e outros estados','Os terreiros de Candomblé formam comunidades ligadas por laços de iniciação e aprendizado. Ketu, Jeje e Angola são algumas das chamadas nações. Cada uma preserva línguas, cantos e formas próprias de celebrar suas divindades.'],
@@ -181,13 +181,21 @@ more.push(
 ['Uma rajada de Iansã',16,'Xangô pede a Iansã que faça soprar o vento. A árvore balança, a cabaça se desprende e as folhas voam em todas as direções. Cada orixá recolhe parte do que estava guardado.','Imagine acompanhar uma única folha nessa cena. Primeiro ela estava junto de todas as outras. Depois, levada pelo vento, chega às mãos de um orixá. A história oferece uma explicação para a ligação de diferentes folhas com diferentes orixás.','Em outra passagem deste guia, o vento de Iansã levanta a palha de Obaluaiê. Aqui, a mesma força muda a distribuição de um bem entre vários personagens.'],
 ['O que o vento não levou',16,'Ter uma folha na mão é uma coisa. Saber distingui-la de outra muito parecida, conhecer seu nome e compreender seu lugar numa tradição exigem aprendizado. É aí que se percebe por que Ossaim continua indispensável depois da divisão.','Faça um exercício de observação com duas folhas caídas. Compare as bordas, o desenho das nervuras e a maneira como a haste se prende à lâmina. Que palavras você usaria para explicar a diferença a alguém que não pode vê-las?','Essa dificuldade de transmitir uma experiência só com palavras ajuda a entender a importância de aprender junto de quem detém o saber na comunidade.'],
 ['Um pássaro acima das hastes',17,'A pesquisadora Marilza Oliveira descreve uma ferramenta de Ossain, grafia usada em seu trabalho. Uma haste central de ferro se eleva entre seis outras que se abrem em leque. No alto da haste central pousa um pássaro.','Olhe novamente para a gravura. As pontas laterais lembram ramos, enquanto a haste central sustenta a ave. Na árvore da narrativa, o olhar procurava a cabaça. Na peça de ferro, ele sobe até o pássaro.']]])
+// Perfis de perfis.js entram na mesma lista, com as fontes convertidas em posição.
+const addSources=(urls,labels)=>Object.fromEntries(Object.entries(Perfis.fontes).map(([key,[url,label]])=>{urls.push(url);labels.push(label);return [key,urls.length-1]}))
+const withRefs=(parts,refs)=>parts.map(([heading,key,...text])=>[heading,refs[key],...text])
+const orixaRefs=addSources(links,sources),drawn={}
+for(const o of Perfis.orixas){
+ drawn[o.id]={art:o.arte,links:o.capa.map(key=>orixaRefs[key])}
+ more.push([o.nome,o.id,o.tema,o.saudacao,o.titulo,o.alt,o.abre,o.historia,o.cor,o.leia,withRefs(o.partes,orixaRefs)])
+}
 for(const [n,id,topic,greet,title,alt,lead,story,color,rel,parts] of more){
  orixas.push([n,id,topic,greet,title,alt,lead,story,'',color])
  chapters.push(parts)
 }
 
 data.push(...orixas.map((o,k)=>[o[0],'Orixás',o.slice(1,-1).join(' ')+' '+chapters[k].flat().join(' ')]))
-const picture=j=>'<div role="img" aria-label="'+orixas[j][5]+'" class="print p'+(j%4)+' sheet'+Math.floor(j/4)+'"></div>'
+const picture=j=>drawn[orixas[j][1]]?'<div role="img" aria-label="'+orixas[j][5]+'" class="print drawn"><svg aria-hidden="true" viewBox="0 0 120 120">'+drawn[orixas[j][1]].art+'</svg></div>':'<div role="img" aria-label="'+orixas[j][5]+'" class="print p'+(j%4)+' sheet'+Math.floor(j/4)+'"></div>'
 const entitySources=["https://www.scielo.br/j/delta/a/QMNMzqWsRfcQZk54LbZ9JRK/?ilang=pt_BR&lang=pt","https://www.scielo.br/j/rs/a/Q6bJ5Kczs4xz5STbMncHL9H/?ilang=pt_BR&lang=pt","https://salveabanda.com.br/pontos/linhas-umbanda/caboclos","https://mediaserver.almg.gov.br/acervo/221/77/2221077.pdf#page=2","https://www.scielo.br/j/pe/a/Pr95jZQCdXnBypHX94bCCxv/?format=html","https://www.scielo.br/j/rieb/a/X4H65Gj37NQqctdySqMGS5c/","https://repositorio.ufgd.edu.br/jspui/bitstream/prefix/951/1/GeslianeSaraVieiraChaves.pdf#page=91","https://www.axeumbanda.com.br/entidades/boiadeiros/lacador/","https://periodicos.ufmg.br/index.php/memorandum/article/download/6670/4244/#page=22","https://www.machadodaluzdourada.com.br/Baianos.html","https://portal.iphan.gov.br/uploads/publicacao/mangueira_final_menor.pdf#page=118"]
 const entityLabels=['D.E.L.T.A. · Como são ouvidos os nossos pretos-velhos?','Religião & Sociedade · Comida de Criança','Salve a Banda · Repertório de caboclos','Assembleia de Minas Gerais · Erê','Psicologia em Estudo · Exus e Pombas-Giras','Revista do IEB · Performances de gênero na umbanda','UFGD · Pesquisa de Gesliane Chaves, p. 91','Axé Umbanda · Boiadeiro Laçador','Memorandum · Torrentes de sentidos','Machado da Luz Dourada · Baianos','IPHAN · Acervo sobre a Mangueira, p. 118']
 const entities=[
@@ -350,11 +358,12 @@ entities.push(
 ['Uma rede de guardiões',32,'Em outro contexto, uma pesquisa da UTFPR recupera uma descrição em que Sete Catacumbas é procurado em situações interpretadas pela comunidade como perturbações causadas por espíritos. Os participantes recorrem à imagem de uma autoridade policial para explicar sua atuação.','A passagem descreve um encaminhamento. Na compreensão religiosa ali registrada, outros Exus, ligados à encruzilhada da calunga ou ao cruzeiro, recebem os espíritos e dão continuidade ao trabalho. O relato divide a responsabilidade entre vários guardiões.'],
 ['As palavras de uma paisagem',25,'Ao estudar o cemitério como espaço de pertencimento, Lourival Andrade Junior aproxima nomes que fazem referência a catacumbas, túmulos, lápides e cruzeiros. Cada palavra chama a atenção para uma parte da paisagem.','Compare Sete Catacumbas e Tatá Caveira. No primeiro caso, o vínculo com o espaço aparece no próprio nome. No segundo, uma das pistas surge no uso da palavra calunga em um ponto registrado pelo pesquisador. Esses caminhos de leitura ajudam a entender por que uma mesma paisagem reúne tantas histórias.']])
 
+const otherNames={},relatedTo={}
 const exIndices=entities.slice(exStart).map((_,i)=>exStart+i)
 entityOrder.splice(2,0,...exIndices)
-function exDirectory(area){
+function exDirectory(area,ids=exIndices,heading='Conheça os Exus',filterLabel='Filtrar Exus'){
  const div=document.createElement('div');div.className='jump exDirectory'
- div.innerHTML='<small>Conheça os Exus</small><input type="search" placeholder="Filtrar por nome ou tema" aria-label="Filtrar Exus"><small role="status"></small>'
+ div.innerHTML='<small>'+heading+'</small><input type="search" placeholder="Filtrar por nome ou tema" aria-label="'+filterLabel+'"><small role="status"></small>'
  const field=div.querySelector('input')
  const narrow=()=>{
  const query=norm(field.value).replace(/[- ]/g,'')
@@ -366,13 +375,13 @@ function exDirectory(area){
  div.querySelector('[role=status]').textContent=count?count+(count===1?' perfil':' perfis'):'Nenhum perfil encontrado.'
  }
  field.oninput=narrow
- for(const i of exIndices){
+ for(const i of ids){
  const [name,id,theme]=entities[i]
  const b=btn(div,'',()=>location.replace('#entidade-'+id))
- b.dataset.words=norm([name,theme,otherExus[id]?.[0],id==='exu-sete-encruzilhadas'?'Exu 7 Encruzilhadas':''].join(' ')).replace(/[- ]/g,'')
+ b.dataset.words=norm([name,theme,otherExus[id]?.[0],otherNames[id],id==='exu-sete-encruzilhadas'?'Exu 7 Encruzilhadas':''].join(' ')).replace(/[- ]/g,'')
  b.innerHTML=emblem(i)+'<span>'+name+'<small>'+theme+'</small></span>'
  }
- narrow();area.querySelector('h2').after(guardButton(area),div)
+ narrow();area.querySelector('h2').after(...(ids===exIndices?[guardButton(area)]:[]),div)
 }
 
 entitySources.push(...["https://www.casadesantofilhosdoaxe.com.br/exus/","https://repositorio.ufms.br/server/api/core/bitstreams/b8006ff6-24bc-4a81-9fdb-5bb5d84313fa/content#page=79","https://cmfolclore.ufma.br/wp-content/uploads/2015/02/boletim-58.pdf#page=10","https://templocabocloubirajara.es.tl/Exu-tranca-ruas-de-embare.htm","https://www.paimaneco.org.br/leitura/livros/grifos-do-passado/"])
@@ -428,8 +437,18 @@ function falIntro(area){
  note.after(box)
 }
 
+// Pombagiras e Exu Mirim vêm depois das Falanges. Os índices anteriores não mudam.
+const entityRefs=addSources(entitySources,entityLabels),newStart=entities.length
+for(const e of [...Perfis.pombagiras,...Perfis.linhas]){
+ entities.push([e.nome,e.id,e.tema,e.cor,e.arte,e.abre,...withRefs(e.partes,entityRefs)])
+ otherNames[e.id]=e.outros;relatedTo[e.id]=e.leia
+}
+const pombaIndices=Perfis.pombagiras.map((_,k)=>newStart+k),lineIndices=Perfis.linhas.map((_,k)=>newStart+pombaIndices.length+k)
+const isPomba=i=>pombaIndices.includes(i),isLine=i=>lineIndices.includes(i)
+entityOrder.splice(entityOrder.indexOf(4),1)
+entityOrder.splice(entityOrder.indexOf(0),0,4,...pombaIndices,...lineIndices)
 const startEntities=data.length
-data.push(...entities.map(e=>[e[0],'Entidades',e.slice(2).flat().join(' ')+' '+e[0].replaceAll('-',' ')+' '+(e[1]===falId?'Tranca Ruas das 7 Giras Tranca Ruas das 7 Luas Tranca Ruas das 7 Encruzilhadas Tranca Ruas de Embare':'')+' '+(otherExus[e[1]]?.[0]||'')+' '+(e[1]==='exu-sete-encruzilhadas'?'Exu 7 Encruzilhadas':'')+(e[1]===guardId?' senhor tranca ruas das almas seu tranca ruas das almas exu tranca ruas das almas':'')]))
+data.push(...entities.map(e=>[e[0],'Entidades',e.slice(2).flat().join(' ')+' '+e[0].replaceAll('-',' ')+' '+(e[1]===falId?'Tranca Ruas das 7 Giras Tranca Ruas das 7 Luas Tranca Ruas das 7 Encruzilhadas Tranca Ruas de Embare':'')+' '+(otherExus[e[1]]?.[0]||otherNames[e[1]]||'')+' '+(e[1]==='exu-sete-encruzilhadas'?'Exu 7 Encruzilhadas':'')+(e[1]===guardId?' senhor tranca ruas das almas seu tranca ruas das almas exu tranca ruas das almas':'')]))
 function emblem(i){
  const [name,,,color,path]=entities[i]
  return '<svg class="emblem" aria-hidden="true" viewBox="0 0 120 110" style="color:'+color+'"><rect width="120" height="110" fill="currentColor"/><circle cx="60" cy="55" r="49" fill="#191915"/><circle cx="60" cy="55" r="45" stroke="currentColor" fill="none" stroke-dasharray="1 3"/><path d="'+path+'" stroke="currentColor" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>'
@@ -448,18 +467,22 @@ function entityBook(i){
  const fav=btn($('#actions'),label(),()=>{db[0]=db[0].includes(name)?db[0].filter(x=>x!==name):db[0].concat(name);save();fav.textContent=label();if(tab===0)$('#list').parentNode.querySelector('input[type=search]').dispatchEvent(new Event('input'))})
  const next=entities[entityOrder[(entityOrder.indexOf(i)+1)%entityOrder.length]]
  btn($('#actions'),(next[1]===guardId?'Tranca Ruas':next[0])+' →',()=>location.replace('#entidade-'+next[1]))
- btn($('#listen'),'Ver pontos · '+(i>=guardIndex?'Exus':name),()=>{dismiss();pickFilter='Todos';pickSearch=i>=guardIndex?'Exus':name;openTab(5);$('#picks').scrollIntoView()})
+ const songs=isPomba(i)?'Pombagiras':i>=guardIndex?'Exus':name
+ if(!isLine(i))btn($('#listen'),'Ver pontos · '+songs,()=>{dismiss();pickFilter='Todos';pickSearch=songs;openTab(5);$('#picks').scrollIntoView()})
  if(i===3||i===9||i===7)btn($('#listen'),i===3?'Exu nos Orixás':i===9?'Ler sobre Baianos':'Ler sobre Malandros',()=>location.replace(i===3?'#orixa-exu':i===9?'#entidade-baianos':'#entidade-malandros'))
  if(current)btn(book.querySelector('.bar'),audio.paused?'▶ Ouvir':'Ⅱ Pausar',toggle).id='bookPause'
  const area=book.querySelector('.reading')
  if(i===3){exDirectory(area);area.querySelector('.guardLink').after(falLink(area))}
+ if(i===4)exDirectory(area,pombaIndices,'Conheça as Pombagiras','Filtrar Pombagiras')
  if(i===guardIndex)area.querySelector('h2').after(falLink(area))
  if(i===falIndex){book.querySelector('.bar small').textContent='Especial · Tranca Ruas';falIntro(area)}
- if(otherExus[id]){
- const related=entities.find(e=>e[1]===otherExus[id][1])
+ const relatedId=otherExus[id]?.[1]||relatedTo[id]
+ if(relatedId){
+ const related=entities.find(e=>e[1]===relatedId)
  btn($('#listen'),'Leia também · '+related[0],()=>location.replace('#entidade-'+related[1]))
  }
- if(i>=exStart)btn($('#listen'),'Todos os Exus',()=>location.replace('#entidade-exus'))
+ if(isPomba(i))btn($('#listen'),'Todas as Pombagiras',()=>location.replace('#entidade-pombagiras'))
+ else if(i>=exStart&&!isLine(i))btn($('#listen'),'Todos os Exus',()=>location.replace('#entidade-exus'))
  const index=document.createElement('div')
  if(i>=guardIndex){
  index.className='jump';index.innerHTML='<small>Guia de leitura · '+parts.length+' capítulos</small>'
@@ -505,6 +528,11 @@ const fav=btn($('#actions'),label(),()=>{db[0]=db[0].includes(n)?db[0].filter(x=
 let next=orixas[(j+1)%orixas.length]
 btn($('#actions'),next[0]+' →',()=>{location.replace('#orixa-'+next[1])})
 if(!book.open){if(screenYT.hidden)book.showModal();else{book.show();$('#exitBook').focus()}}
+if(drawn[id]){
+ const heads=book.querySelectorAll('.reading>a[href*="mafro"],.reading>a[href*="ufca"]')
+ heads[0].before(...drawn[id].links.map(ref=>{const a=document.createElement('a');a.href=links[ref];a.textContent=sources[ref];a.target='_blank';a.rel='noopener noreferrer';return a}))
+ heads.forEach(a=>a.remove())
+}
 if(j===7||j===11){
  const a=book.querySelector('.reading>a[href*="ufca"]'),idx=j===7?22:23
  a.href=links[idx];a.textContent=sources[idx]
@@ -526,9 +554,9 @@ let search=norm(q.value.trim()).replace(/trancas?[ -]*ruas?/g,'tranca ruas');lis
 ;['Tradições','Orixás','Entidades','Glossário','Salvos'].forEach((n,k)=>{const i=[0,3,4,1,2][k];btn($('.tabs'),n,()=>{filter=i;q.value='';$('#today').hidden=false;show();if(i===3||i===4)document.querySelector('.tabs').scrollIntoView()},!search&&filter===i)})
 list.classList.toggle("gallery",(filter===3||filter===4)&&!search)
 if(!search&&filter===0){guardButton(list);falLink(list)}
-if(!search&&filter===4){guardButton(list);falLink(list);entityTile(3,list);exIndices.forEach(j=>entityTile(j,list))}
+if(!search&&filter===4){guardButton(list);falLink(list);entityTile(3,list);for(const j of [...exIndices,4,...pombaIndices,...lineIndices])entityTile(j,list)}
 data.forEach(([n,l,t],i)=>{
-if(!search&&filter===4&&(i===startEntities+3||i>=startEntities+guardIndex))return
+if(!search&&filter===4&&(i===startEntities+3||i===startEntities+4||i>=startEntities+guardIndex))return
 let saved=db[0].includes(n)
 if(!(search?norm(data[i].join(' ')).includes(search):filter===2?saved:filter===(i>=startEntities?4:i>=10?3:Number(i>=5))))return
 if(i>=startEntities)return entityTile(i-startEntities,list);if(i>=10)return tile(i-10,list);let d=document.createElement('details');d.innerHTML='<summary><small>'+l+'</small>'+n+'</summary><p>'+t+'</p>';d.firstChild.dataset.num=String(i+1).padStart(2,'0');list.append(d)
