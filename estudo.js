@@ -1,0 +1,105 @@
+// Glossário, quiz e página sobre racismo religioso. O index.html lê este arquivo.
+// Nos links para PDF, a página é a do arquivo.
+const Estudo=(()=>{
+const UEA='https://ppgla.uea.edu.br/wp-content/uploads/2021/06/Do-Candomble-de-Queto-consideracoes-acerca-da-tradicao-Brasileira-das-culturas-Afro-Americanas.pdf#page='
+const UFMG='https://repositorio.ufmg.br/server/api/core/bitstreams/a6bd7656-0d2f-4a08-9dd3-8893eeae63a2/content#page='
+const MAFRO='https://mafro.ceao.ufba.br/sites/mafro.ceao.ufba.br/files/material_do_professor_-_afro-brasileiro.pdf#page='
+const UFF='https://www.periodicos.uff.br/sededeler/article/download/68755/40600/254030#page='
+const PLANALTO='https://www.planalto.gov.br/ccivil_03/'
+const GUIA='https://www.gov.br/igualdaderacial/pt-br/assuntos/programas-e-projetos/guia-denuncias-racismo-religioso'
+const RACISMO='#racismo-religioso'
+
+// [palavra, explicação, endereço da fonte, nome da fonte]
+const glossario=[
+['Abebé','Leque com espelho, símbolo de Oxum. Também aparece nas mãos de Logunedé, como herança da mãe.',UEA+94,'UEA · Do Candomblé de Queto'],
+['Assentamento','Lugar reservado a uma entidade ou divindade no terreiro. É entendido como ponto de ligação entre ela e as pessoas.',UFMG+193,'UFMG · Fábio da Silva Gonçalves'],
+['Atabaque','Tambor sagrado. Seu toque chama as divindades para a cerimônia, e o próprio instrumento é saudado com respeito.',MAFRO+17,'MAFRO UFBA · Material do professor'],
+['Axé','Força vital que sustenta a vida e circula entre pessoas, plantas, animais e objetos sagrados. A palavra também é usada como bênção e votos de boa sorte.','https://reginaldoprandi.fflch.usp.br/sites/reginaldoprandi.fflch.usp.br/files/inline-files/Deuses_africanos_no_Brasil_0.pdf#page=1','USP · Reginaldo Prandi'],
+['Babalaô','Sacerdote de Ifá, responsável por consultar o oráculo. O título costuma ser traduzido como pai do segredo.',UEA+39,'UEA · Do Candomblé de Queto'],
+['Babalorixá e ialorixá','Pai de santo e mãe de santo. São as pessoas que dirigem a vida religiosa de uma casa de orixá.',UEA+43,'UEA · Do Candomblé de Queto'],
+['Calunga','Em casas de Umbanda, calunga pequena é o cemitério e calunga grande é o mar.','https://www.redalyc.org/journal/770/77075112011/77075112011.pdf#page=7','Afro-Ásia · Alexander Martins Vianna'],
+['Cambone','Quem auxilia nas tarefas do terreiro. Muitas casas de Umbanda usam o nome para a pessoa que ajuda as entidades durante a gira.',UFMG+237,'UFMG · Fábio da Silva Gonçalves'],
+['Congá','Altar da Umbanda, onde ficam imagens e objetos sagrados. Em algumas casas, a palavra nomeia também o cômodo em que eles são guardados.',UFMG+274,'UFMG · Fábio da Silva Gonçalves'],
+['Ebó','Oferenda feita em prece ou agradecimento a um ou mais orixás. O que entra nela e como é feita depende da orientação de cada casa.',UEA+45,'UEA · Do Candomblé de Queto'],
+['Equede','Cargo feminino do Candomblé. A equede cuida dos orixás e das pessoas em transe, e ela mesma não entra em transe. Também se escreve equedi ou ekedi.',UEA+43,'UEA · Do Candomblé de Queto'],
+['Falange','Grupo de espíritos que atendem pelo mesmo nome e trabalham de modo parecido. Por isso podem existir muitas Marias Padilha, em casas diferentes.',UFF+4,'Sede de Ler · Entre palavras e pontos'],
+['Inquice','Nome dado às divindades nos Candomblés de tradição banta. Nas casas de tradição jeje, fala-se em voduns, e nas de Queto, em orixás.',UEA+48,'UEA · Do Candomblé de Queto'],
+['Itã','Narrativa sagrada sobre a vida dos orixás. O mesmo acontecimento pode ter várias versões.',UEA+49,'UEA · Do Candomblé de Queto'],
+['Ofá','Arco e flecha. É o principal símbolo de Oxóssi e também aparece com Logunedé.',UEA+57,'UEA · Do Candomblé de Queto'],
+['Ogã','Cargo masculino do Candomblé. Conforme a função, o ogã toca os atabaques ou zela por partes da casa. Ele não entra em transe.',UEA+43,'UEA · Do Candomblé de Queto'],
+['Ponto cantado','Cantiga que homenageia uma entidade e fala de sua história e de suas características.',UFMG+146,'UFMG · Fábio da Silva Gonçalves'],
+['Quimbanda','Tradição religiosa com organização própria, voltada sobretudo ao trabalho com Exus e Pombagiras. Muitas vezes é julgada sem ser conhecida.',UFF+3,'Sede de Ler · Entre palavras e pontos'],
+['Racismo religioso','Violência ou discriminação contra as religiões de matriz africana, ligada à origem negra e africana dessas tradições.',RACISMO,'Entenda e saiba como denunciar'],
+['Xirê','No Candomblé, a parte da cerimônia em que os orixás são celebrados com cantos e danças.',UEA+45,'UEA · Do Candomblé de Queto']
+]
+
+// [pergunta, resposta certa, outra, outra, explicação, página para ler mais]
+const perguntas=[
+['Qual tradição tem forte presença no Rio Grande do Sul?','Batuque','Tambor de Mina','Xangô do Nordeste','No Rio Grande do Sul, Batuque é o nome de uma tradição de culto aos orixás.',''],
+['Como se chama um encontro ritual em muitas casas de Umbanda?','Gira','Nação','Vodum','Gira é o encontro ritual da Umbanda. A organização e os cantos variam de casa para casa.',''],
+['Que tradição tem a Casa das Minas como referência em São Luís?','Tambor de Mina','Umbanda','Batuque','A Casa das Minas é uma referência da tradição jeje e do culto aos voduns no Maranhão.',''],
+['Que palavra nomeia tanto a comunidade quanto seu espaço religioso?','Terreiro','Orixá','Atabaque','Terreiro é o lugar da prática religiosa e também a comunidade que o mantém.',''],
+['Qual tradição leva também o nome de um orixá?','Xangô do Nordeste','Umbanda','Candomblé','Xangô é um orixá e também dá nome a uma tradição religiosa de Pernambuco e Alagoas.','#orixa-xango'],
+['Que objetos Logunedé recebeu dos pais?','O arco e flecha e o espelho','A espada e o escudo','O machado e a coroa','O ofá vem do pai caçador. O abebé vem de Oxum.','#orixa-logunede'],
+['Numa narrativa, em que Euá se transforma para matar a sede dos filhos?','Numa nascente','Numa árvore','Numa pedra','A água da nascente forma uma lagoa e depois o rio Euá.','#orixa-ewa'],
+['Que parte do corpo Obá cobre com a mão em sua dança?','A orelha esquerda','Os olhos','A boca','O gesto lembra a narrativa em que Oxum a engana com uma receita.','#orixa-oba'],
+['Qual orixá é ligado ao conhecimento das folhas?','Ossaim','Ogum','Iemanjá','Ossaim conhece as folhas e seus segredos.','#orixa-ossaim'],
+['O que é uma falange?','Um grupo de espíritos que atendem pelo mesmo nome','Uma dança de abertura','Um tipo de tambor','Por isso existem várias Marias Padilha e vários Tranca Ruas, cada um com seu jeito.','#entidade-falanges-de-tranca-ruas'],
+['O que é a calunga grande?','O mar','O cemitério','A encruzilhada','A calunga pequena é o cemitério, e a calunga grande é o mar.','#entidade-rosa-caveira'],
+['O que é um itã?','Uma narrativa sagrada','Um instrumento','Uma roupa de festa','Os itãs contam a vida dos orixás e podem ter várias versões.',''],
+['Como são chamadas as divindades nos Candomblés de tradição banta?','Inquices','Voduns','Ogãs','Voduns são divindades da tradição jeje, e ogã é um cargo masculino.',''],
+['O que ogãs e equedes têm em comum?','Não entram em transe','São sempre os mais velhos','Dirigem o terreiro','Eles permanecem despertos para cuidar da cerimônia e das pessoas.',''],
+['De onde veio o nome Maria Padilha?','Da Península Ibérica','Da Nigéria','Do Maranhão','Conjuros com esse nome chegaram ao Brasil colonial com mulheres degredadas de Portugal.','#entidade-maria-padilha'],
+['O que muitos Exus Mirins contam sobre a própria vida?','Que foram crianças de rua','Que foram reis','Que foram marinheiros','Os relatos falam de abandono e violência, e pedem que se olhe para as crianças reais.','#entidade-exu-mirim'],
+['De onde vem a associação entre Exu e o diabo?','De uma leitura feita com ideias cristãs','Dos itãs iorubás','Das cantigas de Oxalá','A comparação criou uma imagem hostil que ainda alimenta o racismo religioso.','#orixa-exu'],
+['Que número recebe denúncias de violações de direitos humanos?','Disque 100','Disque 188','Disque 192','O Disque 100 é gratuito e atende todos os dias, 24 horas.',RACISMO],
+['O que a Constituição protege?','A crença, os cultos e os locais de culto','Só as religiões com mais fiéis','Só o culto feito em casa','O artigo 5º garante a liberdade de crença e a proteção aos locais de culto e às liturgias.',RACISMO],
+['O que se lembra em 21 de janeiro?','O combate à intolerância religiosa','A abolição da escravidão','A independência da Bahia','A data homenageia a ialorixá baiana Mãe Gilda de Ogum, morta em janeiro de 2000.',RACISMO]
+]
+
+const racismo={
+titulo:'Racismo religioso',
+abre:'Uma pedra jogada no telhado do terreiro. Um colar de contas que vira motivo de piada na escola. Uma oferta de emprego que some quando a pessoa diz qual é sua religião.',
+conferido:'31 de dezembro de 2026',
+// ações: [texto, endereço, detalhe]
+acoes:[
+['Ligar 190','tel:190','Está acontecendo agora ou há risco'],
+['Ligar 100','tel:100','Denúncia gratuita, 24 horas, todos os dias'],
+['WhatsApp do Disque 100','https://wa.me/5561996110100','(61) 99611-0100']],
+// partes: [título, [parágrafos], [[fonte, endereço]]]
+partes:[
+['O que é',[
+'Racismo religioso é a violência ou a discriminação dirigida às religiões de matriz africana e a quem as pratica. O guia do Ministério da Igualdade Racial explica que o ataque não mira só a fé. Ele atinge também a origem africana, a ancestralidade, os símbolos e os territórios sagrados.',
+'Pode ser uma ofensa, uma agressão, a destruição de um espaço ou a recusa de um serviço. Chamar essas religiões de coisa do diabo faz parte do mesmo problema.',
+'O Disque 100 registrou 131 denúncias ligadas a religiões de matriz africana em 2023 e 325 em 2024. O próprio guia lembra que muitos casos nunca são registrados.'],
+[['Ministério da Igualdade Racial · Guia de denúncias',GUIA]]],
+['O que diz a lei',[
+'A Constituição garante a liberdade de crença, o livre exercício dos cultos e a proteção aos locais de culto e às suas liturgias.',
+'A Lei 7.716, de 1989, trata como crime praticar, induzir ou incitar a discriminação por religião. A pena é de um a três anos de reclusão e multa. Quando o crime é cometido em redes sociais ou outros meios de comunicação, vai de dois a cinco anos e multa.',
+'Desde 2023, a mesma lei pune quem impede ou usa violência contra manifestações e práticas religiosas. O Código Penal também pune quem zomba de alguém em público por causa da crença, perturba um culto ou ofende publicamente um objeto sagrado.',
+'O Estatuto da Igualdade Racial menciona diretamente as religiões de matriz africana. Ele garante, entre outros direitos, celebrar cerimônias, manter lugares de culto e usar artigos religiosos.',
+'E os rituais com animais? Em 2019, o Supremo Tribunal Federal decidiu, por unanimidade, que uma lei gaúcha pode permitir o sacrifício ritual nos cultos de matriz africana.'],
+[['Constituição · artigo 5º, inciso VI',PLANALTO+'constituicao/constituicao.htm'],['Lei 7.716/1989 · artigo 20',PLANALTO+'leis/l7716.htm'],['Código Penal · artigo 208',PLANALTO+'decreto-lei/del2848compilado.htm'],['Estatuto da Igualdade Racial · artigos 24 a 26',PLANALTO+'_ato2007-2010/2010/lei/l12288.htm'],['STF · Decisão de 28 de março de 2019','https://noticias.stf.jus.br/postsnoticias/stf-declara-constitucionalidade-de-lei-gaucha-que-permite-sacrificio-de-animais-em-rituais-religiosos/']]],
+['Se está acontecendo agora',[
+'Ligue 190 e peça a Polícia Militar. Tente não revidar, e fique no local só se estiver em segurança.',
+'Se for possível, peça o contato de duas pessoas que viram o que aconteceu. Elas podem ajudar como testemunhas na delegacia.'],
+[['Ministério da Igualdade Racial · Guia de denúncias',GUIA]]],
+['Depois do ocorrido',[
+'Guarde fotos, vídeos, mensagens e áudios. Anote o dia, a hora, o lugar e tudo o que ajude a identificar quem fez.',
+'Se foi na internet, copie o link e faça uma captura da tela antes que a publicação seja apagada.',
+'Registre um boletim de ocorrência. Algumas cidades têm delegacia especializada em crimes raciais. Onde não há, vale a delegacia mais próxima do local. Peça uma cópia do boletim.',
+'Você também pode denunciar pelo Disque 100 ou pela plataforma Fala.BR. Qualquer pessoa pode denunciar, mesmo que não seja a vítima. Guarde o número do protocolo.',
+'Ao contar o caso nas redes, não mostre nome, endereço, telefone nem documentos da vítima.'],
+[['Gov.br · Como funciona o Disque 100','https://www.gov.br/pt-br/servicos/denunciar-violacao-de-direitos-humanos'],['Fala.BR','https://falabr.cgu.gov.br/'],['Ministério da Igualdade Racial · Guia de denúncias',GUIA]]],
+['Duas datas',[
+'Em 21 de janeiro, o Brasil lembra o combate à intolerância religiosa. O guia do governo relaciona a data a Mãe Gilda de Ogum, ialorixá baiana que morreu em janeiro de 2000, com a saúde abalada pelos ataques que sofreu.',
+'Em 21 de março, celebra-se o Dia Nacional das Tradições das Raízes de Matrizes Africanas e Nações do Candomblé, criado por lei em 2023.'],
+[['Lei 11.635/2007',PLANALTO+'_ato2007-2010/2007/lei/l11635.htm'],['Lei 14.519/2023',PLANALTO+'_ato2023-2026/2023/lei/L14519.htm']]]
+]}
+
+const embaralhar=(lista,sorte=Math.random)=>lista.map(x=>[sorte(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])
+// Sorteia uma rodada. Cada pergunta sai com as opções misturadas.
+const rodada=(quantas,sorte=Math.random)=>embaralhar(perguntas,sorte).slice(0,quantas).map(([pergunta,certa,b,c,explica,ler])=>({pergunta,certa,opcoes:embaralhar([certa,b,c],sorte),explica,ler}))
+return {glossario,perguntas,racismo,rodada}
+})()
+if(typeof module!=='undefined')module.exports=Estudo
