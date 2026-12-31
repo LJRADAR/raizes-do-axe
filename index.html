@@ -44,6 +44,15 @@ html:has(.withYT){scroll-padding-top:250px}
 #ytLoad{background:#f44432;color:#100e0b;font-weight:bold}
 #ytMsg{color:var(--gold)}
 @media(max-height:490px) and (min-width:570px){.withYT{padding:0 12px 120px 46vw}#screenYT{width:44vw}.withYT #book[open]{inset:0 0 0 45vw;width:55vw;height:100dvh}}
+#picks{margin:20px 0 28px}#picks h3{font:800 30px BC;margin:4px 0}#picks p{font-size:14px;color:#dedbcf}
+#picks .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:8px;margin-top:12px;max-height:54dvh;overflow:auto}
+.pick,.pick a{display:flex;align-items:center;gap:10px}.pick{background:#1e201c;border-radius:9px;padding:10px}
+.pick a{flex:1;text-decoration:none;color:inherit;font-weight:bold;line-height:1.35;overflow-wrap:anywhere}
+.pick small{display:block;color:#ffca24;margin-bottom:4px;font-size:11px}
+.pick .print,.playBadge{width:50px;height:54px;flex:none;border-radius:5px;background-size:204% 204%}
+.playBadge{display:grid;place-items:center;color:#fff6d8;background:repeating-radial-gradient(circle,#242720 0 3px,#393932 4px 5px);border-bottom:3px solid #29b56b}
+.pick button{border:none;font-size:23px;padding:6px;min-width:40px}
+#picks .tools button{padding:8px;font-size:13px}
 </style><header><b>Guia afro-brasileiro</b><a href="#sobre">Sobre o guia</a></header><section><div><h1>Raízes<br><span>do Axé</span></h1><p>Religiões de matriz africana no Brasil</p></div></section><nav><button><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/></svg>Estudar</button><button><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3H19V18H12L7 22V18H3V3Z M9 9A3 3 0 1 1 13 12L12 13M12 15h.1"/></svg>Quiz</button><button><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5H21V21H3Z M7 3V7M17 3V7M3 10H21M8 15H11"/></svg>Agenda</button><button><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M18 12V21H3V5H11M8 16L9 12L19 2L22 5L12 15Z"/></svg>Diário</button><button><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 4H21V17H10L4 21V17H3Z M7 9H17 M7 12H14"/></svg>Sugestões</button><button><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 17V5L21 2V14M8 9L21 6"/><ellipse cx="5" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="15" rx="3" ry="2.5"/></svg>Pontos</button></nav><aside id=notice hidden>Armazenamento indisponível. Os registros desta sessão serão perdidos ao fechar.</aside><main></main>
 <footer id=sobre><b>Sobre o guia</b><p>Este guia introdutório apresenta algumas tradições afro-brasileiras. Os lugares citados são referências históricas e culturais. Cada casa tem seus próprios ensinamentos. Ao visitar, confirme as atividades abertas e peça permissão antes de gravar ou fotografar.</p><a href="https://educapes.capes.gov.br/bitstream/capes/1132889/2/Recurso%20did%C3%A1tico-%20Cartilha-%20Ros%C3%A3ngela.pdf#page=13">Leitura de apoio · eduCAPES ↗</a></footer>
 <script>
@@ -431,9 +440,72 @@ function ytPanel(){
  draw()
 }
 
+const picks=[
+['Oxum','Deusa do Ouro e do Amor','qUSRlVJmhnw'],
+['Iemanjá','Rainha do Mar','N-d-VmC3UIo'],
+['Xangô','Oito pontos de Xangô','6AzEXYQvCxo'],
+['Iansã','Ela é Oyá','LGiqxlN9LDM'],
+['Ogum','Coletânea de Ogum','XAzEY7A8B_I'],
+['Oxóssi','O Rei das Matas','Fm9cbGw39jk'],
+['Oxalá','Trinta pontos de Oxalá','kmZH3K75-6Q'],
+['Nanã','Reza a Nanã e Cordeiro de Nanã','W5IPrAZAs-k'],
+['Oxumarê','O arco-íris','3XLjDBLUE5w'],
+['Obaluaiê','Obaluaê · Caboclo Treme Terra','9DBks01s24E'],
+['Ossaim','Ossain e as ervas','2DloK1GyErA'],
+['Exus','Exu, a luz do meu caminho','IMg4xihC_54'],
+['Pombagiras','Maria Padilha','wIG0n8okOdA'],
+['Pretos-Velhos','Pontos de Pretos-Velhos','Y6ZPVOhm9Wk'],
+['Caboclos','Pontos de Caboclo com letra','QU0RkLsVUTA'],
+['Erês','Cosme e Damião, Erês e Ibejis','_iKaSktzUD4'],
+['Boiadeiros','Dezoito pontos de Boiadeiros','8y3wjY5vJaI'],
+['Marinheiros','Linha de Marinheiro','qUQUh8kLTUc'],
+['Baianos','Baianos na Umbanda Sagrada','5Gr24hKUVGk'],
+['Ciganos','Povo Cigano','AB9UP88_fks'],
+['Malandros','Roda de Malandro','Dut86s8eJLM'],
+['Abertura','Abertura da gira','vvjJhNyGvbU'],
+['Encerramento','Abertura e encerramento nas sete linhas','NiWSuXTnLck']
+]
+let pickFilter='Todos',pickSearch='',pickStars=new Set()
+try{pickStars=new Set(JSON.parse(localStorage.axePickStars||'[]'))}catch{}
+function catalog(){
+ const area=$('#picks')
+ area.innerHTML='<small>Seleção do guia · Umbanda</small><h3>Pontos para conhecer</h3><p>Os vídeos abrem no YouTube em outra aba. A estrela guarda o link neste navegador.</p><input type="search" aria-label="Pesquisar no catálogo" placeholder="Busque por nome ou título"><div class="tools"></div><small role="status"></small><div class="cards"></div><div class="warn"></div>'
+ const field=area.querySelector('input'),filters=area.querySelector('.tools'),cards=area.querySelector('.cards')
+ field.value=pickSearch
+ const clean=x=>norm(x).replace(/[^a-z0-9]/g,'')
+ function draw(){
+ cards.replaceChildren()
+ for(const [i,[theme,title,id]] of picks.entries()){
+ const group=i<11?'Orixás':i<21?'Linhas e entidades':'Gira'
+ if(pickFilter==='Favoritos'?!pickStars.has(id):pickFilter!=='Todos'&&pickFilter!==group)continue
+ if(!clean(theme+title).includes(clean(pickSearch)))continue
+ const row=document.createElement('div');row.className='pick'
+ const link=document.createElement('a');link.href='https://www.youtube.com/watch?v='+id;link.target='_blank';link.rel='noopener noreferrer'
+ const artist=orixas.findIndex(o=>o[0]===theme)
+ if(artist>=0)link.innerHTML=picture(artist)
+ else link.innerHTML='<span class="playBadge" aria-hidden="true">▶</span>'
+ const text=document.createElement('span'),head=document.createElement('small')
+ head.textContent=theme+' ↗';text.append(head,title);link.append(text);row.append(link)
+ const star=btn(row,pickStars.has(id)?'★':'☆',()=>{
+ if(pickStars.has(id))pickStars.delete(id);else pickStars.add(id)
+ try{localStorage.axePickStars=JSON.stringify([...pickStars])}catch{area.querySelector('.warn').textContent='Favoritos disponíveis só nesta sessão.'}
+ draw()
+ })
+ star.setAttribute('aria-label','Favoritar '+theme);star.setAttribute('aria-pressed',pickStars.has(id))
+ cards.append(row)
+ }
+ const count=cards.childElementCount
+ area.querySelector('[role=status]').textContent=count?count+(count===1?' vídeo':' vídeos'):'Nenhum vídeo nesta seleção.'
+ for(const b of filters.children)b.setAttribute('aria-pressed',b.textContent===pickFilter)
+ }
+ for(const f of ['Todos','Orixás','Linhas e entidades','Gira','Favoritos'])btn(filters,f,()=>{pickFilter=f;draw()})
+ field.oninput=()=>{pickSearch=field.value;draw()}
+ draw()
+}
+
 function sounds(){
  main.innerHTML=`<div id="sounds"><div class="soundHero">${picture(5)}<div><small>YouTube e arquivos locais</small><h2>Pontos</h2></div></div>
- <div id="youtube"><h3>▶ YouTube</h3>Copie o link em Compartilhar no YouTube e cole aqui. O vídeo fica visível enquanto você navega.
+ <div id="picks"></div><div id="youtube"><h3>▶ Seu player do YouTube</h3>Copie o link em Compartilhar no YouTube e cole aqui. O vídeo fica visível enquanto você navega.
 <input id="ytUrl" type="url" aria-label="Link do YouTube" placeholder="Link de vídeo ou playlist">
 <input id="ytTitle" maxlength="90" aria-label="Nome do link" placeholder="Nome para salvar (opcional)">
 <div class="tools"><button id="ytLoad">Abrir player</button><button id="ytSave">☆ Salvar link</button></div>
@@ -446,8 +518,8 @@ function sounds(){
  <p role="status" id="report"></p><div id="editSound"></div>
  <input type="search" aria-label="Buscar ponto" placeholder="Nome, entidade ou trecho da letra">
  <div class="tools"><select aria-label="Playlist" id="collection"></select><select aria-label="Categoria" id="genre"></select></div><div id="songs"></div></div>`
- ytPanel()
- const search=$('#sounds input[type=search]'),files=$('#files')
+ ytPanel();catalog()
+ const search=$('#sounds > input[type=search]'),files=$('#files')
  search.value=query;search.oninput=()=>{query=search.value;listTracks()}
  options($('#genre'),['Todas as categorias',...categories],genre||'Todas as categorias')
  $('#genre').onchange=e=>{genre=e.target.selectedIndex?e.target.value:'';listTracks()}
