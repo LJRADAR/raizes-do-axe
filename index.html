@@ -553,24 +553,27 @@ function traditionFilters(list){
  const box=document.createElement('div'),found=document.createElement('div'),byId=id=>Catalogo.registros.find(r=>r.id===id).nome
  const field=(key,label,options)=>'<label>'+label+'<select data-key="'+key+'">'+options.map(([v,t])=>'<option value="'+v+'">'+t+'</option>').join('')+'</select></label>'
  box.className='filters'
- box.innerHTML=field('tipo','Mostrar',[['tradicao','Tradições'],['nacao','Nações']])+field('regiao','Região',[['','Todas'],...Object.entries(Catalogo.regioes)])+field('matriz','Origem',[['','Todas'],...Object.entries(Catalogo.matrizes)])+'<small role="status"></small><button type="button">Limpar</button><p class="note">A região mostra lugares citados nos estudos. As tradições também existem em outras partes do país.</p>'
+ box.innerHTML=field('tipo','Mostrar',[['tradicao','Tradições'],['nacao','Nações'],['vertente','Vertentes']])+field('regiao','Região',[['','Todas'],...Object.entries(Catalogo.regioes)])+field('matriz','Origem',[['','Todas'],...Object.entries(Catalogo.matrizes)])+'<small role="status"></small><button type="button">Limpar</button><p class="note">A região mostra lugares citados nos estudos. As tradições também existem em outras partes do país.</p>'
  list.append(box,found)
  const fields=[...box.querySelectorAll('select')],clear=box.querySelector('button')
  function nationRow(r){
  const also=Catalogo.relacoes.filter(x=>x.de===r.id&&x.tipo==='presente-em').map(x=>byId(x.para))
+ const origin=Catalogo.relacoes.find(x=>x.de===r.id&&x.tipo==='vertente-de')
+ const kind=origin?Catalogo.tiposDeRelacao['vertente-de']+' '+byId(origin.para):r.divindades
  const b=btn(found,'',()=>location.hash='#'+r.id);b.className='falLink nations'
- b.innerHTML='<span><small>'+r.divindades+(also.length?' · '+Catalogo.tiposDeRelacao['presente-em']+' '+also.join(' e '):'')+'</small>'+r.nome+'</span><b aria-hidden="true">→</b>'
+ b.innerHTML='<span><small>'+kind+(also.length?' · '+Catalogo.tiposDeRelacao['presente-em']+' '+also.join(' e '):'')+'</small>'+r.nome+'</span><b aria-hidden="true">→</b>'
  }
  function apply(){
- const hits=Catalogo.filtrar(tradFilter),names=new Set(hits.map(r=>r.nome)),nations=tradFilter.tipo==='nacao'
- for(const f of fields)f.value=tradFilter[f.dataset.key]
+ const hits=Catalogo.filtrar(tradFilter),names=new Set(hits.map(r=>r.nome)),kind=tradFilter.tipo,nations=kind!=='tradicao'
+ for(const f of fields){f.value=tradFilter[f.dataset.key];f.parentElement.hidden=kind==='vertente'&&f.dataset.key!=='tipo'}
+ box.querySelector('.note').hidden=kind==='vertente'
  for(const row of list.querySelectorAll('details'))row.hidden=nations||!names.has(data[row.dataset.row][0])
  found.replaceChildren();if(nations)hits.forEach(nationRow)
- const word=nations?['nação','nações']:['tradição','tradições']
+ const word={nacao:['nação','nações'],vertente:['vertente','vertentes'],tradicao:['tradição','tradições']}[kind]
  box.querySelector('[role=status]').textContent=hits.length?hits.length+' '+word[Number(hits.length>1)]:'Nenhuma '+word[0]+' com esses filtros'
  clear.hidden=!tradFilter.regiao&&!tradFilter.matriz&&!nations
  }
- for(const f of fields)f.onchange=()=>{tradFilter={...tradFilter,[f.dataset.key]:f.value};apply()}
+ for(const f of fields)f.onchange=()=>{tradFilter=f.value==='vertente'?{...tradStart,tipo:'vertente'}:{...tradFilter,[f.dataset.key]:f.value};apply()}
  clear.onclick=()=>{tradFilter=tradStart;apply();fields[0].focus()}
  return apply
 }
@@ -585,8 +588,8 @@ function traditionBook(p,part){
  if(target){target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView()}
 }
 function route(){
-const nation=Catalogo.registros.find(r=>r.tipo==='nacao'&&location.hash==='#'+r.id)
-if(nation)return traditionBook(Tradicoes.paginas.find(p=>p.id==='nacoes'),nation.parte)
+const entry=Catalogo.registros.find(r=>r.tipo!=='tradicao'&&location.hash==='#'+r.id)
+if(entry)return traditionBook(Tradicoes.paginas.find(p=>p.id===(entry.pagina||'nacoes')),entry.parte)
 const page=Tradicoes.paginas.find(p=>location.hash==='#'+p.id)
 if(page)return traditionBook(page)
 if(location.hash==='#racismo-religioso')return racismBook()

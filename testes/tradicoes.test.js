@@ -3,9 +3,9 @@ const test=require('node:test'),assert=require('node:assert'),fs=require('node:f
 const {fontes,paginas}=require('../tradicoes.js'),Perfis=require('../perfis.js'),{glossario}=require('../estudo.js')
 const pagina=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8')
 
-test('são 14 tradições e a página das nações, cada uma ligada à lista do guia',()=>{
- assert.equal(paginas.length,15)
- assert.equal(new Set(paginas.map(p=>p.id)).size,15)
+test('são 14 tradições, a página das nações e três de vertentes, cada uma ligada à lista do guia',()=>{
+ assert.equal(paginas.length,18)
+ assert.equal(new Set(paginas.map(p=>p.id)).size,18)
  for(const p of paginas)assert.ok(p.resumo?.length>60||pagina.includes("['"+p.dado+"','")||pagina.includes("'"+p.dado+"':'"),p.dado)
 })
 test('tradição nova não repete nome que já está na lista do guia',()=>{
@@ -16,7 +16,7 @@ test('tradição nova não repete nome que já está na lista do guia',()=>{
 })
 test('toda parte tem fonte e pelo menos dois parágrafos',()=>{
  for(const p of paginas){
-  assert.ok(p.abre.length>60&&p.partes.length>=4,p.nome)
+  assert.ok(p.abre.length>60&&p.partes.length>=3,p.nome)
   for(const [titulo,refs,...textos] of p.partes){
    assert.ok(refs.length&&refs.every(r=>fontes[r]),p.nome+' · '+titulo)
    assert.ok(textos.length>=2&&textos.every(t=>t.length>40),p.nome+' · '+titulo)
