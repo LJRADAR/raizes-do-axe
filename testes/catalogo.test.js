@@ -77,11 +77,12 @@ test('os filtros combinam região, origem e tipo',()=>{
 test('rascunho nunca sai do filtro',()=>{
  assert.deepEqual(filtrar({tipo:'tradicao'},[{...registros[0],situacao:'rascunho'}]),[])
 })
-test('os 23 pontos continuam no catálogo, sem vídeo repetido e ligados a uma tradição',()=>{
- assert.equal(midias.length,23);assert.equal(new Set(midias.map(m=>m.youtube)).size,23)
+test('os 23 pontos da Umbanda continuam, e os 21 vídeos novos têm canal e tradição',()=>{
+ assert.equal(midias.length,44);assert.equal(new Set(midias.map(m=>m.youtube)).size,44)
+ assert.equal(midias.filter(m=>m.tradicao==='tradicao-umbanda').length,23)
  const total=g=>midias.filter(m=>m.grupo===g).length
- assert.deepEqual([total('Orixás'),total('Linhas e entidades'),total('Gira')],[11,10,2])
- for(const m of midias){assert.match(m.youtube,/^[\w-]{11}$/);assert.ok(m.tema&&m.titulo&&ids.has(m.tradicao),m.titulo)}
+ assert.deepEqual([total('Orixás'),total('Linhas e entidades'),total('Gira'),total('Cantos e toques'),total('Para ver e entender')],[11,10,2,15,6])
+ for(const m of midias){assert.match(m.youtube,/^[\w-]{11}$/);assert.ok(m.tema&&m.titulo&&m.canal&&ids.has(m.tradicao),m.titulo)}
 })
 test('a página carrega o catálogo antes do código principal',()=>{
  assert.match(pagina,/src="tradicoes\.js"><\/script><script src="catalogo\.js"><\/script><script>\r?\n/)
