@@ -6,7 +6,7 @@ const pagina=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8')
 test('cada arquivo leva o código da versão atual',()=>assert.ok(pagina===marcar(pagina),'Rode: node testes/versao.js'))
 test('nenhum arquivo do guia fica sem código',()=>{
  const arquivos=[...pagina.matchAll(/<script src="([^"]+)"/g)].map(m=>m[1])
- assert.equal(arquivos.length,5)
+ assert.equal(arquivos.length,6)
  for(const a of arquivos)assert.match(a,/^[\w-]+\.js\?v=[0-9a-f]{8}$/)
 })
 test('nenhuma fonte usa endereço que saiu do ar',()=>{
