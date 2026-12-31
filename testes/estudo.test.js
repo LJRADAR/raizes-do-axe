@@ -1,0 +1,39 @@
+// Rodar: node --test testes/estudo.test.js
+const test=require('node:test'),assert=require('node:assert'),fs=require('node:fs'),path=require('node:path')
+const {glossario,perguntas,racismo,rodada}=require('../estudo.js'),Perfis=require('../perfis.js')
+const pagina=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8')
+const ids=new Set([...Perfis.orixas.map(o=>'orixa-'+o.id),...[...Perfis.pombagiras,...Perfis.linhas].map(e=>'entidade-'+e.id)])
+const existe=h=>h==='#racismo-religioso'||ids.has(h.slice(1))||pagina.includes("'"+h.replace(/^#(orixa|entidade)-/,'')+"'")
+
+test('glossário tem palavras únicas, com texto e fonte',()=>{
+ assert.equal(new Set(glossario.map(g=>g[0])).size,glossario.length)
+ for(const [palavra,texto,url,nome] of glossario){
+  assert.ok(texto.length>30&&nome,palavra)
+  assert.ok(url==='#racismo-religioso'||new URL(url).protocol==='https:',palavra)
+ }
+})
+test('perguntas têm três opções diferentes, explicação e página existente',()=>{
+ assert.equal(new Set(perguntas.map(p=>p[0])).size,perguntas.length)
+ for(const [q,a,b,c,explica,ler] of perguntas){
+  assert.equal(new Set([a,b,c]).size,3,q);assert.ok(explica.length>20,q)
+  assert.ok(!ler||existe(ler),ler)
+ }
+})
+test('a rodada não repete perguntas e sempre inclui a resposta certa',()=>{
+ for(let k=0;k<200;k++){
+  const r=rodada(5)
+  assert.equal(new Set(r.map(x=>x.pergunta)).size,5)
+  for(const x of r){assert.equal(x.opcoes.length,3);assert.ok(x.opcoes.includes(x.certa))}
+ }
+})
+test('a resposta certa não fica sempre na mesma posição',()=>{
+ const lugares=new Set();for(let k=0;k<100;k++)for(const x of rodada(5))lugares.add(x.opcoes.indexOf(x.certa))
+ assert.equal(lugares.size,3)
+})
+test('a página de denúncia tem 190, 100, WhatsApp oficial e só fontes https',()=>{
+ assert.deepEqual(racismo.acoes.map(a=>a[1]),['tel:190','tel:100','https://wa.me/5561996110100'])
+ for(const [titulo,textos,fontes] of racismo.partes){
+  assert.ok(textos.length&&fontes.length,titulo)
+  for(const [,url] of fontes)assert.equal(new URL(url).protocol,'https:')
+ }
+})
