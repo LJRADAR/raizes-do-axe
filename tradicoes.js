@@ -14,6 +14,14 @@ const ENIGMA='https://revistas.usp.br/ra/article/download/186652/173571/500520#p
 const TERECO='https://www.gpmina.ufma.br/wp-content/uploads/2017/03/Encantaria-de-Barba-Soeira.pdf#page='
 const BABASSUE='https://www.repositorio.ufpa.br/bitstream/2011/17250/1/Dissertacao_DivinaSantaBarbara.pdf#page='
 const CURA='https://www.redalyc.org/pdf/4056/405641281003.pdf#page='
+const JUREMACG='https://bdtd.ufcg.edu.br/bitstream/riufcg/34589/1/A%20JUREMA%20SAGRADA%20-%20I%20SEMIN%c3%81RIO%20NACIONAL%20FONTES%20HIST%c3%93RICAS%20GT%2016%202009.pdf#page='
+const ACAIS='https://conferencias.ufsc.br/index.php/enancib/2019/paper/download/1095/711#page='
+const CATIMBO='https://periodicos.uem.br/ojs/index.php/Dialogos/article/download/59771/751375153291#page='
+const CABOCLO='https://reginaldoprandi.fflch.usp.br/sites/reginaldoprandi.fflch.usp.br/files/inline-files/Candomble_de_caboclo_em_%20Sao_Paulo.pdf#page='
+const ROTA='https://seer.ufrgs.br/index.php/debatesdoner/article/download/106250/60097/455648#page='
+const OMOLOCO='https://periodicos.ufpb.br/index.php/religare/article/download/59595/35066/176622#page='
+const VOTO='https://periodicos.uem.br/ojs/index.php/RbhrAnpuh/article/download/65915/751375155769#page='
+const CABULA='https://periodicos.unb.br/index.php/revistacalundu/article/download/7634/6303#page='
 
 const fontes={
  prandi3:[PRANDI+3,'USP · Reginaldo Prandi, Deuses africanos no Brasil, p. 3'],
@@ -70,7 +78,38 @@ const fontes={
  cura7:[CURA+7,'USP · Mundicarmo Ferretti, Brinquedo de Cura, p. 7'],
  cura8:[CURA+8,'USP · Mundicarmo Ferretti, Brinquedo de Cura, p. 8, 11 e 12'],
  cura9:[CURA+9,'USP · Mundicarmo Ferretti, Brinquedo de Cura, p. 9 e 10'],
- maues:['https://www.scielo.br/j/ea/a/WNMqZ8vbRk3khRh5nRsTtQz/?lang=pt','Estudos Avançados · Raymundo Heraldo Maués, a religião do caboclo amazônico']
+ maues:['https://www.scielo.br/j/ea/a/WNMqZ8vbRk3khRh5nRsTtQz/?lang=pt','Estudos Avançados · Raymundo Heraldo Maués, a religião do caboclo amazônico'],
+ jurema1:['https://www.ea.fflch.usp.br/sites/ea.fflch.usp.br/files/inline-files/Jurema.pdf#page=1','USP · Marcus Vinícius Barreto, Jurema, p. 1'],
+ jurema5:['https://www.redalyc.org/pdf/770/77026210008.pdf#page=5','Afro-Ásia · Michelle Rodrigues e Roberta Campos, Caminhos da visibilidade, p. 5 e 6'],
+ juremacg5:[JUREMACG+5,'UFCG · Luiz Francisco da Silva Junior, A Jurema Sagrada, p. 5 e 6'],
+ juremacg8:[JUREMACG+8,'UFCG · Luiz Francisco da Silva Junior, p. 8'],
+ acais3:[ACAIS+3,'ENANCIB · Almeida e Azevedo Netto, a memória da Jurema em Alhandra, p. 3 a 5'],
+ acais11:[ACAIS+11,'ENANCIB · Almeida e Azevedo Netto, p. 5, 11 e 12'],
+ leijurema:['https://sapl.al.pb.leg.br/media/sapl/public/normajuridica/2025/17810/lei_13.760.pdf','Assembleia Legislativa da Paraíba · Lei nº 13.760, de 2025'],
+ pljurema4:['https://sapl.al.pb.leg.br/media/sapl/public/materialegislativa/2025/130467/pl_jurema_sagrada_1.pdf#page=4','Assembleia Legislativa da Paraíba · projeto de lei da Jurema, p. 4'],
+ catimbo3:[CATIMBO+3,'UEM · Marcos Diniz Silva e Artur Cesar Isaia, Do Catimbó, p. 3'],
+ catimbo4:[CATIMBO+4,'UEM · Marcos Diniz Silva e Artur Cesar Isaia, p. 4 a 6, 8 e 9'],
+ catimbo10:[CATIMBO+10,'UEM · Marcos Diniz Silva e Artur Cesar Isaia, p. 10 e 12 a 14'],
+ recife3:['https://abpn.emnuvens.com.br/site/article/download/675/659/1468#page=3','ABPN · José Bento Rosa da Silva, O paraíso do catimbó, p. 3, 4 e 10 a 12'],
+ caboclo1:[CABOCLO+1,'USP · Prandi, Vallado e Souza, Candomblé de caboclo em São Paulo, p. 1'],
+ caboclo2:[CABOCLO+2,'USP · Prandi, Vallado e Souza, p. 2 e 3'],
+ caboclo3:[CABOCLO+3,'USP · Prandi, Vallado e Souza, p. 3 e 4'],
+ caboclo5:[CABOCLO+5,'USP · Prandi, Vallado e Souza, p. 2, 5 e 6'],
+ caboclo7:[CABOCLO+7,'USP · Prandi, Vallado e Souza, p. 2, 3, 5 e 7'],
+ rota12:[ROTA+12,'UFRGS · Miriam Rabelo e Clara Flaksman, Na rota dos caboclos, p. 8, 12 e 13'],
+ rota15:[ROTA+15,'UFRGS · Miriam Rabelo e Clara Flaksman, Na rota dos caboclos, p. 15'],
+ umbandas11:['https://revistas.ufpr.br/relegens/article/download/31041/20751#page=11','UFPR · André de Oliveira Pinheiro, Umbandas, p. 11'],
+ voto4:[VOTO+4,'UEM · Joana Bahia e Farlen Nogueira, Umbandista vota em umbandista, p. 4'],
+ voto16:[VOTO+16,'UEM · Joana Bahia e Farlen Nogueira, Umbandista vota em umbandista, p. 16'],
+ omoloco12:[OMOLOCO+12,'UFPB · Joana Bahia e Farlen Nogueira, Você sabe o que é macumba?, p. 12 a 14'],
+ omoloco13:[OMOLOCO+13,'UFPB · Joana Bahia e Farlen Nogueira, p. 13, 15 e 16'],
+ omoloco17:[OMOLOCO+17,'UFPB · Joana Bahia e Farlen Nogueira, p. 17, 18 e 23'],
+ omoloco20:[OMOLOCO+20,'UFPB · Joana Bahia e Farlen Nogueira, p. 20 a 22'],
+ cabula2:[CABULA+2,'UnB · Guilherme e Nilo Nogueira, p. 2, 3, 11, 12 e 15 a 17'],
+ cabula4:[CABULA+4,'UnB · Guilherme e Nilo Nogueira, a Cabula capixaba, p. 4 a 6'],
+ cabula5:[CABULA+5,'UnB · Guilherme e Nilo Nogueira, p. 4, 5, 9, 10, 13 e 15'],
+ cabula6:[CABULA+6,'UnB · Guilherme e Nilo Nogueira, p. 6 e 11'],
+ cabula7:[CABULA+7,'UnB · Guilherme e Nilo Nogueira, p. 7 a 9 e 14']
 }
 
 // dado: palavra ou tradição da lista do guia que abre a página. leia: [texto, endereço].
@@ -178,7 +217,62 @@ partes:[
 ['Quem cura é o caruana',['maues'],'Na pajelança cabocla, acredita-se que quem cura são os caruanas, e o pajé empresta o corpo. Para isso ele precisa ter o dom e se preparar com um pajé experiente.','Muitos preferem ser chamados de curadores e se consideram católicos. A sessão acontece à noite e começa com orações diante das imagens dos santos.'],
 ['A Cura no Maranhão',['cura8'],'Nos terreiros de São Luís, a pajelança de negros é mais conhecida como Cura. O Brinquedo de Cura é a noite aberta ao público. O pajé canta e dança com penacho e maracá, e o povo acompanha com palmas.','A Cura é chamada de linha de água doce, e a Mina, de linha de água salgada. Muitas casas têm as duas. A Casa das Minas e a Casa de Nagô não fazem pajelança.'],
 ['Curar era crime',['cura9'],'Em 1848, a vila de Codó já previa multa e prisão para quem curasse feitiços. Mesmo assim, o povo continuou procurando os pajés.','Amélia Rosa, mulher negra alforriada de São Luís, ficou conhecida como rainha da pajelança. Foi presa por fazer rituais em casa. Em 1876 respondeu a outro processo, acusada de maus-tratos a uma mulher escravizada, e foi condenada a dez anos.']],
-leia:[['Tambor de Mina','#tradicao-tambor-de-mina'],['Babassuê','#tradicao-babassue'],['Terecô','#tradicao-tereco']]}
+leia:[['Tambor de Mina','#tradicao-tambor-de-mina'],['Babassuê','#tradicao-babassue'],['Terecô','#tradicao-tereco']]},
+
+{id:'tradicao-jurema-sagrada',nome:'Jurema Sagrada',dado:'Jurema Sagrada',tema:'Paraíba, Pernambuco e outros estados do Nordeste',cor:'#8fd19e',
+resumo:'Religião de origem indígena, forte no Nordeste, ligada à árvore da jurema e ao trabalho dos mestres e das mestras.',
+abre:'Em Alhandra, na Paraíba, contam os mais velhos que ninguém arrancava uma folha de jurema sem pedir licença. A árvore dá nome a uma religião inteira.',
+partes:[
+['Uma árvore, uma bebida, uma religião',['jurema1','juremacg5'],'Jurema é o nome de uma árvore do Nordeste. É também o nome de uma bebida ritual e dos cultos em que ela aparece. Os estudiosos concordam, quase todos, que a origem é indígena.','O maracá, os cânticos e a fumaça do cachimbo aparecem em quase todas as cerimônias. Povos indígenas têm seus próprios ritos com a jurema, diferentes dos ritos dos terreiros.'],
+['Mestres e cidades',['jurema5','juremacg8'],'As entidades mais características são os mestres e as mestras. São pessoas que viveram e que, depois da morte, voltam para ajudar. Também há caboclos, e em muitas casas aparecem exus, ciganos e pretos-velhos.','Uma das entidades mais conhecidas é Malunguinho, ligado ao quilombo do Catucá, em Pernambuco. Os juremeiros falam ainda em cidades da jurema, lugares sagrados ligados a um mestre. Em 1975, o pesquisador René Vandezande contou dez delas em Alhandra.'],
+['As duas Marias do Acais',['acais3'],'Alhandra é chamada de berço da Jurema. A cidade nasceu de um aldeamento indígena. Ali, o Sítio do Acais pertenceu a Maria Gonçalves de Barros, a primeira Maria do Acais, irmã do último regente dos índios.','A sobrinha dela, Maria Eugênia Gonçalves Guimarães, foi a segunda Maria do Acais. Era uma mestra famosa no começo do século 20 e morreu em 1937. O filho Flósculo continuou o trabalho até morrer, em 1959.'],
+['O sítio destruído e o tombamento',['acais11'],'A última dona da família morreu em 2008. Depois disso, a casa, o coreto e os pés de jurema consagrados foram destruídos. A comunidade de terreiro fez passeatas e levou o caso aos jornais.','Em setembro de 2009, o órgão de patrimônio da Paraíba aprovou a proteção do lugar. Ficaram de pé a capela de São João Batista, de 1932, e o túmulo de Mestre Flósculo.'],
+['Hoje',['jurema5','leijurema'],'Em muitos terreiros de Pernambuco, Jurema e Candomblé dividem a mesma casa, com cultos separados. Também há casas só de Jurema. As festas têm toadas em português e ritmo de coco. A jurema de mesa é mais reservada, com menos gente e roupa branca.','Em 2025, uma lei estadual reconheceu a Jurema Sagrada como patrimônio imaterial da Paraíba.']],
+leia:[['Catimbó','#tradicao-catimbo'],['Umbanda','#tradicao-umbanda'],['Xangô do Nordeste','#tradicao-xango-do-nordeste'],['Pajelança','#tradicao-pajelanca']]},
+
+{id:'tradicao-catimbo',nome:'Catimbó',dado:'Catimbó',tema:'Nordeste, com registros no Recife, em Natal e na Paraíba',cor:'#e0b07f',
+resumo:'Nome antigo de cultos do Nordeste ligados à jurema, aos mestres e à fumaça do cachimbo. Hoje essa religião é mais conhecida como Jurema Sagrada.',
+abre:'Em 1916, no Recife, a polícia mandou um curador parar de atender. Ele respondeu que a Constituição lhe dava esse direito. Era conhecido como Bento Milagroso.',
+partes:[
+['Uma palavra que pesa',['catimbo10','acais3'],'Catimbó é um nome antigo para cultos do Nordeste ligados à jurema, aos mestres e à fumaça do cachimbo. Hoje essa religião é mais conhecida como Jurema Sagrada.','A palavra foi muito usada para ofender. Um estudo feito em Alhandra diz que ela hoje aparece mais com esse sentido ruim. Por isso, vale ouvir como cada casa prefere ser chamada.'],
+['O fumo e a jurema',['catimbo4'],'O sociólogo Roger Bastide viu no catimbó uma origem indígena, com o fumo como planta sagrada. Ele registrou também uma lenda em que a Virgem esconde o menino Jesus num pé de jurema.','Luís da Câmara Cascudo deu mais peso à magia vinda da Europa. O historiador Durval Muniz de Albuquerque Júnior critica essa leitura, porque ela enfraquece a parte negra dessa história.'],
+['Mário de Andrade foi ouvir',['catimbo3','pljurema4'],'Entre 1928 e 1929, o escritor Mário de Andrade viajou pelo Nordeste e anotou melodias de catimbó. Foram 30 em Natal e 14 entre a Paraíba e Pernambuco.','Em 1933, ele falou sobre isso na conferência Música de Feitiçaria no Brasil. Em 1938, uma missão de pesquisa idealizada por ele registrou mesas de catimbó na Paraíba.'],
+['A polícia e a Constituição',['recife3'],'O Código Penal de 1890 punia o espiritismo e o curandeirismo. No Recife do começo do século 20, jornais publicavam denúncias contra casas de catimbó.','Bento Milagroso disse à polícia que não explorava ninguém e que sofria com a concorrência dos médicos. Outra voz, em 1905, já lembrava no jornal que a lei garantia a liberdade de culto. E havia soldados entre os que assistiam às sessões.'],
+['Da mesa ao terreiro',['catimbo10','pljurema4'],'Na Paraíba, uma lei de 1966 liberou os cultos, mas com autorização da polícia e filiação a uma federação. Muitos mestres se aproximaram da Umbanda para escapar da repressão.','As antigas mesas de cura foram dando lugar aos terreiros. O catimbó não sumiu: mudou de forma e, em muitos lugares, de nome. Hoje a Jurema já chegou a Portugal.']],
+leia:[['Jurema Sagrada','#tradicao-jurema-sagrada'],['Umbanda','#tradicao-umbanda'],['Xangô do Nordeste','#tradicao-xango-do-nordeste']]},
+
+{id:'tradicao-candomble-de-caboclo',nome:'Candomblé de Caboclo',dado:'Candomblé de Caboclo',tema:'Bahia, com presença no Rio de Janeiro e em São Paulo',cor:'#b5d56a',
+resumo:'Culto aos caboclos, vistos como os primeiros donos da terra. O nome teria surgido na Bahia, e hoje ele quase sempre vive junto de um terreiro de outra nação.',
+abre:'Nos anos 1930, em Salvador, Mãe Sabina explicou sua casa a uma pesquisadora americana. Primeiro ela louvava os orixás. Depois, os caboclos, porque eles foram os primeiros donos da terra.',
+partes:[
+['Os donos da terra',['caboclo1','rota15'],'Uma explicação conhecida, defendida pelo antropólogo Jocélio Teles dos Santos, começa com africanos de origem banto. Os inquices, divindades deles, eram ligados à terra da África. No Brasil, eles passaram a honrar os ancestrais daqui: os indígenas.','Assim o caboclo passou a ser festejado como dono da terra. Na Bahia, ele também é lembrado no Dois de Julho, data da independência no estado, como herói.'],
+['Um nome para separar',['caboclo2'],'O nome teria surgido na Bahia, entre pessoas do candomblé queto. Servia para marcar diferença: de um lado os terreiros africanos, de outro os de caboclo.','Essas casas foram tratadas como inferiores, até por pesquisadores. Segundo Prandi, Vallado e Souza, o primeiro estudo profundo sobre o tema só saiu em 1995: o livro O dono da terra, do próprio Jocélio.'],
+['Quem são os caboclos',['caboclo5'],'Os mais conhecidos são os caboclos de pena, espíritos de indígenas. Mas há também boiadeiros, que trabalharam com o gado no sertão, e marujos, que vieram do mar.','Eles são vistos como espíritos, não como deuses. No candomblé, são considerados filhos dos orixás: quem é de Oxum costuma ter caboclo de Oxum.'],
+['Caboclo conversa',['caboclo7'],'O orixá dança e quase não fala. O caboclo conversa com quem o procura, dá conselho, indica folhas e brinca. As cantigas são em português, e os atabaques são tocados com as mãos.','Para receber um caboclo, não é preciso passar por uma iniciação longa como a do orixá. Em algumas casas há um batismo, que é bem mais simples.'],
+['Hoje, dentro de outras casas',['caboclo3','rota12'],'É raro encontrar um candomblé de caboclo sozinho. Quase sempre ele vive junto de um terreiro de outra nação, com espaço e dias próprios. A ligação mais forte é com o candomblé angola.','No Recôncavo Baiano, algumas casas usam o nome giro de caboclo. Um dirigente de Santo Amaro explicou que o dele reúne caboclo, candomblé e umbanda. Para as pesquisadoras Miriam Rabelo e Clara Flaksman, essa mistura quer dizer convivência, não confusão.']],
+leia:[['Candomblé','#tradicao-candomble'],['Umbanda','#tradicao-umbanda'],['Nações do Candomblé','#nacoes'],['Caboclos','#entidade-caboclos'],['Boiadeiros','#entidade-boiadeiros']]},
+
+{id:'tradicao-omoloco',nome:'Omolocô',dado:'Omolocô',tema:'Rio de Janeiro',cor:'#8fb8ff',
+resumo:'Tradição do Rio de Janeiro que fica entre o Candomblé e a Umbanda. Sua voz mais conhecida foi Tancredo da Silva Pinto.',
+abre:'Um sambista de Cantagalo passou a vida defendendo que a Umbanda tinha nascido na África. Tancredo da Silva Pinto virou a voz mais conhecida do Omolocô.',
+partes:[
+['Entre o Candomblé e a Umbanda',['umbandas11','voto4'],'O Omolocô cultua orixás e se aproxima do Candomblé nos ritos. Também trabalha com caboclos, pretos-velhos e crianças, como a Umbanda. Muitos o chamam de Umbanda Omolocô.','Os estudos não contam a origem do mesmo jeito. Joana Bahia e Farlen Nogueira dizem que essa forma de Umbanda foi criada por Tancredo. André Pinheiro diz que ela ressurgiu com ele, ou seja, que já existia.'],
+['Tancredo da Silva Pinto',['omoloco12'],'Tancredo era um homem negro, nascido em Cantagalo, no interior do Rio, em 1905. Morreu em 1979.','Também foi compositor. É coautor de General da Banda, sucesso de 1949 na voz de Blecaute. Em 1950, fundou uma confederação para reunir e defender os terreiros. Escreveu por 25 anos no jornal O Dia.'],
+['Uma Umbanda africana',['omoloco13','voto16'],'Na época, parte dos umbandistas queria se afastar do que era africano. Era a chamada Umbanda branca. Tancredo defendia o contrário: para ele, a Umbanda vinha de Angola.','A briga foi parar nos jornais. Em 1954, um texto dizia que Umbanda não era Candomblé. Mesmo assim, os dois lados se uniram quando a Igreja Católica atacou os terreiros.'],
+['Iemanjá na praia',['omoloco17'],'Nos anos 1950, Tancredo e seu grupo ajudaram a fazer das festas de Iemanjá um grande encontro nas praias do Rio.','Mas as flores para Iemanjá já existiam antes dele. Muitas mãos construíram o costume, e a imagem de Iemanjá também era disputada: para uns, negra e africana; para outros, branca e próxima de Nossa Senhora.'],
+['A macumba no Maracanã',['omoloco20'],'Em 13 de maio de 1965, dia da abolição, o grupo levou a religião ao Maracanã. O evento perguntava ao público se sabia o que era macumba. Cerca de duas mil pessoas teriam ido.','Mãe Senhora, do Ilê Axé Opô Afonjá, de Salvador, teria sido homenageada como mãe preta do ano. Líderes da Umbanda branca criticaram a festa e não aceitaram o convite.']],
+leia:[['Umbanda','#tradicao-umbanda'],['Candomblé','#tradicao-candomble'],['Iemanjá','#orixa-iemanja'],['Quimbanda','#tradicao-quimbanda']]},
+
+{id:'tradicao-cabula',nome:'Cabula',dado:'Cabula',tema:'Espírito Santo',cor:'#d6a8ff',
+resumo:'Religião de raiz centro-africana formada no Espírito Santo ainda no Brasil Colônia. Parte dela segue viva em palavras e gestos de outras casas.',
+abre:'O único retrato antigo de um ritual da Cabula foi escrito por um bispo que era contra ela. Mais de cem anos depois, a família de um cabuleiro resolveu contar o outro lado.',
+partes:[
+['Uma religião capixaba',['cabula4'],'A Cabula é uma religião de raiz centro-africana, formada ainda no Brasil Colônia na região do atual Espírito Santo. O escritor Nei Lopes a vê como a primeira a ganhar nome próprio a partir dos calundus.','Há quem diga que ela veio da Bahia. Guilherme e Nilo Nogueira, autores do estudo usado aqui, acham mais provável o caminho contrário.'],
+['O olhar do bispo',['cabula6'],'O registro mais antigo é do bispo católico Dom João Batista Corrêa Nery, do século 19. Ele descreveu reuniões na mata, chamadas de mesas. O texto foi republicado pelo médico Nina Rodrigues.','O bispo escrevia como adversário. Ele falou, por exemplo, em pena de morte para quem contasse o segredo. Os autores do estudo acham que isso parece exagero.'],
+['Palavras que ficaram',['cabula7'],'O chefe da mesa era chamado de enbanda. O ajudante era o cambone. A reunião era a engira, e os espíritos eram os tatás.','Quem conhece a Umbanda percebe o parentesco: gira, cambone, umbanda. Os autores veem a Cabula como uma das raízes da Umbanda e da Quimbanda, pelo caminho da macumba carioca.'],
+['Pai Nepanji',['cabula2'],'Pai Nepanji foi iniciado na Cabula em 1938, ainda criança, em Celina, no município de Alegre, no Espírito Santo. Depois levou seu trabalho para Belo Horizonte, numa casa de Candomblé e Umbanda fundada em 1961.','Os autores do estudo são o filho e o neto dele. Por isso conhecem a história de perto, e isso também precisa ser dito. Eles avisam que alguns segredos não foram contados nem à família.'],
+['Ainda existe?',['cabula5'],'Há sinais da Cabula no Espírito Santo até os anos 1970. Nos anos 1980, um terreiro foi visto em Vespasiano, Minas Gerais. Na época do estudo, em 2017, Pai Nepanji não conhecia casa cabuleira aberta. Há notícias de alguns terreiros em Santa Catarina, mas os autores acham as informações incompletas.','Parte da Cabula segue viva nas palavras e nos gestos de outras casas. O bispo não falou de mulheres, mas a família conta de uma cabuleira iniciada, Regina Nogueira.']],
+leia:[['Umbanda','#tradicao-umbanda'],['Quimbanda','#tradicao-quimbanda'],['Nações do Candomblé','#nacoes']]}
 ]
 return {fontes,paginas}
 })()

@@ -45,11 +45,11 @@ test('as fontes próprias do catálogo são https e usadas',()=>{
  const uso=JSON.stringify([registros,relacoes])
  for(const [chave,[url,nome]] of Object.entries(Catalogo.fontes)){assert.equal(new URL(url).protocol,'https:');assert.ok(nome&&uso.includes('"'+chave+'"'),chave);assert.ok(!Tradicoes.fontes[chave],chave)}
 })
-test('sem filtro aparecem as nove tradições na ordem do guia',()=>{
- assert.deepEqual(nomes(filtrar({tipo:'tradicao'})),['Candomblé','Umbanda','Tambor de Mina','Batuque','Xangô do Nordeste','Quimbanda','Terecô','Babassuê','Pajelança'])
+test('sem filtro aparecem as 14 tradições na ordem do guia',()=>{
+ assert.deepEqual(nomes(filtrar({tipo:'tradicao'})),['Candomblé','Umbanda','Tambor de Mina','Batuque','Xangô do Nordeste','Quimbanda','Terecô','Babassuê','Pajelança','Jurema Sagrada','Catimbó','Candomblé de Caboclo','Omolocô','Cabula'])
 })
 test('os filtros combinam região, origem e tipo',()=>{
- assert.deepEqual(nomes(filtrar({tipo:'tradicao',regiao:'sudeste'})),['Umbanda','Quimbanda'])
+ assert.deepEqual(nomes(filtrar({tipo:'tradicao',regiao:'sudeste'})),['Umbanda','Quimbanda','Candomblé de Caboclo','Omolocô','Cabula'])
  assert.deepEqual(nomes(filtrar({tipo:'tradicao',regiao:'norte'})),['Babassuê','Pajelança'])
  assert.deepEqual(nomes(filtrar({tipo:'tradicao',regiao:'sul',matriz:'jeje'})),['Candomblé','Batuque'])
  assert.deepEqual(nomes(filtrar({tipo:'nacao',matriz:'banto'})),['Angola','Congo'])
