@@ -8,18 +8,31 @@ const ids=new Set(registros.map(r=>r.id)),nomes=lista=>lista.map(r=>r.nome)
 
 test('os ids não se repetem',()=>assert.equal(ids.size,registros.length))
 test('toda tradição do catálogo tem página, e toda página de tradição está no catálogo',()=>{
- const paginas=Tradicoes.paginas.filter(p=>p.id!=='nacoes').map(p=>p.id)
+ const paginas=Tradicoes.paginas.filter(p=>p.id.startsWith('tradicao-')).map(p=>p.id)
  assert.deepEqual(registros.filter(r=>r.tipo==='tradicao').map(r=>r.id).sort(),paginas.sort())
  for(const r of registros.filter(r=>r.tipo==='tradicao'))assert.equal(r.nome,Tradicoes.paginas.find(p=>p.id===r.id).dado)
 })
-test('toda nação aponta para uma parte que existe na página das nações',()=>{
- const partes=Tradicoes.paginas.find(p=>p.id==='nacoes').partes.map(p=>p[0])
- for(const r of registros.filter(r=>r.tipo==='nacao'))assert.ok(partes.includes(r.parte),r.nome)
+test('toda nação e toda vertente abrem uma página e, quando indicada, uma ficha que existe',()=>{
+ for(const r of registros.filter(r=>r.tipo!=='tradicao')){
+  const p=Tradicoes.paginas.find(p=>p.id===(r.pagina||'nacoes'))
+  assert.ok(p,r.nome);assert.ok(r.parte?p.partes.some(x=>x[0]===r.parte):r.pagina===r.id,r.nome)
+ }
+})
+test('as vertentes pedidas no plano estão no catálogo, ligadas à Umbanda ou à Quimbanda',()=>{
+ const de=t=>relacoes.filter(r=>r.tipo==='vertente-de'&&r.para===t).map(r=>registros.find(x=>x.id===r.de).nome)
+ assert.deepEqual(de('tradicao-umbanda'),['Umbanda Tradicional','Umbanda Branca','Umbanda Popular','Umbanda Esotérica','Umbanda Iniciática','Umbanda Sagrada','Umbanda Traçada','Almas e Angola','Umbandaime'])
+ assert.deepEqual(de('tradicao-quimbanda'),['Quimbanda Nagô','Quimbanda Malei','Quimbanda de Almas','Quimbanda Angola','Quimbanda Luciferiana'])
+ assert.equal(filtrar({tipo:'vertente'}).length,14)
+ assert.deepEqual(nomes(filtrar({tipo:'nacao'})),['Ketu','Jeje','Angola','Congo','Ijexá'])
+})
+test('linha sem estudo acadêmico avisa que a fonte é de praticantes',()=>{
+ const p=Tradicoes.paginas.find(p=>p.id==='linhas-da-quimbanda').partes.find(x=>x[0]==='Malei, Almas e Angola')
+ assert.ok(p[1].every(k=>fontes[k][1].startsWith('Texto de praticantes')))
 })
 test('região e origem têm rótulo conhecido e fonte cadastrada',()=>{
  for(const r of registros){
   for(const campo of ['regioes','matrizes']){
-   assert.ok(Object.keys(r[campo]).length,r.nome+' · '+campo)
+   assert.equal(Object.keys(r[campo]).length>0,r.tipo!=='vertente',r.nome+' · '+campo)
    for(const [valor,refs] of Object.entries(r[campo])){
     assert.ok(Catalogo[campo][valor],r.nome+' · '+valor)
     assert.ok(refs.length&&refs.every(k=>fontes[k]),r.nome+' · '+valor)

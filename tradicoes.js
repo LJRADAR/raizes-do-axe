@@ -22,6 +22,9 @@ const ROTA='https://seer.ufrgs.br/index.php/debatesdoner/article/download/106250
 const OMOLOCO='https://periodicos.ufpb.br/index.php/religare/article/download/59595/35066/176622#page='
 const VOTO='https://periodicos.uem.br/ojs/index.php/RbhrAnpuh/article/download/65915/751375155769#page='
 const CABULA='https://periodicos.unb.br/index.php/revistacalundu/article/download/7634/6303#page='
+const VERT='https://revistas.ufpr.br/relegens/article/download/31041/20751#page='
+const WEBER='https://ojs.sites.ufsc.br/index.php/sceh/article/download/461/192#page='
+const NUMEN='https://periodicos.ufjf.br/index.php/numen/article/download/48516/29305/220186#page='
 
 const fontes={
  prandi3:[PRANDI+3,'USP · Reginaldo Prandi, Deuses africanos no Brasil, p. 3'],
@@ -109,7 +112,27 @@ const fontes={
  cabula4:[CABULA+4,'UnB · Guilherme e Nilo Nogueira, a Cabula capixaba, p. 4 a 6'],
  cabula5:[CABULA+5,'UnB · Guilherme e Nilo Nogueira, p. 4, 5, 9, 10, 13 e 15'],
  cabula6:[CABULA+6,'UnB · Guilherme e Nilo Nogueira, p. 6 e 11'],
- cabula7:[CABULA+7,'UnB · Guilherme e Nilo Nogueira, p. 7 a 9 e 14']
+ cabula7:[CABULA+7,'UnB · Guilherme e Nilo Nogueira, p. 7 a 9 e 14'],
+ vert7:[VERT+7,'UFPR · André de Oliveira Pinheiro, Umbandas, p. 7 a 10'],
+ vert8:[VERT+8,'UFPR · André de Oliveira Pinheiro, Umbandas, p. 8'],
+ vert10:[VERT+10,'UFPR · André de Oliveira Pinheiro, Umbandas, p. 10'],
+ vert11:[VERT+11,'UFPR · André de Oliveira Pinheiro, o nome umbandomblé, p. 11'],
+ sessoes5:['https://www.redalyc.org/pdf/7179/717976844001.pdf#page=5','UFSC · Bianca Ferreira Oliveira, um terreiro de Almas e Angola, p. 5'],
+ weber2:[WEBER+2,'UFSC · Tiago Linhares Weber, Ritual de Almas e Angola, p. 2 a 4'],
+ weber4:[WEBER+4,'UFSC · Tiago Linhares Weber, Ritual de Almas e Angola, p. 4 e 5'],
+ esot3:['https://periodicos.uem.br/ojs/index.php/RbhrAnpuh/article/download/36937/19120#page=3','UEM · João Luiz Carneiro e Érica Jorge Carneiro, Umbanda Esotérica, p. 3, 5 e 7'],
+ plura9:['https://revistaplura.emnuvens.com.br/plura/article/download/1494/pdf_235/5982#page=9','Plura · Daniela Cordovil e Luis Paulo de Castro, p. 9'],
+ pontes:['https://bdtd.ibict.br/vufind/Record/PUC_GO_ea3d437981cc2ec6e543aed18e1e4a48','PUC Goiás · Guilherme de Sá Pontes, Umbanda Iniciática (resumo)'],
+ sagrada5:['https://periodicos.ufrn.br/mneme/article/download/7104/5541/19381#page=5','UFRN · Diana Espírito Santo, a renovação na umbanda, p. 5, 13, 17 e 18'],
+ tracada31:['https://repositorio.ufscar.br/server/api/core/bitstreams/fd060b4e-7625-47ad-a933-f58b510c3a73/content#page=31','UFSCar · Julia Aparecida Rodrigues da Silva, Umbanda Traçada, p. 14, 31, 33 e 34'],
+ daime1:['https://seer.ufrgs.br/index.php/debatesdoner/article/download/25786/15055/98304#page=1','UFRGS · Jéssica Greganich, Santo Daime e Umbanda, p. 1 a 3, 7 e 8'],
+ numen12:[NUMEN+12,'UFJF · João Victor Guidotti, estudo sobre um templo, p. 12 a 15'],
+ numen14:[NUMEN+14,'UFJF · João Victor Guidotti, estudo sobre um templo, p. 14 e 15'],
+ qnago1:['https://quimbandanago.com/onde-nasce-a-quimbanda/','Texto de praticantes · site Quimbanda Nagô, Onde nasce a Quimbanda'],
+ qnago2:['https://quimbandanago.com/o-tronco-tradicional-de-quimbanda/','Texto de praticantes · site Quimbanda Nagô, O tronco tradicional'],
+ atarde:['https://atarde.com.br/muito/tombamento-do-ile-axe-kale-bokun-garante-preservacao-do-mais-antigo-terreiro-ijexa-do-pais-1023521','Jornal A Tarde · o tombamento do Kalè Bokùn, 2019'],
+ ijexa1:['https://periodicos.unb.br/index.php/revistacalundu/article/download/30510/26413/75725#page=1','UnB · Marcos Rodrigues, resenha de Ijexá, o povo das águas, p. 1 e 2'],
+ amim17:['https://periodicos.uem.br/ojs/index.php/RbhrAnpuh/article/download/30388/15968#page=17','UEM · Valéria Amim, Águas de Angola em Ilhéus, p. 12 e 17']
 }
 
 // dado: palavra ou tradição da lista do guia que abre a página. leia: [texto, endereço].
@@ -131,7 +154,7 @@ partes:[
 ['O que os historiadores perguntam',['umb4'],'Pesquisadores como Emerson Giumbelli observam que essa narrativa ganhou força bem mais tarde, perto da morte de Zélio, em 1975, ou depois dela.','O pesquisador Saulo Conde Fernandes entende a Umbanda como fruto de um processo longo, sem um único criador. Para ele, a raiz está na macumba, religião afro-brasileira tratada com desprezo pela sociedade.'],
 ['O congresso de 1941',['bahia2'],'Em 1941, dirigentes se reuniram no Primeiro Congresso Brasileiro do Espiritismo de Umbanda. Parte deles queria uma religião aceita pela sociedade e apresentada como científica.','Essa busca por aceitação teve um preço. Nas teses do encontro, pesquisadores identificam a tentativa de afastar a Umbanda de suas raízes africanas.','O mesmo estudo lembra que ninguém conseguiu criar um modelo único. Por isso, há quem prefira falar em umbandas, no plural.'],
 ['Encontro de tradições',['prandi3','oro4'],'A Umbanda reúne heranças africanas e indígenas, o catolicismo popular e o espiritismo. Os cantos costumam ser em português.','Caboclos, pretos-velhos e crianças estão entre os guias mais presentes. O modo de trabalhar varia muito, e uma casa não fala por todas.']],
-leia:[['Caboclos','#entidade-caboclos'],['Pretos-velhos','#entidade-pretos-velhos']]},
+leia:[['Vertentes da Umbanda','#umbandas'],['Caboclos','#entidade-caboclos'],['Pretos-velhos','#entidade-pretos-velhos']]},
 
 {id:'tradicao-tambor-de-mina',nome:'Tambor de Mina',dado:'Tambor de Mina',tema:'Maranhão',cor:'#ff8f7a',
 abre:'Conta-se que uma rainha do Daomé foi vendida como escrava e atravessou o mar. Em São Luís, uma casa de voduns ainda guarda a memória dela.',
@@ -173,7 +196,7 @@ partes:[
 ['Jeje',['prandi8','voduns5'],'A nação Jeje tem raízes entre os povos de língua ewe-fon, do atual Benin. Suas divindades são os voduns, ligados às forças da natureza e a antepassados.','Há casas jejes na Bahia e no Maranhão. Seus ritos ajudaram a formar também os terreiros de base iorubá.'],
 ['Angola e Congo',['prandi7','mafro12'],'Essas nações vêm dos povos bantos, do centro e do sul da África. Os caboclos, lembrados como os primeiros donos da terra, têm um lugar importante em muitas dessas casas.','Durante décadas, pesquisadores deram mais valor aos terreiros iorubás e estudaram pouco os de Angola. O museu da UFBA reconhece essa falha no próprio acervo.'],
 ['Outras nações pelo Brasil',['prandi7'],'Há ainda Efã e Ijexá, na Bahia, e Nagô, em Pernambuco. A nação Xambá está ligada a Alagoas e Pernambuco. No Rio Grande do Sul, Oyó e Ijexá estão entre as nações do Batuque.','Se você visitar uma casa, pergunte com respeito qual é a nação dela. É uma boa maneira de começar a conversa.']],
-leia:[['Candomblé','#tradicao-candomble'],['Tambor de Mina','#tradicao-tambor-de-mina'],['Batuque','#tradicao-batuque']]},
+leia:[['Nação Ijexá','#nacao-ijexa'],['Candomblé','#tradicao-candomble'],['Tambor de Mina','#tradicao-tambor-de-mina'],['Batuque','#tradicao-batuque']]},
 
 {id:'tradicao-quimbanda',nome:'Quimbanda',dado:'Quimbanda',tema:'Sudeste e Rio Grande do Sul',cor:'#ff8a80',
 resumo:'Tradição religiosa com organização própria, voltada sobretudo ao trabalho com Exus e Pombagiras. Muitas vezes é julgada sem ser conhecida.',
@@ -184,7 +207,7 @@ partes:[
 ['Exus e Pombagiras no centro',['regis1','enigma7','uff3'],'Hoje a Quimbanda é, de modo geral, a religiosidade dedicada a Exus e Pombagiras. Em muitas casas de Umbanda, eles são vistos como subordinados a caboclos e pretos-velhos. Na Quimbanda gaúcha, essa subordinação acaba.','Ali eles são tratados com nobreza, com roupas de festa, tronos e cortejos. Também se espera deles responsabilidade: o trabalho depende de merecimento e esforço dos dois lados.'],
 ['A força no Rio Grande do Sul',['enigma2','regis2'],'Um levantamento de 2010 ouviu 1.342 casas em Porto Alegre e arredores. A Quimbanda foi a terceira religião mais citada, com 28% das respostas, perto do Batuque e da Umbanda.','Uma das grandes referências é Mãe Ieda de Ogum, de Porto Alegre, que recebe o Exu Rei das Sete Encruzilhadas. O trabalho dela começou entre os anos 1950 e 1960.'],
 ['Uma palavra, muitas casas',['regis1','numen15'],'Os pesquisadores Eduardo Regis e Sônia Lages falam em dois grandes grupos, que parecem ter surgido separados: o do Sudeste e o gaúcho. O segundo teria vindo da Linha Cruzada, que une Umbanda e culto aos orixás.','Há casas que usam outros nomes, como Quimbanda Nagô e Luciferiana. Um estudo de 2025 visitou um templo com as duas. O próprio dirigente contou que a Nagô é a principal e que a Luciferiana é um caminho pessoal dele. Uma casa não fala por toda a Quimbanda.']],
-leia:[['Sr. Tranca Ruas das Almas','#entidade-tranca-ruas-das-almas'],['As falanges de Tranca Ruas','#entidade-falanges-de-tranca-ruas'],['Umbanda','#tradicao-umbanda'],['Batuque','#tradicao-batuque']]},
+leia:[['Sr. Tranca Ruas das Almas','#entidade-tranca-ruas-das-almas'],['As falanges de Tranca Ruas','#entidade-falanges-de-tranca-ruas'],['Linhas da Quimbanda','#linhas-da-quimbanda'],['Umbanda','#tradicao-umbanda'],['Batuque','#tradicao-batuque']]},
 
 {id:'tradicao-tereco',nome:'Terecô',dado:'Terecô',tema:'Codó, Maranhão',cor:'#9fd67f',
 resumo:'O Terecô é a religião afro-brasileira tradicional de Codó. Também é chamado de Mata ou Tambor da Mata, e nele se celebram os encantados.',
@@ -272,7 +295,42 @@ partes:[
 ['Palavras que ficaram',['cabula7'],'O chefe da mesa era chamado de enbanda. O ajudante era o cambone. A reunião era a engira, e os espíritos eram os tatás.','Quem conhece a Umbanda percebe o parentesco: gira, cambone, umbanda. Os autores veem a Cabula como uma das raízes da Umbanda e da Quimbanda, pelo caminho da macumba carioca.'],
 ['Pai Nepanji',['cabula2'],'Pai Nepanji foi iniciado na Cabula em 1938, ainda criança, em Celina, no município de Alegre, no Espírito Santo. Depois levou seu trabalho para Belo Horizonte, numa casa de Candomblé e Umbanda fundada em 1961.','Os autores do estudo são o filho e o neto dele. Por isso conhecem a história de perto, e isso também precisa ser dito. Eles avisam que alguns segredos não foram contados nem à família.'],
 ['Ainda existe?',['cabula5'],'Há sinais da Cabula no Espírito Santo até os anos 1970. Nos anos 1980, um terreiro foi visto em Vespasiano, Minas Gerais. Na época do estudo, em 2017, Pai Nepanji não conhecia casa cabuleira aberta. Há notícias de alguns terreiros em Santa Catarina, mas os autores acham as informações incompletas.','Parte da Cabula segue viva nas palavras e nos gestos de outras casas. O bispo não falou de mulheres, mas a família conta de uma cabuleira iniciada, Regina Nogueira.']],
-leia:[['Umbanda','#tradicao-umbanda'],['Quimbanda','#tradicao-quimbanda'],['Nações do Candomblé','#nacoes']]}
+leia:[['Umbanda','#tradicao-umbanda'],['Quimbanda','#tradicao-quimbanda'],['Nações do Candomblé','#nacoes']]},
+
+{id:'umbandas',nome:'Vertentes da Umbanda',dado:'Vertentes da Umbanda',tema:'Uma religião com muitos nomes',cor:'#f0c987',
+resumo:'Os nomes que as casas de Umbanda usam, como Tradicional, Branca, Esotérica, Sagrada e Traçada. Cada ficha conta o que os estudos dizem.',
+abre:'Tradicional, Branca, Esotérica, Traçada. O nome na porta do terreiro diz alguma coisa sobre a casa, mas não conta tudo.',
+partes:[
+['Antes de ler os nomes',['vert7','sessoes5'],'Não existe uma lista oficial de vertentes. Os nomes mudam de um livro para outro, e alguns se misturam. Um mesmo nome pode ter mais de um sentido.','Cada terreiro também faz suas escolhas. Se quiser saber como uma casa trabalha, o melhor caminho é perguntar a ela.'],
+['Umbanda Tradicional',['vert10','weber2'],'Não há uma definição única. Em alguns textos, o nome indica as casas que seguem a linha de Zélio de Moraes e do Caboclo das Sete Encruzilhadas, sem corte de animais.','Um estudo da UFSC usa a mesma palavra para a Umbanda que já existia em Florianópolis antes de Almas e Angola. "Tradicional" não quer dizer mais verdadeira.'],
+['Umbanda Branca',['vert7'],'O nome costuma indicar casas mais próximas do espiritismo de Kardec, com caboclos e pretos-velhos. Alguns autores usam também "linha branca".','O nome carrega uma história difícil. Um livro de 1940 explicava "branca" como o bem e associava a cor negra ao mal. O pesquisador André de Oliveira Pinheiro alerta que essa frase pode carregar racismo e lembra que essas casas estão entre as que mais se afastaram dos elementos africanos.'],
+['Umbanda Popular',['vert8'],'Nos textos consultados, este nome aparece em dicionários de religião. Um deles descreve assim os terreiros que guardam traços africanos fortes e trabalham com Exus e Pombagiras.','Outro diz que suas teorias são mais simples que as da Esotérica. É a visão da autora do dicionário. Popular não quer dizer menor.'],
+['Umbanda Esotérica',['esot3','plura9'],'Seu nome mais conhecido é W. W. da Matta e Silva, pernambucano de Garanhuns que viveu no Rio de Janeiro. Seu livro Umbanda de Todos Nós saiu em 1956. A iniciação tem lugar central.','Nessa escola, os espíritos se apresentam como pretos-velhos, caboclos e crianças, e não se usa atabaque no ritual. Os estudiosos discordam sobre a influência da teosofia. João Luiz Carneiro e Érica Jorge Carneiro negam esse parentesco. Daniela Cordovil e Luis Paulo de Castro veem marcas dele nos livros.'],
+['Umbanda Iniciática',['pontes','vert7'],'Está muito ligada à Esotérica. Há autores que tratam as duas como uma só. Uma pesquisa da PUC de Goiás, de 2022, defende que a Iniciática é uma experiência nova.','Segundo esse estudo, ela nasceu da releitura que Francisco Rivas Neto fez do ensino de Matta e Silva, seu mestre. Rivas Neto também fundou a Faculdade de Teologia Umbandista.'],
+['Umbanda Sagrada',['sagrada5'],'Foi fundada pelo médium Rubens Saraceni, em São Paulo. Ele dizia escrever inspirado por guias, entre eles o preto-velho Pai Benedito de Aruanda. Seu Colégio de Umbanda abriu em 1999.','O estudo tem muito peso: livros, cursos e aulas. A doutrina fala em sete vibrações divinas, ligadas a sete orixás. A proposta ganhou muitos seguidores e também muitas críticas de outros umbandistas.'],
+['Umbanda Traçada',['tracada31','vert11'],'Também chamada de Cruzada ou Mista. A mesma casa trabalha com a Umbanda e com ritos do Candomblé. No terreiro de São Carlos estudado por Julia da Silva, que é filha da casa, cada culto tem seu dia.','Muita gente usa "umbandomblé" como sinônimo. A pesquisadora separa os dois: para ela, umbandomblé é quando os cultos acontecem no mesmo dia. A palavra também já foi usada como ofensa.'],
+['Almas e Angola',['weber4'],'A maioria dos praticantes atribui a criação a Pai Luiz D\'Ângelo, no Rio de Janeiro. Foi em Santa Catarina que ela cresceu. Guilhermina Barcelos, a Mãe Ida, fez sua camarinha em 1949 e abriu seu terreiro em Florianópolis em 1951.','"Almas" lembra os pretos-velhos, os caboclos e outros espíritos. "Angola" se refere aos orixás. A camarinha, que é a iniciação, aproxima a casa do Candomblé. Um estudo de 2011 dizia que ela já não existia no Rio e era a que mais crescia em Santa Catarina.'],
+['Umbandaime',['daime1'],'É o encontro da Umbanda com o Santo Daime, religião fundada no Acre em 1930. O nome foi criado por daimistas. Uma figura importante dessa união foi a mãe de santo Baixinha, do Rio de Janeiro, nos anos 1980.','Não há uma regra única. Cada igreja decide se faz esses trabalhos, e muitas não aceitam. O Daime é uma bebida sagrada para seus fiéis. Este guia não ensina o preparo.']],
+leia:[['Umbanda','#tradicao-umbanda'],['Omolocô','#tradicao-omoloco']]},
+
+{id:'linhas-da-quimbanda',nome:'Linhas da Quimbanda',dado:'Linhas da Quimbanda',tema:'Nagô, Malei, Almas, Angola e Luciferiana',cor:'#ffab91',
+resumo:'Nagô, Malei, Almas, Angola e Luciferiana: o que se sabe sobre os nomes usados pelas casas de Quimbanda, e o que ainda falta estudar.',
+abre:'Quem pratica Quimbanda conhece muitos nomes de linhas. Nos estudos consultados, eles quase não aparecem.',
+partes:[
+['O que se sabe e o que falta saber',['numen14','qnago1'],'A pesquisa para este guia encontrou estudo acadêmico sobre só duas destas linhas: Nagô e Luciferiana. Sobre Malei, Almas e Angola, só apareceram textos de praticantes.','Por isso, o que aparece aqui sobre essas três é o relato de um grupo. Outras casas podem contar de outro jeito.'],
+['Quimbanda Nagô',['numen14','qnago2'],'Aparece no estudo de um templo dedicado ao Exu Marabô. O dirigente, Tata Felipe, diz que ela é a linha principal da casa.','Um site mantido por praticantes afirma que é a linha que mais influenciou as casas do país. É a opinião de quem segue essa linha, e não uma contagem.'],
+['Malei, Almas e Angola',['qnago1'],'Malei também aparece como Malê. O mesmo site coloca Nagô, Malê e Almas entre as linhas mais antigas, saídas da macumba carioca. A linha de Angola teria surgido depois, entre 1970 e 1990.','Não apareceu outra fonte que confirme essas datas. Se a sua casa segue uma dessas linhas, sua história pode ajudar a completar esta página.'],
+['Quimbanda Luciferiana',['numen12','qnago2'],'É a linha que usa imagens como Lúcifer e Baphomet. No templo estudado, o dirigente conta que ela é um caminho pessoal dele. Para o pesquisador, essas imagens falam ali de liberdade, e não do mal cristão.','Nem toda a Quimbanda concorda. Há casas que recusam símbolos europeus e defendem a raiz banto. O site de praticantes diz que a Luciferiana nasceu fora do tronco tradicional.']],
+leia:[['Sr. Tranca Ruas das Almas','#entidade-tranca-ruas-das-almas'],['Quimbanda','#tradicao-quimbanda']]},
+
+{id:'nacao-ijexa',nome:'Nação Ijexá',dado:'Nação Ijexá',tema:'Salvador e sul da Bahia',cor:'#ffd54f',
+resumo:'Povo, nação do Candomblé e ritmo. A história dos ijexás em Salvador e no sul da Bahia.',
+abre:'Muita gente conhece ijexá como o ritmo dos afoxés. Antes disso, é o nome de um povo e de uma nação do Candomblé.',
+partes:[
+['O povo de Ilexá',['atarde','ijexa1'],'O nome vem de Ilexá, terra de língua iorubá na África. O antropólogo Vilson Caetano dedicou aos ijexás o livro Ijexá, o povo das águas, de 2019.','Ele conta que os ijexás levavam presentes em procissão pelas ruas de Salvador, tocando pequenos tambores. O povo passou a ser confundido com o toque, e o ritmo ficou mais famoso que a nação.'],
+['O terreiro Kalè Bokùn',['atarde'],'O Ilê Axé Kalè Bokùn fica em Plataforma, no subúrbio de Salvador. Foi fundado por Severiano Santana Porto, filho de uma africana ijexá. Logun Edé e Oxum são os orixás principais da casa.','No fim de 2018, a prefeitura tombou o terreiro como patrimônio cultural da cidade. A ialorixá Vânia Amaral, neta do fundador, lembra que restam poucas casas ijexás.'],
+['Mejigã, de Ilexá a Itabuna',['amim17'],'No sul da Bahia, outra história começa com Mejigã, sacerdotisa de Oxum em Ilexá. Ela foi escravizada no Engenho de Santana, em Ilhéus, onde recebeu o nome de Inês.','Depois de liberta, deu origem a uma família que guardou essa memória. Em 1975, seus descendentes fundaram o Ilê Axé Ijexá, em Itabuna.']],
+leia:[['Nações do Candomblé','#nacoes'],['Oxum','#orixa-oxum'],['Logun Edé','#orixa-logunede']]}
 ]
 return {fontes,paginas}
 })()

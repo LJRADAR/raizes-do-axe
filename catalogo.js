@@ -6,7 +6,7 @@
 const Catalogo=(()=>{
 const regioes={norte:'Norte',nordeste:'Nordeste',sudeste:'Sudeste',sul:'Sul'}
 const matrizes={ioruba:'Iorubá ou nagô',jeje:'Jeje (ewe-fon)',banto:'Banto (Angola e Congo)',africanas:'Africana, de vários povos',indigena:'Indígena',catolicismo:'Catolicismo popular',espiritismo:'Espiritismo'}
-const tiposDeRelacao={'nacao-de':'Nação do','presente-em':'Também em'}
+const tiposDeRelacao={'nacao-de':'Nação do','presente-em':'Também em','vertente-de':'Vertente da'}
 
 // Fontes que só o catálogo usa. As outras chaves estão em tradicoes.js.
 const fontes={
@@ -16,6 +16,26 @@ const fontes={
 
 // regioes e matrizes: cada valor traz as chaves das fontes que o sustentam.
 // A região é um lugar citado nos estudos, e não o limite de onde a tradição existe.
+// Uma nação ou vertente abre uma página (pagina) e pode ir direto a uma ficha dela (parte).
+// Sem pagina, é a página das nações. Vertente não tem região nem origem: os estudos não sustentam isso para todas.
+const vertente=(pagina,para,fontes,id,nome,parte=nome)=>({id,tipo:'vertente',nome,pagina,parte,para,fontes})
+const vertentes=[
+ vertente('umbandas','tradicao-umbanda',['vert10','weber2'],'umbanda-tradicional','Umbanda Tradicional'),
+ vertente('umbandas','tradicao-umbanda',['vert7'],'umbanda-branca','Umbanda Branca'),
+ vertente('umbandas','tradicao-umbanda',['vert8'],'umbanda-popular','Umbanda Popular'),
+ vertente('umbandas','tradicao-umbanda',['esot3','plura9'],'umbanda-esoterica','Umbanda Esotérica'),
+ vertente('umbandas','tradicao-umbanda',['pontes'],'umbanda-iniciatica','Umbanda Iniciática'),
+ vertente('umbandas','tradicao-umbanda',['sagrada5'],'umbanda-sagrada','Umbanda Sagrada'),
+ vertente('umbandas','tradicao-umbanda',['tracada31'],'umbanda-tracada','Umbanda Traçada'),
+ vertente('umbandas','tradicao-umbanda',['weber4'],'umbanda-almas-e-angola','Almas e Angola'),
+ vertente('umbandas','tradicao-umbanda',['daime1'],'umbandaime','Umbandaime'),
+ vertente('linhas-da-quimbanda','tradicao-quimbanda',['numen14','qnago2'],'quimbanda-nago','Quimbanda Nagô'),
+ vertente('linhas-da-quimbanda','tradicao-quimbanda',['qnago1'],'quimbanda-malei','Quimbanda Malei','Malei, Almas e Angola'),
+ vertente('linhas-da-quimbanda','tradicao-quimbanda',['qnago1'],'quimbanda-de-almas','Quimbanda de Almas','Malei, Almas e Angola'),
+ vertente('linhas-da-quimbanda','tradicao-quimbanda',['qnago1'],'quimbanda-angola','Quimbanda Angola','Malei, Almas e Angola'),
+ vertente('linhas-da-quimbanda','tradicao-quimbanda',['numen12','qnago2'],'quimbanda-luciferiana','Quimbanda Luciferiana')
+]
+
 const conferidoEm='2026-12-31'
 const registros=[
  {id:'tradicao-candomble',tipo:'tradicao',nome:'Candomblé',
@@ -55,7 +75,10 @@ const registros=[
  {id:'nacao-angola',tipo:'nacao',nome:'Angola',parte:'Angola e Congo',divindades:'Inquices',
   regioes:{nordeste:['caboclo8']},matrizes:{banto:['prandi7','caboclo8']}},
  {id:'nacao-congo',tipo:'nacao',nome:'Congo',parte:'Angola e Congo',divindades:'Inquices',
-  regioes:{nordeste:['caboclo8']},matrizes:{banto:['mafro12','caboclo8']}}
+  regioes:{nordeste:['caboclo8']},matrizes:{banto:['mafro12','caboclo8']}},
+ {id:'nacao-ijexa',tipo:'nacao',nome:'Ijexá',pagina:'nacao-ijexa',divindades:'Orixás',
+  regioes:{nordeste:['atarde','amim17']},matrizes:{ioruba:['atarde']}},
+ ...vertentes.map(({id,tipo,nome,pagina,parte})=>({id,tipo,nome,pagina,parte,regioes:{},matrizes:{}}))
 ].map(r=>({...r,situacao:'conferido',conferidoEm,revisao:null}))
 
 const relacoes=[
@@ -64,7 +87,10 @@ const relacoes=[
  {de:'nacao-angola',tipo:'nacao-de',para:'tradicao-candomble',fontes:['prandi7','mafro12']},
  {de:'nacao-congo',tipo:'nacao-de',para:'tradicao-candomble',fontes:['mafro12','caboclo8']},
  {de:'nacao-jeje',tipo:'presente-em',para:'tradicao-tambor-de-mina',fontes:['voduns3']},
- {de:'nacao-jeje',tipo:'presente-em',para:'tradicao-batuque',fontes:['oro5']}
+ {de:'nacao-jeje',tipo:'presente-em',para:'tradicao-batuque',fontes:['oro5']},
+ {de:'nacao-ijexa',tipo:'nacao-de',para:'tradicao-candomble',fontes:['ijexa1','atarde']},
+ {de:'nacao-ijexa',tipo:'presente-em',para:'tradicao-batuque',fontes:['oro5']},
+ ...vertentes.map(({id,para,fontes})=>({de:id,tipo:'vertente-de',para,fontes}))
 ]
 
 // Vídeos indicados: só links para o YouTube, sem cópia de áudio ou letra. Cada linha é [tema, título, id do vídeo].
