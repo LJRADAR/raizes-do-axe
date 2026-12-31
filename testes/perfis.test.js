@@ -4,14 +4,14 @@ const {fontes,orixas,pombagiras,linhas}=require('../perfis.js')
 const pagina=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8')
 const entidades=[...pombagiras,...linhas],todos=[...orixas,...entidades]
 
-test('são 3 orixás, 6 Pombagiras e Exu Mirim, sem repetir o que já existe',()=>{
- assert.deepEqual([orixas.length,pombagiras.length,linhas.length],[3,6,1])
+test('são 5 orixás, 6 Pombagiras e Exu Mirim, sem repetir o que já existe',()=>{
+ assert.deepEqual([orixas.length,pombagiras.length,linhas.length],[5,6,1])
  assert.equal(new Set(todos.map(p=>p.id)).size,todos.length)
  for(const p of todos)assert.ok(!pagina.includes("['"+p.nome+"','"+p.id+"'"),p.nome)
 })
-test('todo perfil tem 3 capítulos, e todo capítulo tem fonte e texto',()=>{
+test('todo perfil tem 3 ou 4 capítulos, e todo capítulo tem fonte e texto',()=>{
  for(const p of todos){
-  assert.equal(p.partes.length,3,p.nome)
+  assert.ok([3,4].includes(p.partes.length),p.nome)
   for(const [titulo,chave,...textos] of p.partes){
    assert.ok(titulo&&fontes[chave],p.nome+' · '+titulo)
    assert.ok(textos.length>=2&&textos.every(t=>t.length>40),p.nome+' · '+titulo)
