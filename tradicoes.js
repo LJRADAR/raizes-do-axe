@@ -22,6 +22,9 @@ const ROTA='https://seer.ufrgs.br/index.php/debatesdoner/article/download/106250
 const OMOLOCO='https://periodicos.ufpb.br/index.php/religare/article/download/59595/35066/176622#page='
 const VOTO='https://periodicos.uem.br/ojs/index.php/RbhrAnpuh/article/download/65915/751375155769#page='
 const CABULA='https://periodicos.unb.br/index.php/revistacalundu/article/download/7634/6303#page='
+const OLIVEIRA='https://periodicos.ufs.br/Ambivalencias/article/download/5539/4553/15563#page='
+const JONGUEIROS='https://mapa.cultura.es.gov.br/files/agent/3360/tese_10298_disserta%C3%A7%C3%A3o_-_quilombolas_e_jongueiros_-_uma_etnografia_nas_comunidades_de_linharinho_e_porto_grande_-_concei%C3%A7%C3%A3o_da_barra_-_es20170113-115335.pdf#page='
+const ZELAR='https://repositorio.ufes.br/server/api/core/bitstreams/b92fe8e3-a6a3-48eb-8e6c-d0f6fbdeeba4/content#page='
 const VERT='https://revistas.ufpr.br/relegens/article/download/31041/20751#page='
 const WEBER='https://ojs.sites.ufsc.br/index.php/sceh/article/download/461/192#page='
 const NUMEN='https://periodicos.ufjf.br/index.php/numen/article/download/48516/29305/220186#page='
@@ -116,6 +119,10 @@ const fontes={
  cabula4:[CABULA+4,'UnB · Guilherme e Nilo Nogueira, a Cabula capixaba, p. 4 a 6'],
  cabula5:[CABULA+5,'UnB · Guilherme e Nilo Nogueira, p. 4, 5, 9, 10, 13 e 15'],
  cabula6:[CABULA+6,'UnB · Guilherme e Nilo Nogueira, p. 6 e 11'],
+ oliveira7:[OLIVEIRA+7,'UFS · Osvaldo Martins de Oliveira, Quilombos e demarcadores de identidades, p. 16'],
+ jong21:[JONGUEIROS+21,'UFES · Luiz Henrique Rodrigues, Quilombolas e jongueiros, p. 20'],
+ jong118:[JONGUEIROS+118,'UFES · Luiz Henrique Rodrigues, Quilombolas e jongueiros, p. 117'],
+ zelar52:[ZELAR+52,'UFES · Renata Beatriz Rodrigues da Costa, Um nome a zelar, p. 46'],
  cabula7:[CABULA+7,'UnB · Guilherme e Nilo Nogueira, p. 7 a 9 e 14'],
  vert7:[VERT+7,'UFPR · André de Oliveira Pinheiro, Umbandas, p. 7 a 10'],
  vert8:[VERT+8,'UFPR · André de Oliveira Pinheiro, Umbandas, p. 8'],
@@ -317,10 +324,11 @@ resumo:'Religião de raiz centro-africana formada no Espírito Santo ainda no Br
 abre:'O único retrato antigo de um ritual da Cabula foi escrito por um bispo que era contra ela. Mais de cem anos depois, a família de um cabuleiro resolveu contar o outro lado.',
 partes:[
 ['Uma religião capixaba',['cabula4'],'A Cabula é uma religião de raiz centro-africana, formada ainda no Brasil Colônia na região do atual Espírito Santo. O escritor Nei Lopes a vê como a primeira a ganhar nome próprio a partir dos calundus.','Há quem diga que ela veio da Bahia. Guilherme e Nilo Nogueira, autores do estudo usado aqui, acham mais provável o caminho contrário.'],
-['O olhar do bispo',['cabula6'],'O registro mais antigo é do bispo católico Dom João Batista Corrêa Nery, do século 19. Ele descreveu reuniões na mata, chamadas de mesas. O texto foi republicado pelo médico Nina Rodrigues.','O bispo escrevia como adversário. Ele falou, por exemplo, em pena de morte para quem contasse o segredo. Os autores do estudo acham que isso parece exagero.'],
+['O olhar do bispo',['cabula6','jong21'],'O registro mais antigo é do bispo católico Dom João Batista Corrêa Nery, numa carta de 1901. Ele descreveu reuniões na mata, chamadas de mesas. O texto foi republicado pelo médico Nina Rodrigues.','O bispo escrevia como adversário. Ele falou, por exemplo, em pena de morte para quem contasse o segredo. Os autores do estudo acham que isso parece exagero.'],
 ['Palavras que ficaram',['cabula7'],'O chefe da mesa era chamado de enbanda. O ajudante era o cambone. A reunião era a engira, e os espíritos eram os tatás.','Quem conhece a Umbanda percebe o parentesco: gira, cambone, umbanda. Os autores veem a Cabula como uma das raízes da Umbanda e da Quimbanda, pelo caminho da macumba carioca.'],
 ['Pai Nepanji',['cabula2'],'Pai Nepanji foi iniciado na Cabula em 1938, ainda criança, em Celina, no município de Alegre, no Espírito Santo. Depois levou seu trabalho para Belo Horizonte, numa casa de Candomblé e Umbanda fundada em 1961.','Os autores do estudo são o filho e o neto dele. Por isso conhecem a história de perto, e isso também precisa ser dito. Eles avisam que alguns segredos não foram contados nem à família.'],
-['Ainda existe?',['cabula5'],'Há sinais da Cabula no Espírito Santo até os anos 1970. Nos anos 1980, um terreiro foi visto em Vespasiano, Minas Gerais. Na época do estudo, em 2017, Pai Nepanji não conhecia casa cabuleira aberta. Há notícias de alguns terreiros em Santa Catarina, mas os autores acham as informações incompletas.','Parte da Cabula segue viva nas palavras e nos gestos de outras casas. O bispo não falou de mulheres, mas a família conta de uma cabuleira iniciada, Regina Nogueira.']],
+['As mesas do Sapê do Norte',['oliveira7','jong21'],'O Sapê do Norte é um território quilombola nos municípios de Conceição da Barra e São Mateus. Ali, as famílias guardam a memória das mesas de santo. O bispo escreveu que três delas formavam a Cabula: Santa Maria, Santa Bárbara e Cosme e Damião.','Os herdeiros contam outra história. Para eles, só a Mesa de Santa Maria, feita na mata, era a Cabula. O bispo teria sido enganado de propósito, para proteger o segredo.'],
+['Ainda existe?',['cabula5','oliveira7','jong118','zelar52'],'Há sinais da Cabula no Espírito Santo até os anos 1970. Nos anos 1980, um terreiro foi visto em Vespasiano, Minas Gerais. Na época do estudo, em 2017, Pai Nepanji não conhecia casa cabuleira aberta. Há notícias de alguns terreiros em Santa Catarina, mas os autores acham as informações incompletas.','Parte da Cabula segue viva nas palavras e nos gestos de outras casas. O bispo não falou de mulheres, mas a família conta de uma cabuleira iniciada, Regina Nogueira.','No Sapê do Norte, os mais velhos lembram que a Cabula existiu com esse nome até os anos 1980. Contam também que líderes foram perseguidos e mortos por policiais e grupos de extermínio. Em Porto Grande, a neta do cabuleiro Benedito Guilherme disse que a mesa dele acabou quando o avô morreu.','O silêncio também faz parte dessa história. Um pesquisador ouviu de algumas pessoas que a Cabula existe, mas que elas não podem falar dela. Por isso, não dá para afirmar que ela acabou, nem dizer quantas casas existem.','Hoje há quem fale da Cabula em público, como nos vídeos indicados no guia. Não encontramos estudo que confirme quais casas estão abertas.']],
 leia:[['Umbanda','#tradicao-umbanda'],['Quimbanda','#tradicao-quimbanda'],['Nações do Candomblé','#nacoes']]},
 
 {id:'umbandas',nome:'Vertentes da Umbanda',dado:'Vertentes da Umbanda',tema:'Uma religião com muitos nomes',cor:'#f0c987',
