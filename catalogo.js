@@ -4,13 +4,14 @@
 // situacao: rascunho (não entra neste arquivo, porque o repositório é público),
 // conferido (cada dado tem fonte lida) ou revisado (alguém da tradição também leu: preencher revisao).
 const Catalogo=(()=>{
-const regioes={nordeste:'Nordeste',sudeste:'Sudeste',sul:'Sul'}
+const regioes={norte:'Norte',nordeste:'Nordeste',sudeste:'Sudeste',sul:'Sul'}
 const matrizes={ioruba:'Iorubá ou nagô',jeje:'Jeje (ewe-fon)',banto:'Banto (Angola e Congo)',africanas:'Africana, de vários povos',indigena:'Indígena',catolicismo:'Catolicismo popular',espiritismo:'Espiritismo'}
 const tiposDeRelacao={'nacao-de':'Nação do','presente-em':'Também em'}
 
 // Fontes que só o catálogo usa. As outras chaves estão em tradicoes.js.
 const fontes={
- caboclo8:['https://reginaldoprandi.fflch.usp.br/sites/reginaldoprandi.fflch.usp.br/files/inline-files/Candomble_de_caboclo_em_%20Sao_Paulo.pdf#page=8','USP · Reginaldo Prandi e outros, Candomblé de caboclo em São Paulo, p. 8']
+ caboclo8:['https://reginaldoprandi.fflch.usp.br/sites/reginaldoprandi.fflch.usp.br/files/inline-files/Candomble_de_caboclo_em_%20Sao_Paulo.pdf#page=8','USP · Reginaldo Prandi e outros, Candomblé de caboclo em São Paulo, p. 8'],
+ terec17:['https://www.gpmina.ufma.br/wp-content/uploads/2017/03/Encantaria-de-Barba-Soeira.pdf#page=17','UFMA · Mundicarmo Ferretti, a ligação do Terecô com a cultura banto, p. 17']
 }
 
 // regioes e matrizes: cada valor traz as chaves das fontes que o sustentam.
@@ -29,6 +30,14 @@ const registros=[
   regioes:{sul:['oro3']},matrizes:{ioruba:['oro5','prandi7'],jeje:['oro5']}},
  {id:'tradicao-xango-do-nordeste',tipo:'tradicao',nome:'Xangô do Nordeste',
   regioes:{nordeste:['adao6','quebra4']},matrizes:{ioruba:['adao6','prandi7']}},
+ {id:'tradicao-quimbanda',tipo:'tradicao',nome:'Quimbanda',
+  regioes:{sudeste:['regis1'],sul:['enigma2']},matrizes:{banto:['calia1']}},
+ {id:'tradicao-tereco',tipo:'tradicao',nome:'Terecô',
+  regioes:{nordeste:['terec18']},matrizes:{banto:['terec17'],indigena:['terec16'],catolicismo:['terec16']}},
+ {id:'tradicao-babassue',tipo:'tradicao',nome:'Babassuê',
+  regioes:{norte:['babas55']},matrizes:{ioruba:['babas57'],jeje:['babas57'],indigena:['babas57']}},
+ {id:'tradicao-pajelanca',tipo:'tradicao',nome:'Pajelança',
+  regioes:{norte:['maues'],nordeste:['cura4']},matrizes:{indigena:['maues'],africanas:['maues'],catolicismo:['maues']}},
  {id:'nacao-ketu',tipo:'nacao',nome:'Ketu',parte:'Ketu',divindades:'Orixás',
   regioes:{nordeste:['prandi6']},matrizes:{ioruba:['prandi6']}},
  {id:'nacao-jeje',tipo:'nacao',nome:'Jeje',parte:'Jeje',divindades:'Voduns',
