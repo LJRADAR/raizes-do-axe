@@ -18,12 +18,23 @@ const fontes={
  uea85:[UEA+85,'UEA · Do Candomblé de Queto, itã de Obá'],
  uea87:[UEA+87,'UEA · Do Candomblé de Queto, itã de Euá'],
  uea89:[UEA+89,'UEA · Do Candomblé de Queto, cantiga de Euá'],
+ uea70:[UEA+70,'UEA · Do Candomblé de Queto, sobre Iroco'],
+ uea71:[UEA+71,'UEA · Do Candomblé de Queto, saudação de Iroco'],
+ uea72:[UEA+72,'UEA · Do Candomblé de Queto, itã de Iroco'],
+ uea73:[UEA+73,'UEA · Do Candomblé de Queto, fim do itã de Iroco'],
+ uea80:[UEA+80,'UEA · Do Candomblé de Queto, sobre Ibeji'],
+ uea81:[UEA+81,'UEA · Do Candomblé de Queto, Ibeji e erê'],
+ uea82:[UEA+82,'UEA · Do Candomblé de Queto, itã de Ibeji'],
  mae24:[MAE+24,'MAE UFPR · Deuses que Dançam, quadro de Ewá'],
  mae25:[MAE+25,'MAE UFPR · Deuses que Dançam, Ewá'],
  mae26:[MAE+26,'MAE UFPR · Deuses que Dançam, quadro de Obá'],
  mae27:[MAE+27,'MAE UFPR · Deuses que Dançam, Obá'],
  mae32:[MAE+32,'MAE UFPR · Deuses que Dançam, quadro de Logunedé'],
  mae33:[MAE+33,'MAE UFPR · Deuses que Dançam, Logunedé'],
+ mafro23:[MAFRO+23,'MAFRO UFBA · Material do professor, as estatuetas ibeji'],
+ ciga5:['https://periodicos.unb.br/index.php/ciga/article/download/33654/30041#page=5','UnB · Bruno Maia Halley, os xangôs do Recife'],
+ vibrant12:['https://scielo.br/pdf/vb/v10n1/v10n1a08.pdf#page=12','Vibrant · A gameleira da Casa Branca, foto do acervo do Iphan'],
+ ponto3:['https://revistas.usp.br/pontourbe/article/download/218655/199789/661096#page=3','Ponto Urbe USP · Lucas Bártolo, Cosme e Damião'],
  mafro28:[MAFRO+28,'MAFRO UFBA · Material do professor, a família de Nanã'],
  usp117:[USP+117,'USP · Mariana Leal de Barros, p. 117'],
  usp121:[USP+121,'USP · Mariana Leal de Barros, p. 121'],
@@ -76,7 +87,26 @@ historia:'Ewá, também escrita Euá ou Yewá, tem o nome de um rio da Nigéria.
 partes:[
 ['A mãe que virou nascente','uea87','Euá recolhe lenha na floresta e a vende no mercado para sustentar dois filhos. Um dia os três se perdem. Andam cada vez mais para dentro da mata, e as crianças já não aguentam a sede.','Ela procura uma fonte, um riacho, uma poça, e não encontra nada. Pede ajuda a Olodumare, a divindade suprema, e se deita ao lado dos filhos. Ali mesmo se transforma em nascente.','As crianças bebem e sobrevivem. A água continua a correr, forma uma lagoa e depois um rio. Na narrativa, é assim que nasce o rio Euá.'],
 ['A nuvem do entardecer','mae25','O catálogo da exposição Deuses que Dançam traz outra história. Tantos pretendentes brigavam para se casar com Ewá que ela, triste e decepcionada, evaporou. Subiu ao céu e se tornou a nuvem cor de coral do fim da tarde.','Compare as duas narrativas. Na primeira, o corpo vira água para que outros possam beber. Na segunda, vira vapor para escapar de uma disputa.','O texto do museu junta essas imagens ao falar das passagens da água entre líquido, vapor e gelo.'],
-['A dança com Oxumarê','uea89','Uma cantiga traduzida na pesquisa do Amazonas saúda Euá como cobra e a mostra dançando com Oxumarê. A serpente e a chuva aproximam os dois.','O material do Museu Afro-Brasileiro da UFBA inclui Ewá entre os filhos de Nanã, com Obaluaiê e Oxumarê. Já o catálogo do Paraná a chama de filha de Oxalá.','Essa diferença não precisa ser resolvida aqui. Ela mostra que o parentesco entre os orixás também depende de quem conta.']]}
+['A dança com Oxumarê','uea89','Uma cantiga traduzida na pesquisa do Amazonas saúda Euá como cobra e a mostra dançando com Oxumarê. A serpente e a chuva aproximam os dois.','O material do Museu Afro-Brasileiro da UFBA inclui Ewá entre os filhos de Nanã, com Obaluaiê e Oxumarê. Já o catálogo do Paraná a chama de filha de Oxalá.','Essa diferença não precisa ser resolvida aqui. Ela mostra que o parentesco entre os orixás também depende de quem conta.']]},
+{nome:'Iroko',id:'iroko',tema:'Tempo e ancestralidade',saudacao:'Iroco Issó! Eró! Iroco Quissilé!',cor:'#a9d18e',leia:11,capa:['uea70','uea71','vibrant12'],
+titulo:'A primeira árvore',alt:'Árvore de copa larga e raízes grossas, com laços coloridos no tronco e um pássaro amarelo na copa.',
+arte:'<rect width="120" height="120" fill="#e9c46a"/><circle cx="92" cy="26" r="13" fill="#fff3d0"/><path d="M0 92Q60 80 120 92V120H0Z" fill="#5a3a22"/><path d="M50 50Q54 78 34 104Q48 98 54 106Q60 96 66 106Q72 98 86 104Q66 78 70 50Z" fill="#2f2118"/><path d="M18 50Q8 32 28 26Q32 8 54 14Q70 2 84 18Q104 22 98 42Q104 58 82 58Q70 66 58 58Q40 66 32 58Q20 60 18 50Z" fill="#2c6b4a"/><path d="M50 72Q60 77 70 72V78Q60 83 49 78Z" fill="#d1495b"/><path d="M48 82Q60 88 72 82L73 88Q60 94 47 88Z" fill="#fffaf0"/><path d="M34 47H84" stroke="#2f2118" stroke-width="3" stroke-linecap="round"/><path d="M76 44L92 51L88 40Z" fill="#c98a1b"/><path d="M50 32Q52 24 60 25Q67 26 69 32Q78 34 82 43Q70 49 60 45Q51 42 50 32Z" fill="#ffd257"/><path d="M50 30L42 33L51 35Z" fill="#f4703a"/><circle cx="57" cy="31" r="1.7" fill="#1d1410"/><path d="M62 35Q71 34 77 42Q67 44 62 35Z" fill="#c98a1b"/>',
+abre:'Antes de qualquer outra árvore, havia uma. Dentro dela morava um espírito que saía à noite com uma tocha na mão.',
+historia:'Iroko, também escrito Iroco, é o orixá da árvore sagrada e do tempo. Na África, sua árvore leva o mesmo nome. No Brasil, a gameleira-branca ocupou esse lugar. A pesquisa do Amazonas conta que ele tem poucos filhos, mas diz respeito a todas as casas de Candomblé. Suas cores são o verde e o branco.',
+partes:[
+['A promessa de Olurombi','uea72','Numa aldeia onde não nasciam crianças, as mulheres pedem ajuda a Iroko. Ficam de costas para o tronco, porque quem o olha de frente enlouquece. Cada uma promete o que tem: milho, inhame, frutas, animais.','Olurombi é casada com um entalhador e não tem nada disso para dar. No desespero, promete o primeiro filho.','O menino nasce, e ela não consegue entregá-lo. Um dia, voltando do mercado, encontra o espírito da árvore. Ele a transforma num pássaro, preso à copa.'],
+['O menino de madeira','uea73','O marido procura por ela em toda parte. Até que ouve um pássaro cantar a história das promessas e entende quem está ali.','Ele escolhe um pedaço de madeira de Iroko e entalha um boneco igual ao filho, sempre sorrindo. Veste a figura com as melhores roupas do menino e a deixa aos pés da árvore.','Iroko gosta do presente, porque aquele menino não foge nem tem medo de olhar para ele. Olurombi volta a ser mulher. A arte do entalhador salva a família sem quebrar a promessa.'],
+['Uma árvore que protege','ciga5','No Recife do começo do século XX, a polícia invadia terreiros. O pesquisador Bruno Maia Halley conta que algumas comunidades escondiam seus objetos sagrados no iroko, a árvore do terreiro.','A pesquisa do Amazonas aponta outro sinal de Iroko: o mastro com a bandeira branca de Tempo, na entrada das casas de Candomblé.','O nome também muda. Numa foto do acervo do Iphan, a gameleira sagrada da Casa Branca, em Salvador, aparece ligada ao nome Lokô.']]},
+{nome:'Ibeji',id:'ibeji',tema:'Gêmeos e infância',saudacao:'Omi Beijada! Bejiróó!',cor:'#ffb86b',leia:2,capa:['uea80','uea81','mafro23'],
+titulo:'Dois que são um',alt:'Duas crianças gêmeas lado a lado, cada uma com um pequeno tambor.',
+arte:'<rect width="120" height="120" fill="#f4a259"/><circle cx="60" cy="48" r="42" fill="#ffd98f"/><path d="M0 98Q60 86 120 98V120H0Z" fill="#8c3b2a"/><circle cx="40" cy="40" r="13" fill="#4a2618"/><circle cx="80" cy="40" r="13" fill="#4a2618"/><path d="M27 37Q40 18 53 37Q40 30 27 37Z" fill="#1d1410"/><path d="M67 37Q80 18 93 37Q80 30 67 37Z" fill="#1d1410"/><path d="M27 58Q40 50 53 58L56 102H24Z" fill="#2a7f8e"/><path d="M67 58Q80 50 93 58L96 102H64Z" fill="#d1495b"/><path d="M29 74H51L48 94H32Z" fill="#fff3d0"/><path d="M69 74H91L88 94H72Z" fill="#fff3d0"/><path d="M29 74H51M69 74H91" stroke="#1d1410" stroke-width="4"/><path d="M31 76L46 94M49 76L34 94M71 76L86 94M89 76L74 94" stroke="#8c3b2a" stroke-width="2"/><path d="M27 62L34 72M53 62L46 72M67 62L74 72M93 62L86 72" stroke="#4a2618" stroke-width="5" stroke-linecap="round"/><path d="M35 44Q40 49 45 44M75 44Q80 49 85 44" stroke="#fff3d0" stroke-width="2" fill="none"/>',
+abre:'A Morte ouve um tambor na estrada e começa a dançar. Ela não percebe que são dois meninos, e não um.',
+historia:'Ibeji é a divindade dos gêmeos. Entre os iorubás, Taiwo é quem nasce primeiro, e Kehinde vem depois. Conta-se que Kehinde manda o irmão na frente para ver como é o mundo, e por isso seria o mais velho. A pesquisa do Amazonas liga Ibeji à alegria, à união, ao parto e à infância.',
+partes:[
+['O tambor que cansou a Morte','uea82','Icu, a Morte, espalha armadilhas pelos caminhos e leva as pessoas antes da hora. Os adultos tentam de tudo e falham. Os gêmeos, filhos de Oxum e Xangô, têm uma ideia.','Um vai pela estrada tocando seu tambor. O outro segue escondido no mato. Icu gosta tanto da música que não para de dançar. Quando um menino se cansa, o irmão troca de lugar com ele, e o som continua.','Exausta, Icu implora por silêncio. Os dois aceitam parar, desde que ela retire todas as armadilhas. Ela concorda, e os gêmeos vencem.'],
+['As estatuetas dos gêmeos','mafro23','O Museu Afro-Brasileiro da UFBA guarda um par de estatuetas ibeji. Entre os iorubás, a mãe de gêmeos as encomendava depois do parto e cuidava delas como cuidava das crianças.','Se um dos irmãos morria, a estatueta ficava em seu lugar. Era vestida e recebia comida. Esse cuidado ajudava a manter vivo o gêmeo que ficou.','Nem todos os povos viam os gêmeos do mesmo modo. Para os igbo, também da Nigéria, esse nascimento já foi considerado perigoso.'],
+['Cosme, Damião e Doum','ponto3','No Brasil, Ibeji se aproximou de São Cosme e São Damião, que eram médicos na tradição católica. Aqui os santos ganharam rosto de criança e passaram a proteger a infância.','Muitas imagens mostram um terceiro menino, menor, entre os dois. É Doum. O nome vem de Idowú, dado pelos iorubás a quem nasce depois dos gêmeos.','Em 27 de setembro, a Bahia oferece caruru, e o Rio de Janeiro distribui saquinhos de doce.'],
+['Ibeji não é erê','uea81','Os dois costumam ser confundidos. Ibeji é um orixá. No Candomblé, erê é a presença infantil que surge com a iniciação e ajuda na comunicação entre a pessoa e seu orixá.','Na Umbanda, a palavra erê também nomeia os espíritos de crianças. Vale perguntar em cada casa de quem se está falando.']]}
 ]
 
 // Cada entidade: grupo define a lista em que aparece; leia é o perfil relacionado.

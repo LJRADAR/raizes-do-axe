@@ -1,8 +1,8 @@
 // Rodar: node --test testes/estudo.test.js
 const test=require('node:test'),assert=require('node:assert'),fs=require('node:fs'),path=require('node:path')
-const {glossario,perguntas,racismo,rodada}=require('../estudo.js'),Perfis=require('../perfis.js')
+const {glossario,perguntas,racismo,rodada}=require('../estudo.js'),Perfis=require('../perfis.js'),Tradicoes=require('../tradicoes.js')
 const pagina=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8')
-const ids=new Set([...Perfis.orixas.map(o=>'orixa-'+o.id),...[...Perfis.pombagiras,...Perfis.linhas].map(e=>'entidade-'+e.id)])
+const ids=new Set([...Tradicoes.paginas.map(p=>p.id),...Perfis.orixas.map(o=>'orixa-'+o.id),...[...Perfis.pombagiras,...Perfis.linhas].map(e=>'entidade-'+e.id)])
 const existe=h=>h==='#racismo-religioso'||ids.has(h.slice(1))||pagina.includes("'"+h.replace(/^#(orixa|entidade)-/,'')+"'")
 
 test('glossário tem palavras únicas, com texto e fonte',()=>{
