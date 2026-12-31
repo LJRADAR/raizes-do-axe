@@ -6,7 +6,7 @@
 const Catalogo=(()=>{
 const regioes={norte:'Norte',nordeste:'Nordeste',sudeste:'Sudeste',sul:'Sul'}
 const matrizes={ioruba:'Iorubá ou nagô',jeje:'Jeje (ewe-fon)',banto:'Banto (Angola e Congo)',africanas:'Africana, de vários povos',indigena:'Indígena',catolicismo:'Catolicismo popular',espiritismo:'Espiritismo'}
-const tiposDeRelacao={'nacao-de':'Nação do','presente-em':'Também em','vertente-de':'Vertente da'}
+const tiposDeRelacao={'nacao-de':'Nação do','presente-em':'Também em','vertente-de':'Vertente da','cultuado-em':'Presentes em'}
 
 // Fontes que só o catálogo usa. As outras chaves estão em tradicoes.js.
 const fontes={
@@ -17,6 +17,7 @@ const fontes={
 // regioes e matrizes: cada valor traz as chaves das fontes que o sustentam.
 // A região é um lugar citado nos estudos, e não o limite de onde a tradição existe.
 // Uma nação ou vertente abre uma página (pagina) e pode ir direto a uma ficha dela (parte).
+// panteao: divindades e entidades de uma tradição, com página própria.
 // Sem pagina, é a página das nações. Vertente não tem região nem origem: os estudos não sustentam isso para todas.
 const vertente=(pagina,para,fontes,id,nome,parte=nome)=>({id,tipo:'vertente',nome,pagina,parte,para,fontes})
 const vertentes=[
@@ -78,6 +79,14 @@ const registros=[
   regioes:{nordeste:['caboclo8']},matrizes:{banto:['mafro12','caboclo8']}},
  {id:'nacao-ijexa',tipo:'nacao',nome:'Ijexá',pagina:'nacao-ijexa',divindades:'Orixás',
   regioes:{nordeste:['atarde','amim17']},matrizes:{ioruba:['atarde']}},
+ {id:'voduns',tipo:'panteao',nome:'Voduns',pagina:'voduns',
+  regioes:{nordeste:['voduns2']},matrizes:{jeje:['voduns2']}},
+ {id:'inquices',tipo:'panteao',nome:'Inquices',pagina:'inquices',
+  regioes:{sudeste:['botao40'],nordeste:['caboclo8']},matrizes:{banto:['botao40']}},
+ {id:'mestres-da-jurema',tipo:'panteao',nome:'Mestres e mestras da Jurema',pagina:'mestres-da-jurema',
+  regioes:{nordeste:['lima3','assun3']},matrizes:{indigena:['jurema1'],africanas:['jurema5']}},
+ {id:'encantados',tipo:'panteao',nome:'Encantados',pagina:'encantados',
+  regioes:{nordeste:['ahlert4'],norte:['maues']},matrizes:{indigena:['maues'],africanas:['maues']}},
  ...vertentes.map(({id,tipo,nome,pagina,parte})=>({id,tipo,nome,pagina,parte,regioes:{},matrizes:{}}))
 ].map(r=>({...r,situacao:'conferido',conferidoEm,revisao:null}))
 
@@ -90,6 +99,14 @@ const relacoes=[
  {de:'nacao-jeje',tipo:'presente-em',para:'tradicao-batuque',fontes:['oro5']},
  {de:'nacao-ijexa',tipo:'nacao-de',para:'tradicao-candomble',fontes:['ijexa1','atarde']},
  {de:'nacao-ijexa',tipo:'presente-em',para:'tradicao-batuque',fontes:['oro5']},
+ {de:'voduns',tipo:'cultuado-em',para:'tradicao-tambor-de-mina',fontes:['voduns2']},
+ {de:'voduns',tipo:'cultuado-em',para:'tradicao-candomble',fontes:['mafro12']},
+ {de:'inquices',tipo:'cultuado-em',para:'tradicao-candomble',fontes:['mafro12','botao40']},
+ {de:'mestres-da-jurema',tipo:'cultuado-em',para:'tradicao-jurema-sagrada',fontes:['lima3']},
+ {de:'mestres-da-jurema',tipo:'cultuado-em',para:'tradicao-catimbo',fontes:['assun3']},
+ {de:'encantados',tipo:'cultuado-em',para:'tradicao-tambor-de-mina',fontes:['ahlert4','touro5']},
+ {de:'encantados',tipo:'cultuado-em',para:'tradicao-tereco',fontes:['ahlert4']},
+ {de:'encantados',tipo:'cultuado-em',para:'tradicao-pajelanca',fontes:['maues']},
  ...vertentes.map(({id,para,fontes})=>({de:id,tipo:'vertente-de',para,fontes}))
 ]
 

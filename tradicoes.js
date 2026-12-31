@@ -25,6 +25,10 @@ const CABULA='https://periodicos.unb.br/index.php/revistacalundu/article/downloa
 const VERT='https://revistas.ufpr.br/relegens/article/download/31041/20751#page='
 const WEBER='https://ojs.sites.ufsc.br/index.php/sceh/article/download/461/192#page='
 const NUMEN='https://periodicos.ufjf.br/index.php/numen/article/download/48516/29305/220186#page='
+const BOTAO='https://repositorio.unesp.br/server/api/core/bitstreams/4f66e510-fdbf-4ce1-a2a0-51fa66985809/content#page='
+const LIMA='https://fundaj.emnuvens.com.br/CAD/article/download/1338/1058/1402#page='
+const ASSUNCAO='https://cajapio.ufma.br/index.php/rpcsoc/article/download/2873/2692/14772#page='
+const TOURO='https://rlec.pt/index.php/rlec/article/download/1726/1712/1860#page='
 
 const fontes={
  prandi3:[PRANDI+3,'USP · Reginaldo Prandi, Deuses africanos no Brasil, p. 3'],
@@ -132,7 +136,29 @@ const fontes={
  qnago2:['https://quimbandanago.com/o-tronco-tradicional-de-quimbanda/','Texto de praticantes · site Quimbanda Nagô, O tronco tradicional'],
  atarde:['https://atarde.com.br/muito/tombamento-do-ile-axe-kale-bokun-garante-preservacao-do-mais-antigo-terreiro-ijexa-do-pais-1023521','Jornal A Tarde · o tombamento do Kalè Bokùn, 2019'],
  ijexa1:['https://periodicos.unb.br/index.php/revistacalundu/article/download/30510/26413/75725#page=1','UnB · Marcos Rodrigues, resenha de Ijexá, o povo das águas, p. 1 e 2'],
- amim17:['https://periodicos.uem.br/ojs/index.php/RbhrAnpuh/article/download/30388/15968#page=17','UEM · Valéria Amim, Águas de Angola em Ilhéus, p. 12 e 17']
+ amim17:['https://periodicos.uem.br/ojs/index.php/RbhrAnpuh/article/download/30388/15968#page=17','UEM · Valéria Amim, Águas de Angola em Ilhéus, p. 12 e 17'],
+ voduns2:[VODUNS+2,'USP · Reginaldo Prandi, Nas pegadas dos voduns, p. 2'],
+ voduns6:[VODUNS+6,'USP · Reginaldo Prandi, Nas pegadas dos voduns, p. 6'],
+ voduns7:[VODUNS+7,'USP · Reginaldo Prandi, Nas pegadas dos voduns, p. 7 e 8'],
+ voduns8:[VODUNS+8,'USP · Reginaldo Prandi, Nas pegadas dos voduns, p. 8'],
+ botao40:[BOTAO+40,'UNESP · Renato Botão, Para além da nagocracia, p. 40, 41, 43 e 45'],
+ botao41:[BOTAO+41,'UNESP · Renato Botão, Para além da nagocracia, p. 41 e 42'],
+ botao42:[BOTAO+42,'UNESP · Renato Botão, Para além da nagocracia, p. 42 a 44'],
+ botao43:[BOTAO+43,'UNESP · Renato Botão, Para além da nagocracia, p. 43 a 45'],
+ botao44:[BOTAO+44,'UNESP · Renato Botão, Para além da nagocracia, p. 44'],
+ barros58:['https://www.teses.usp.br/teses/disponiveis/8/8139/tde-04052023-113735/publico/2000_ElizabeteUmbelinoDeBarros.pdf#page=58','USP · Elizabete Umbelino de Barros, uma casa de Angola, p. 58 e 59'],
+ previ6:['https://revistaplura.emnuvens.com.br/anais/article/view/529/368#page=6','Plura · Ivete Previtalli, Minkisi e inquices, p. 6'],
+ lima3:[LIMA+3,'Fundaj · Ivaldo Marciano de França Lima, a Jurema no Recife, p. 3 e 4'],
+ lima4:[LIMA+4,'Fundaj · Ivaldo Marciano de França Lima, a Jurema no Recife, p. 4'],
+ lima10:[LIMA+10,'Fundaj · Ivaldo Marciano de França Lima, a Jurema no Recife, p. 8 a 10'],
+ assun3:[ASSUNCAO+3,'UFMA · Luiz Carvalho de Assunção, a tradição do Acais, p. 3 a 5'],
+ assun5:[ASSUNCAO+5,'UFMA · Luiz Carvalho de Assunção, as sete cidades, p. 5'],
+ paes3:['https://seer.assis.unesp.br/index.php/pem/article/download/2906/2304/13120#page=3','UNESP · Carla Regina Santos Paes, Zé Pelintra, p. 3 e 14'],
+ ahlert4:['https://www.redalyc.org/pdf/3723/372346340003.pdf#page=4','Etnográfica · Martina Ahlert, os encantados em Codó, p. 4'],
+ touro1:[TOURO+1,'UFMA · Sergio Ferretti, Encantaria maranhense de Dom Sebastião, p. 1, 3 e 6'],
+ touro5:[TOURO+5,'UFMA · Sergio Ferretti, Encantaria maranhense de Dom Sebastião, p. 5'],
+ touro10:[TOURO+10,'UFMA · Sergio Ferretti, Encantaria maranhense de Dom Sebastião, p. 10'],
+ lencois2:['https://cajapio.ufma.br/index.php/rpcsoc/article/download/65/46/174#page=2','UFMA · Madian Frazão Pereira, a Ilha dos Lençóis, p. 2']
 }
 
 // dado: palavra ou tradição da lista do guia que abre a página. leia: [texto, endereço].
@@ -163,7 +189,7 @@ partes:[
 ['Duas casas antigas',['voduns3','voduns4'],'A Casa das Minas é dedicada aos voduns, as divindades jejes, e não cultua caboclos nem encantados. Seus voduns se organizam em famílias.','A Casa de Nagô, também fundada por africanas, recebe voduns, orixás e encantados. Foi ela que deu origem a muitos outros terreiros do Maranhão.'],
 ['Reis, turcos e caboclos',['mina2'],'Os encantados são outra marca da Mina. Há fidalgos como Dom Luís e Rei Sebastião, e há o Rei da Turquia, chefe de uma grande família de caboclos.','Dom Sebastião foi um rei de Portugal que desapareceu numa batalha. Na Mina, ele continua presente como encantado.'],
 ['A porta aberta por Averequete',['mina4'],'Na Casa Fanti-Ashanti, estudada pela antropóloga Mundicarmo Ferretti, os cantos seguem uma ordem. Primeiro vêm voduns e orixás. Depois, os fidalgos, já em português.','Então se canta para o vodum Averequete, que abre as portas para os caboclos. A noite passa de um mundo ao outro pela música.']],
-leia:[['As nações do Candomblé','#nacoes']]},
+leia:[['Voduns','#voduns'],['Encantados','#encantados'],['As nações do Candomblé','#nacoes']]},
 
 {id:'tradicao-batuque',nome:'Batuque',dado:'Batuque',tema:'Rio Grande do Sul',cor:'#7fd6a4',
 abre:'Muita gente pensa no Rio Grande do Sul e não se lembra dos terreiros. No Censo de 2000, quase uma em cada quatro pessoas de Umbanda e Candomblé do país morava lá.',
@@ -196,7 +222,7 @@ partes:[
 ['Jeje',['prandi8','voduns5'],'A nação Jeje tem raízes entre os povos de língua ewe-fon, do atual Benin. Suas divindades são os voduns, ligados às forças da natureza e a antepassados.','Há casas jejes na Bahia e no Maranhão. Seus ritos ajudaram a formar também os terreiros de base iorubá.'],
 ['Angola e Congo',['prandi7','mafro12'],'Essas nações vêm dos povos bantos, do centro e do sul da África. Os caboclos, lembrados como os primeiros donos da terra, têm um lugar importante em muitas dessas casas.','Durante décadas, pesquisadores deram mais valor aos terreiros iorubás e estudaram pouco os de Angola. O museu da UFBA reconhece essa falha no próprio acervo.'],
 ['Outras nações pelo Brasil',['prandi7'],'Há ainda Efã e Ijexá, na Bahia, e Nagô, em Pernambuco. A nação Xambá está ligada a Alagoas e Pernambuco. No Rio Grande do Sul, Oyó e Ijexá estão entre as nações do Batuque.','Se você visitar uma casa, pergunte com respeito qual é a nação dela. É uma boa maneira de começar a conversa.']],
-leia:[['Nação Ijexá','#nacao-ijexa'],['Candomblé','#tradicao-candomble'],['Tambor de Mina','#tradicao-tambor-de-mina'],['Batuque','#tradicao-batuque']]},
+leia:[['Voduns','#voduns'],['Inquices','#inquices'],['Nação Ijexá','#nacao-ijexa'],['Candomblé','#tradicao-candomble'],['Tambor de Mina','#tradicao-tambor-de-mina'],['Batuque','#tradicao-batuque']]},
 
 {id:'tradicao-quimbanda',nome:'Quimbanda',dado:'Quimbanda',tema:'Sudeste e Rio Grande do Sul',cor:'#ff8a80',
 resumo:'Tradição religiosa com organização própria, voltada sobretudo ao trabalho com Exus e Pombagiras. Muitas vezes é julgada sem ser conhecida.',
@@ -218,7 +244,7 @@ partes:[
 ['Os encantados',['terec61'],'Em Santo Antônio, os encantados eram vistos como enviados de Santa Bárbara e de outros chefes. Podiam curar, proteger a colheita, ajudar num parto e achar o que se perdeu.','Santa Bárbara, chamada também de Barba Soeira, é a patrona do Terecô. Averequete, vodum ligado a São Benedito, costuma ser chamado na abertura do toque.'],
 ['Quem é Légua Bogi',['terec105'],'Légua Bogi Buá é o chefe da linha da mata de Codó. Contam que entrava na cidade montado ao contrário num burro, provocando os brancos e quem tinha dinheiro.','Sobre a origem dele, há mais de uma resposta. Para Dona Antoninha, mãe de santo de Codó, era um preto-velho angolano. Para Dona Deni, da Casa das Minas, é um vodum cambinda. O pai de santo Jorge Itaci via nele a união de dois voduns jejes, Legba e Polibogi.'],
 ['Mais do que a fama',['terec16'],'Em 1994, um programa de televisão chamou Codó de capital da magia negra. Entidades negras de São Luís protestaram contra essa imagem.','Ferretti responde com o que viu em campo: o Terecô é uma religião, com tradição própria. Ele também chegou a outros lugares, pela linha da Mata de Codó, presente em terreiros de Mina, Umbanda e Jurema.']],
-leia:[['Tambor de Mina','#tradicao-tambor-de-mina'],['Babassuê','#tradicao-babassue']]},
+leia:[['Encantados','#encantados'],['Tambor de Mina','#tradicao-tambor-de-mina'],['Babassuê','#tradicao-babassue']]},
 
 {id:'tradicao-babassue',nome:'Babassuê',dado:'Babassuê',tema:'Belém, Pará',cor:'#ffb36b',
 resumo:'Nome dado por gente de fora ao Batuque de Santa Bárbara, culto do terreiro de Satiro Ferreira de Barros, no bairro da Pedreira. Foi gravado em 1938, e a linhagem continua em Belém.',
@@ -240,7 +266,7 @@ partes:[
 ['Quem cura é o caruana',['maues'],'Na pajelança cabocla, acredita-se que quem cura são os caruanas, e o pajé empresta o corpo. Para isso ele precisa ter o dom e se preparar com um pajé experiente.','Muitos preferem ser chamados de curadores e se consideram católicos. A sessão acontece à noite e começa com orações diante das imagens dos santos.'],
 ['A Cura no Maranhão',['cura8'],'Nos terreiros de São Luís, a pajelança de negros é mais conhecida como Cura. O Brinquedo de Cura é a noite aberta ao público. O pajé canta e dança com penacho e maracá, e o povo acompanha com palmas.','A Cura é chamada de linha de água doce, e a Mina, de linha de água salgada. Muitas casas têm as duas. A Casa das Minas e a Casa de Nagô não fazem pajelança.'],
 ['Curar era crime',['cura9'],'Em 1848, a vila de Codó já previa multa e prisão para quem curasse feitiços. Mesmo assim, o povo continuou procurando os pajés.','Amélia Rosa, mulher negra alforriada de São Luís, ficou conhecida como rainha da pajelança. Foi presa por fazer rituais em casa. Em 1876 respondeu a outro processo, acusada de maus-tratos a uma mulher escravizada, e foi condenada a dez anos.']],
-leia:[['Tambor de Mina','#tradicao-tambor-de-mina'],['Babassuê','#tradicao-babassue'],['Terecô','#tradicao-tereco']]},
+leia:[['Encantados','#encantados'],['Tambor de Mina','#tradicao-tambor-de-mina'],['Babassuê','#tradicao-babassue'],['Terecô','#tradicao-tereco']]},
 
 {id:'tradicao-jurema-sagrada',nome:'Jurema Sagrada',dado:'Jurema Sagrada',tema:'Paraíba, Pernambuco e outros estados do Nordeste',cor:'#8fd19e',
 resumo:'Religião de origem indígena, forte no Nordeste, ligada à árvore da jurema e ao trabalho dos mestres e das mestras.',
@@ -251,7 +277,7 @@ partes:[
 ['As duas Marias do Acais',['acais3'],'Alhandra é chamada de berço da Jurema. A cidade nasceu de um aldeamento indígena. Ali, o Sítio do Acais pertenceu a Maria Gonçalves de Barros, a primeira Maria do Acais, irmã do último regente dos índios.','A sobrinha dela, Maria Eugênia Gonçalves Guimarães, foi a segunda Maria do Acais. Era uma mestra famosa no começo do século 20 e morreu em 1937. O filho Flósculo continuou o trabalho até morrer, em 1959.'],
 ['O sítio destruído e o tombamento',['acais11'],'A última dona da família morreu em 2008. Depois disso, a casa, o coreto e os pés de jurema consagrados foram destruídos. A comunidade de terreiro fez passeatas e levou o caso aos jornais.','Em setembro de 2009, o órgão de patrimônio da Paraíba aprovou a proteção do lugar. Ficaram de pé a capela de São João Batista, de 1932, e o túmulo de Mestre Flósculo.'],
 ['Hoje',['jurema5','leijurema'],'Em muitos terreiros de Pernambuco, Jurema e Candomblé dividem a mesma casa, com cultos separados. Também há casas só de Jurema. As festas têm toadas em português e ritmo de coco. A jurema de mesa é mais reservada, com menos gente e roupa branca.','Em 2025, uma lei estadual reconheceu a Jurema Sagrada como patrimônio imaterial da Paraíba.']],
-leia:[['Catimbó','#tradicao-catimbo'],['Umbanda','#tradicao-umbanda'],['Xangô do Nordeste','#tradicao-xango-do-nordeste'],['Pajelança','#tradicao-pajelanca']]},
+leia:[['Mestres e mestras da Jurema','#mestres-da-jurema'],['Catimbó','#tradicao-catimbo'],['Umbanda','#tradicao-umbanda'],['Xangô do Nordeste','#tradicao-xango-do-nordeste'],['Pajelança','#tradicao-pajelanca']]},
 
 {id:'tradicao-catimbo',nome:'Catimbó',dado:'Catimbó',tema:'Nordeste, com registros no Recife, em Natal e na Paraíba',cor:'#e0b07f',
 resumo:'Nome antigo de cultos do Nordeste ligados à jurema, aos mestres e à fumaça do cachimbo. Hoje essa religião é mais conhecida como Jurema Sagrada.',
@@ -330,7 +356,51 @@ partes:[
 ['O povo de Ilexá',['atarde','ijexa1'],'O nome vem de Ilexá, terra de língua iorubá na África. O antropólogo Vilson Caetano dedicou aos ijexás o livro Ijexá, o povo das águas, de 2019.','Ele conta que os ijexás levavam presentes em procissão pelas ruas de Salvador, tocando pequenos tambores. O povo passou a ser confundido com o toque, e o ritmo ficou mais famoso que a nação.'],
 ['O terreiro Kalè Bokùn',['atarde'],'O Ilê Axé Kalè Bokùn fica em Plataforma, no subúrbio de Salvador. Foi fundado por Severiano Santana Porto, filho de uma africana ijexá. Logun Edé e Oxum são os orixás principais da casa.','No fim de 2018, a prefeitura tombou o terreiro como patrimônio cultural da cidade. A ialorixá Vânia Amaral, neta do fundador, lembra que restam poucas casas ijexás.'],
 ['Mejigã, de Ilexá a Itabuna',['amim17'],'No sul da Bahia, outra história começa com Mejigã, sacerdotisa de Oxum em Ilexá. Ela foi escravizada no Engenho de Santana, em Ilhéus, onde recebeu o nome de Inês.','Depois de liberta, deu origem a uma família que guardou essa memória. Em 1975, seus descendentes fundaram o Ilê Axé Ijexá, em Itabuna.']],
-leia:[['Nações do Candomblé','#nacoes'],['Oxum','#orixa-oxum'],['Logun Edé','#orixa-logunede']]}
+leia:[['Nações do Candomblé','#nacoes'],['Oxum','#orixa-oxum'],['Logun Edé','#orixa-logunede']]},
+
+{id:'voduns',nome:'Voduns',dado:'Voduns',tema:'Tradição jeje, no Maranhão e na Bahia',cor:'#ffb3c7',
+resumo:'Divindades dos povos fon, chamados de jejes no Brasil. São forças da natureza e antepassados, reunidos em famílias.',
+abre:'Na Casa das Minas, em São Luís, quase todos os voduns de uma família são mudos. Dizem que é para não revelarem os segredos dos nagôs.',
+partes:[
+['Quem são',['voduns2','voduns5'],'Os voduns são as divindades dos povos fon, chamados de jejes no Brasil. São forças da natureza e também antepassados que se tornaram divinos.','O culto ficou vivo na Bahia e no Maranhão. Na Bahia, há poucas casas jejes em comparação com as de orixá. No Maranhão, os voduns estão em quase todos os terreiros.'],
+['Uma família real',['voduns5','voduns6'],'Na Casa das Minas, os voduns se organizam em famílias. A família de Davice reúne a realeza de Abomé, no antigo Daomé, atual Benim. Zomadônu, um de seus chefes, é o dono da casa.','Nochê Naê é a mais velha, a mãe ancestral do clã. Doçu é um jovem cavaleiro, poeta e boêmio. Contam que ele recusou a coroa do pai, e o irmão Bedigá a aceitou.'],
+['Terra, raio e astros',['voduns7'],'A família de Dambirá cuida da terra, das doenças e das curas. Acóssi conhece o remédio para todos os males e adoeceu de tanto tratar dos outros.','Na família de Quevioçô, Sobô é o raio e o trovão, e Badé é o corisco. Lissá representa o sol. Abé é uma estrela que caiu nas águas do mar.'],
+['Os jovens que abrem caminho',['voduns5','voduns8'],'Os toquéns são voduns jovens, de uns quinze anos. Vêm na frente e chamam os mais velhos. Averequete é um deles.','Havia também as tobóssis, princesas meninas. Cada uma vinha numa só pessoa e partia para sempre quando ela morria. Elas não vêm mais à Casa das Minas, porque parte da iniciação se perdeu.'],
+['Vodum não é orixá com outro nome',['voduns8'],'Há parentescos. O estudo aproxima Badé de Xangô e Abé de Iemanjá. Mas cada vodum tem família, história e jeito próprios.','As casas também não pensam igual. Legba não tem culto organizado na Casa das Minas, mas ocupa lugar importante em outros terreiros de São Luís.']],
+leia:[['Tambor de Mina','#tradicao-tambor-de-mina'],['Nações do Candomblé','#nacoes'],['Encantados','#encantados']]},
+
+{id:'inquices',nome:'Inquices',dado:'Inquices',tema:'Candomblé de nação Angola e Congo',cor:'#9ccc65',
+resumo:'Divindades dos Candomblés de nação Angola e Congo, como Nkosi, Matamba, Kitembo e Dandalunda.',
+abre:'Um caçador se perdeu na mata, e sua aldeia passava fome. Ergueram então uma bandeira bem alta, e o vento mostrou o caminho de volta. Assim um sacerdote angoleiro explicou o respeito por Tempo.',
+partes:[
+['Quem são',['botao40'],'Inquice, ou nkisi, é o nome das divindades nos Candomblés de nação Angola e Congo. Acima de todos está Nzambi, o criador, que quase nunca é chamado diretamente.','Os nomes têm várias grafias e mudam de casa para casa. Nem todos os inquices são conhecidos em todos os terreiros. Os que aparecem aqui vêm de uma pesquisa feita em São Paulo, em 2007.'],
+['Caminho, ferro, folha e caça',['botao41'],'Pambu Njila, também chamado de Aluvaiá, protege os caminhos e os templos. Nkosi é ligado à guerra e à agricultura e protege os ferreiros.','Katendê é ligado às folhas e aos encantos. Mutakalambô é o caçador. Kabila, da mesma família, protege pastores e caçadores.'],
+['Raio, vento e arco-íris',['botao42'],'Nzazi é o raio e o trovão. Matamba é guerreira, senhora dos ventos e das tempestades, e guia os espíritos dos mortos. Hongolo, ou Angorô, é o arco-íris.','Kitembo, ou Tempo, é ligado aos ventos e à cura. Há quem diga que é o inquice mais reverenciado pelo povo de Angola.'],
+['Terra, água e paz',['botao43','barros58'],'Kavungo é ligado à terra e protege contra pestes e doenças. Numa casa de Angola estudada pela USP, as divindades da terra são festejadas em agosto, com uma mesa farta para todos.','Dandalunda, ou Kissimbi, é das águas doces. Kaiaiá é do encontro do rio com o mar. Zumbá é das águas do pântano. Lembá é ligado à fecundidade e ao casamento, e uma saudação o chama de Senhor da Paz.'],
+['Inquice e orixá',['botao44','previ6'],'Muita gente aproxima os dois: Nkosi de Ogum, Matamba de Iansã. A pesquisadora Ivete Previtalli mostra que, no dia a dia, até pessoas da nação trocam os nomes.','Mas a comparação falha. Estudiosos já ligaram Dandalunda a Iemanjá, enquanto a maioria dos sacerdotes a aproxima de Oxum. Em São Paulo, parte dos pais e mães de santo de Angola se preocupa em mostrar a diferença entre inquice e orixá.']],
+leia:[['Nações do Candomblé','#nacoes'],['Candomblé de Caboclo','#tradicao-candomble-de-caboclo'],['Candomblé','#tradicao-candomble']]},
+
+{id:'mestres-da-jurema',nome:'Mestres e mestras da Jurema',dado:'Mestres e mestras da Jurema',tema:'Paraíba, Pernambuco e Rio Grande do Norte',cor:'#ffcc80',
+resumo:'Espíritos de homens e mulheres que viveram na terra e voltam para aconselhar e curar. Conheça Maria do Acais, mestre Carlos e Zé Pilintra.',
+abre:'O orixá costuma falar pelos búzios. O mestre fala em português, direto com a pessoa. Conversa, dá conselho e receita remédio.',
+partes:[
+['Gente que viveu',['lima3','lima10'],'Mestres e mestras são espíritos de homens e mulheres que viveram na terra. Os juremeiros dizem que, ao morrer, eles se encantaram e voltam para trabalhar.','São procurados para curar doenças, conseguir emprego, resolver casos de amor e abrir caminhos. O cuidado espiritual não substitui o médico. Um dos juremeiros ouvidos na pesquisa se tratou dos dois lados.'],
+['Alguns nomes',['lima3','lima4'],'Entre as mestras, o estudo cita Ritinha, Paulina, Maria Cabaré, Aninha e Maria do Acais. Entre os mestres, Carlos, José Sibamba, Zé Bebinho, Major do Dias, Junqueiro e Zé Pilintra.','A lista não termina aí. Alguns juremeiros chamam mestre Carlos de rei da Jurema. Outros dão esse lugar a Malunguinho.'],
+['Maria do Acais, de mulher a mestra',['assun3'],'Maria Eugênia Gonçalves Guimarães morou no Recife e se mudou para o Acais, em Alhandra, por volta de 1910. Sua fama correu longe. Gente de muitos lugares ia pedir sua ajuda.','Ela morreu em 1937. Hoje é chamada nos terreiros como mestra. O pesquisador Luiz Assunção acredita que foi essa fama entre o povo que manteve viva a sua memória.'],
+['Zé Pilintra, mestre e malandro',['paes3','lima3'],'Conta-se que Zé Pilintra nasceu em Pernambuco. Na Jurema, ele é mestre. No Rio de Janeiro, ficou conhecido como o malandro da Lapa, de terno branco e chapéu.','É uma entidade que atravessa religiões. Na Umbanda, ele costuma ser visto com os malandros. Uma casa não precisa contar a história dele igual à outra.'],
+['As cidades encantadas',['assun5','lima3'],'Os mestres moram em cidades encantadas. Na tradição do Acais, são sete: Vajucá, Junça, Catucá, Manacá, Angico, Aroeira e Jurema. No Recife, a lista de reinos é outra.','Por isso, a lista muda conforme a casa e a região. A mesa, com copos e taças de água, representa a cidade da Jurema dentro da casa.']],
+leia:[['Jurema Sagrada','#tradicao-jurema-sagrada'],['Catimbó','#tradicao-catimbo'],['Malandros','#entidade-malandros']]},
+
+{id:'encantados',nome:'Encantados',dado:'Encantados',tema:'Maranhão e Amazônia',cor:'#80deea',
+resumo:'Seres que viveram na terra, desapareceram e foram morar na encantaria. De lá, vêm para dançar, aconselhar e curar.',
+abre:'Nas noites de lua, dizem que um touro aparece nas dunas da Ilha dos Lençóis. É o rei Dom Sebastião, encantado.',
+partes:[
+['Nem mortos, nem deuses',['ahlert4','lima3','maues'],'Encantados são seres que viveram na terra e um dia desapareceram. Passaram a morar na encantaria, um lugar entre os mundos. De lá, vêm para dançar, aconselhar e curar.','Em cada região se explica de um jeito. Na Jurema, fala-se em pessoas que morreram e se encantaram. No litoral do Pará, eles são pessoas que não morreram.'],
+['Água doce, água salgada e mata',['ahlert4'],'No Maranhão, costuma-se falar em três grupos. Os de água doce são fortes na Baixada, terra da pajelança. Os de água salgada são os do Tambor de Mina, na capital.','Os da mata são de Codó, terra do Terecô. A maior família deles é a de Légua Boji Buá da Trindade, ligada ao tempo da escravidão, à mata e à lida com os animais.'],
+['O rei que virou touro',['touro1','lencois2'],'Dom Sebastião, rei de Portugal, sumiu numa batalha no norte da África, em 1578. No Maranhão, conta-se que ele se encantou com toda a corte na Ilha dos Lençóis.','Em alguns terreiros, ele chega como um touro, e quem o recebe dança de joelhos. Uma toada diz que, no dia em que ele for desencantado, o Maranhão vai abaixo.'],
+['A família da Turquia',['touro5'],'O Rei da Turquia chefia uma das famílias mais conhecidas da Mina. Ele surgiu em São Luís no século 19. Anastácia Lúcia dos Santos, filha de negros de uma fazenda de Codó, abriu o terreiro que virou o berço dessa família.','A antropóloga Mundicarmo Ferretti encontrou personagens dela num livro antigo sobre o imperador Carlos Magno, muito lido no Brasil. A maioria dos filhos do rei, porém, tem nome indígena ou de outras origens.'],
+['A princesa do porto',['touro10'],'Nas obras do porto do Itaqui, em São Luís, mergulhadores morreram em acidentes. Pais de santo avisaram que ali ficava o palácio da princesa Iná, filha de Dom Sebastião.','Em 1970, vários terreiros se reuniram numa praia próxima e fizeram uma grande festa para ela. Sergio Ferretti estava lá e conta que os acidentes pararam.']],
+leia:[['Tambor de Mina','#tradicao-tambor-de-mina'],['Terecô','#tradicao-tereco'],['Pajelança','#tradicao-pajelanca'],['Voduns','#voduns']]}
 ]
 return {fontes,paginas}
 })()
