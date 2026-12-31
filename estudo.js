@@ -28,7 +28,6 @@ const glossario=[
 ['Ofá','Arco e flecha. É o principal símbolo de Oxóssi e também aparece com Logunedé.',UEA+57,'UEA · Do Candomblé de Queto'],
 ['Ogã','Cargo masculino do Candomblé. Conforme a função, o ogã toca os atabaques ou zela por partes da casa. Ele não entra em transe.',UEA+43,'UEA · Do Candomblé de Queto'],
 ['Ponto cantado','Cantiga que homenageia uma entidade e fala de sua história e de suas características.',UFMG+146,'UFMG · Fábio da Silva Gonçalves'],
-['Quimbanda','Tradição religiosa com organização própria, voltada sobretudo ao trabalho com Exus e Pombagiras. Muitas vezes é julgada sem ser conhecida.',UFF+3,'Sede de Ler · Entre palavras e pontos'],
 ['Racismo religioso','Violência ou discriminação contra as religiões de matriz africana, ligada à origem negra e africana dessas tradições.',RACISMO,'Entenda e saiba como denunciar'],
 ['Xirê','No Candomblé, a parte da cerimônia em que os orixás são celebrados com cantos e danças.',UEA+45,'UEA · Do Candomblé de Queto']
 ]

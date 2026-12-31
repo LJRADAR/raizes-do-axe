@@ -1,12 +1,18 @@
 // Rodar: node --test testes/tradicoes.test.js
 const test=require('node:test'),assert=require('node:assert'),fs=require('node:fs'),path=require('node:path')
-const {fontes,paginas}=require('../tradicoes.js'),Perfis=require('../perfis.js')
+const {fontes,paginas}=require('../tradicoes.js'),Perfis=require('../perfis.js'),{glossario}=require('../estudo.js')
 const pagina=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8')
 
-test('são cinco tradições e a página das nações, cada uma ligada à lista do guia',()=>{
- assert.equal(paginas.length,6)
- assert.equal(new Set(paginas.map(p=>p.id)).size,6)
- for(const p of paginas)assert.ok(pagina.includes("['"+p.dado+"','")||pagina.includes("'"+p.dado+"':'"),p.dado)
+test('são nove tradições e a página das nações, cada uma ligada à lista do guia',()=>{
+ assert.equal(paginas.length,10)
+ assert.equal(new Set(paginas.map(p=>p.id)).size,10)
+ for(const p of paginas)assert.ok(p.resumo?.length>60||pagina.includes("['"+p.dado+"','")||pagina.includes("'"+p.dado+"':'"),p.dado)
+})
+test('tradição nova não repete nome que já está na lista do guia',()=>{
+ for(const p of paginas.filter(p=>p.resumo)){
+  assert.ok(!glossario.some(g=>g[0]===p.dado),p.dado)
+  assert.ok(!pagina.includes("['"+p.dado+"','")&&!pagina.includes("'"+p.dado+"':'"),p.dado)
+ }
 })
 test('toda parte tem fonte e pelo menos dois parágrafos',()=>{
  for(const p of paginas){
