@@ -553,13 +553,14 @@ function traditionFilters(list){
  const box=document.createElement('div'),found=document.createElement('div'),byId=id=>Catalogo.registros.find(r=>r.id===id).nome
  const field=(key,label,options)=>'<label>'+label+'<select data-key="'+key+'">'+options.map(([v,t])=>'<option value="'+v+'">'+t+'</option>').join('')+'</select></label>'
  box.className='filters'
- box.innerHTML=field('tipo','Mostrar',[['tradicao','Tradições'],['nacao','Nações'],['vertente','Vertentes']])+field('regiao','Região',[['','Todas'],...Object.entries(Catalogo.regioes)])+field('matriz','Origem',[['','Todas'],...Object.entries(Catalogo.matrizes)])+'<small role="status"></small><button type="button">Limpar</button><p class="note">A região mostra lugares citados nos estudos. As tradições também existem em outras partes do país.</p>'
+ box.innerHTML=field('tipo','Mostrar',[['tradicao','Tradições'],['nacao','Nações'],['vertente','Vertentes'],['panteao','Divindades e encantados']])+field('regiao','Região',[['','Todas'],...Object.entries(Catalogo.regioes)])+field('matriz','Origem',[['','Todas'],...Object.entries(Catalogo.matrizes)])+'<small role="status"></small><button type="button">Limpar</button><p class="note">A região mostra lugares citados nos estudos. As tradições também existem em outras partes do país.</p>'
  list.append(box,found)
  const fields=[...box.querySelectorAll('select')],clear=box.querySelector('button')
  function nationRow(r){
  const also=Catalogo.relacoes.filter(x=>x.de===r.id&&x.tipo==='presente-em').map(x=>byId(x.para))
  const origin=Catalogo.relacoes.find(x=>x.de===r.id&&x.tipo==='vertente-de')
- const kind=origin?Catalogo.tiposDeRelacao['vertente-de']+' '+byId(origin.para):r.divindades
+ const homes=Catalogo.relacoes.filter(x=>x.de===r.id&&x.tipo==='cultuado-em').map(x=>byId(x.para))
+ const kind=origin?Catalogo.tiposDeRelacao['vertente-de']+' '+byId(origin.para):homes.length?Catalogo.tiposDeRelacao['cultuado-em']+' '+homes.join(', '):r.divindades
  const b=btn(found,'',()=>location.hash='#'+r.id);b.className='falLink nations'
  b.innerHTML='<span><small>'+kind+(also.length?' · '+Catalogo.tiposDeRelacao['presente-em']+' '+also.join(' e '):'')+'</small>'+r.nome+'</span><b aria-hidden="true">→</b>'
  }
@@ -569,7 +570,7 @@ function traditionFilters(list){
  box.querySelector('.note').hidden=kind==='vertente'
  for(const row of list.querySelectorAll('details'))row.hidden=nations||!names.has(data[row.dataset.row][0])
  found.replaceChildren();if(nations)hits.forEach(nationRow)
- const word={nacao:['nação','nações'],vertente:['vertente','vertentes'],tradicao:['tradição','tradições']}[kind]
+ const word={nacao:['nação','nações'],vertente:['vertente','vertentes'],panteao:['página','páginas'],tradicao:['tradição','tradições']}[kind]
  box.querySelector('[role=status]').textContent=hits.length?hits.length+' '+word[Number(hits.length>1)]:'Nenhuma '+word[0]+' com esses filtros'
  clear.hidden=!tradFilter.regiao&&!tradFilter.matriz&&!nations
  }

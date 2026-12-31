@@ -25,6 +25,12 @@ test('as vertentes pedidas no plano estão no catálogo, ligadas à Umbanda ou �
  assert.equal(filtrar({tipo:'vertente'}).length,14)
  assert.deepEqual(nomes(filtrar({tipo:'nacao'})),['Ketu','Jeje','Angola','Congo','Ijexá'])
 })
+test('voduns, inquices, mestres e encantados têm página e tradição onde são cultuados',()=>{
+ const lista=filtrar({tipo:'panteao'})
+ assert.deepEqual(nomes(lista),['Voduns','Inquices','Mestres e mestras da Jurema','Encantados'])
+ for(const r of lista)assert.ok(relacoes.some(x=>x.tipo==='cultuado-em'&&x.de===r.id),r.nome)
+ assert.deepEqual(nomes(filtrar({tipo:'panteao',regiao:'norte'})),['Encantados'])
+})
 test('linha sem estudo acadêmico avisa que a fonte é de praticantes',()=>{
  const p=Tradicoes.paginas.find(p=>p.id==='linhas-da-quimbanda').partes.find(x=>x[0]==='Malei, Almas e Angola')
  assert.ok(p[1].every(k=>fontes[k][1].startsWith('Texto de praticantes')))

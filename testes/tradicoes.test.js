@@ -3,9 +3,9 @@ const test=require('node:test'),assert=require('node:assert'),fs=require('node:f
 const {fontes,paginas}=require('../tradicoes.js'),Perfis=require('../perfis.js'),{glossario}=require('../estudo.js')
 const pagina=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8')
 
-test('são 14 tradições, a página das nações e três de vertentes, cada uma ligada à lista do guia',()=>{
- assert.equal(paginas.length,18)
- assert.equal(new Set(paginas.map(p=>p.id)).size,18)
+test('são 14 tradições, a página das nações três de vertentes e quatro de divindades, cada uma ligada à lista do guia',()=>{
+ assert.equal(paginas.length,22)
+ assert.equal(new Set(paginas.map(p=>p.id)).size,22)
  for(const p of paginas)assert.ok(p.resumo?.length>60||pagina.includes("['"+p.dado+"','")||pagina.includes("'"+p.dado+"':'"),p.dado)
 })
 test('tradição nova não repete nome que já está na lista do guia',()=>{
