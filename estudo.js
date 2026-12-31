@@ -1,7 +1,7 @@
 // Glossário, quiz e página sobre racismo religioso. O index.html lê este arquivo.
 // Nos links para PDF, a página é a do arquivo.
 const Estudo=(()=>{
-const UEA='https://ppgla.uea.edu.br/wp-content/uploads/2021/06/Do-Candomble-de-Queto-consideracoes-acerca-da-tradicao-Brasileira-das-culturas-Afro-Americanas.pdf#page='
+const UEA='https://web.archive.org/web/20240719190155/http://ppgla.uea.edu.br/wp-content/uploads/2021/06/Do-Candomble-de-Queto-consideracoes-acerca-da-tradicao-Brasileira-das-culturas-Afro-Americanas.pdf#page='
 const UFMG='https://repositorio.ufmg.br/server/api/core/bitstreams/a6bd7656-0d2f-4a08-9dd3-8893eeae63a2/content#page='
 const MAFRO='https://mafro.ceao.ufba.br/sites/mafro.ceao.ufba.br/files/material_do_professor_-_afro-brasileiro.pdf#page='
 const UFF='https://www.periodicos.uff.br/sededeler/article/download/68755/40600/254030#page='
@@ -11,25 +11,25 @@ const RACISMO='#racismo-religioso'
 
 // [palavra, explicação, endereço da fonte, nome da fonte]
 const glossario=[
-['Abebé','Leque com espelho, símbolo de Oxum. Também aparece nas mãos de Logunedé, como herança da mãe.',UEA+94,'UEA · Do Candomblé de Queto'],
+['Abebé','Leque com espelho, símbolo de Oxum. Também aparece nas mãos de Logunedé, como herança da mãe.',UEA+94,'UEA, cópia arquivada · Do Candomblé de Queto'],
 ['Assentamento','Lugar reservado a uma entidade ou divindade no terreiro. É entendido como ponto de ligação entre ela e as pessoas.',UFMG+193,'UFMG · Fábio da Silva Gonçalves'],
 ['Atabaque','Tambor sagrado. Seu toque chama as divindades para a cerimônia, e o próprio instrumento é saudado com respeito.',MAFRO+17,'MAFRO UFBA · Material do professor'],
 ['Axé','Força vital que sustenta a vida e circula entre pessoas, plantas, animais e objetos sagrados. A palavra também é usada como bênção e votos de boa sorte.','https://reginaldoprandi.fflch.usp.br/sites/reginaldoprandi.fflch.usp.br/files/inline-files/Deuses_africanos_no_Brasil_0.pdf#page=1','USP · Reginaldo Prandi'],
-['Babalaô','Sacerdote de Ifá, responsável por consultar o oráculo. O título costuma ser traduzido como pai do segredo.',UEA+39,'UEA · Do Candomblé de Queto'],
-['Babalorixá e ialorixá','Pai de santo e mãe de santo. São as pessoas que dirigem a vida religiosa de uma casa de orixá.',UEA+43,'UEA · Do Candomblé de Queto'],
+['Babalaô','Sacerdote de Ifá, responsável por consultar o oráculo. O título costuma ser traduzido como pai do segredo.',UEA+39,'UEA, cópia arquivada · Do Candomblé de Queto'],
+['Babalorixá e ialorixá','Pai de santo e mãe de santo. São as pessoas que dirigem a vida religiosa de uma casa de orixá.',UEA+43,'UEA, cópia arquivada · Do Candomblé de Queto'],
 ['Calunga','Em casas de Umbanda, calunga pequena é o cemitério e calunga grande é o mar.','https://www.redalyc.org/journal/770/77075112011/77075112011.pdf#page=7','Afro-Ásia · Alexander Martins Vianna'],
 ['Cambone','Quem auxilia nas tarefas do terreiro. Muitas casas de Umbanda usam o nome para a pessoa que ajuda as entidades durante a gira.',UFMG+237,'UFMG · Fábio da Silva Gonçalves'],
 ['Congá','Altar da Umbanda, onde ficam imagens e objetos sagrados. Em algumas casas, a palavra nomeia também o cômodo em que eles são guardados.',UFMG+274,'UFMG · Fábio da Silva Gonçalves'],
-['Ebó','Oferenda feita em prece ou agradecimento a um ou mais orixás. O que entra nela e como é feita depende da orientação de cada casa.',UEA+45,'UEA · Do Candomblé de Queto'],
-['Equede','Cargo feminino do Candomblé. A equede cuida dos orixás e das pessoas em transe, e ela mesma não entra em transe. Também se escreve equedi ou ekedi.',UEA+43,'UEA · Do Candomblé de Queto'],
+['Ebó','Oferenda feita em prece ou agradecimento a um ou mais orixás. O que entra nela e como é feita depende da orientação de cada casa.',UEA+45,'UEA, cópia arquivada · Do Candomblé de Queto'],
+['Equede','Cargo feminino do Candomblé. A equede cuida dos orixás e das pessoas em transe, e ela mesma não entra em transe. Também se escreve equedi ou ekedi.',UEA+43,'UEA, cópia arquivada · Do Candomblé de Queto'],
 ['Falange','Grupo de espíritos que atendem pelo mesmo nome e trabalham de modo parecido. Por isso podem existir muitas Marias Padilha, em casas diferentes.',UFF+4,'Sede de Ler · Entre palavras e pontos'],
-['Inquice','Nome dado às divindades nos Candomblés de tradição banta. Nas casas de tradição jeje, fala-se em voduns, e nas de Queto, em orixás.',UEA+48,'UEA · Do Candomblé de Queto'],
-['Itã','Narrativa sagrada sobre a vida dos orixás. O mesmo acontecimento pode ter várias versões.',UEA+49,'UEA · Do Candomblé de Queto'],
-['Ofá','Arco e flecha. É o principal símbolo de Oxóssi e também aparece com Logunedé.',UEA+57,'UEA · Do Candomblé de Queto'],
-['Ogã','Cargo masculino do Candomblé. Conforme a função, o ogã toca os atabaques ou zela por partes da casa. Ele não entra em transe.',UEA+43,'UEA · Do Candomblé de Queto'],
+['Inquice','Nome dado às divindades nos Candomblés de tradição banta. Nas casas de tradição jeje, fala-se em voduns, e nas de Queto, em orixás.',UEA+48,'UEA, cópia arquivada · Do Candomblé de Queto'],
+['Itã','Narrativa sagrada sobre a vida dos orixás. O mesmo acontecimento pode ter várias versões.',UEA+49,'UEA, cópia arquivada · Do Candomblé de Queto'],
+['Ofá','Arco e flecha. É o principal símbolo de Oxóssi e também aparece com Logunedé.',UEA+57,'UEA, cópia arquivada · Do Candomblé de Queto'],
+['Ogã','Cargo masculino do Candomblé. Conforme a função, o ogã toca os atabaques ou zela por partes da casa. Ele não entra em transe.',UEA+43,'UEA, cópia arquivada · Do Candomblé de Queto'],
 ['Ponto cantado','Cantiga que homenageia uma entidade e fala de sua história e de suas características.',UFMG+146,'UFMG · Fábio da Silva Gonçalves'],
 ['Racismo religioso','Violência ou discriminação contra as religiões de matriz africana, ligada à origem negra e africana dessas tradições.',RACISMO,'Entenda e saiba como denunciar'],
-['Xirê','No Candomblé, a parte da cerimônia em que os orixás são celebrados com cantos e danças.',UEA+45,'UEA · Do Candomblé de Queto']
+['Xirê','No Candomblé, a parte da cerimônia em que os orixás são celebrados com cantos e danças.',UEA+45,'UEA, cópia arquivada · Do Candomblé de Queto']
 ]
 
 // [pergunta, resposta certa, outra, outra, explicação, página para ler mais]

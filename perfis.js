@@ -1,7 +1,7 @@
 // Perfis acrescentados ao guia. O index.html lê este arquivo e os junta aos demais.
 // Cada capítulo é [título, chave da fonte, ...parágrafos]. A página no link é a do PDF.
 const Perfis=(()=>{
-const UEA='https://ppgla.uea.edu.br/wp-content/uploads/2021/06/Do-Candomble-de-Queto-consideracoes-acerca-da-tradicao-Brasileira-das-culturas-Afro-Americanas.pdf#page='
+const UEA='https://web.archive.org/web/20240719190155/http://ppgla.uea.edu.br/wp-content/uploads/2021/06/Do-Candomble-de-Queto-consideracoes-acerca-da-tradicao-Brasileira-das-culturas-Afro-Americanas.pdf#page='
 const MAE='https://mae.ufpr.br/docs/livros/catalogo_deusesquedancam_maeufpr.pdf#page='
 const MAFRO='https://mafro.ceao.ufba.br/sites/mafro.ceao.ufba.br/files/material_do_professor_-_afro-brasileiro.pdf#page='
 const USP='https://teses.usp.br/teses/disponiveis/59/59137/tde-18012011-111738/publico/Tese_Mariana.pdf#page='
@@ -12,19 +12,19 @@ const UFMG='https://repositorio.ufmg.br/server/api/core/bitstreams/a6bd7656-0d2f
 const MIRIM='https://www.redalyc.org/pdf/188/18817109.pdf#page='
 
 const fontes={
- uea75:[UEA+75,'UEA · Do Candomblé de Queto, sobre Logum Edé'],
- uea76:[UEA+76,'UEA · Do Candomblé de Queto, itã de Logum Edé'],
- uea84:[UEA+84,'UEA · Do Candomblé de Queto, sobre Obá'],
- uea85:[UEA+85,'UEA · Do Candomblé de Queto, itã de Obá'],
- uea87:[UEA+87,'UEA · Do Candomblé de Queto, itã de Euá'],
- uea89:[UEA+89,'UEA · Do Candomblé de Queto, cantiga de Euá'],
- uea70:[UEA+70,'UEA · Do Candomblé de Queto, sobre Iroco'],
- uea71:[UEA+71,'UEA · Do Candomblé de Queto, saudação de Iroco'],
- uea72:[UEA+72,'UEA · Do Candomblé de Queto, itã de Iroco'],
- uea73:[UEA+73,'UEA · Do Candomblé de Queto, fim do itã de Iroco'],
- uea80:[UEA+80,'UEA · Do Candomblé de Queto, sobre Ibeji'],
- uea81:[UEA+81,'UEA · Do Candomblé de Queto, Ibeji e erê'],
- uea82:[UEA+82,'UEA · Do Candomblé de Queto, itã de Ibeji'],
+ uea75:[UEA+75,'UEA, cópia arquivada · Do Candomblé de Queto, sobre Logum Edé'],
+ uea76:[UEA+76,'UEA, cópia arquivada · Do Candomblé de Queto, itã de Logum Edé'],
+ uea84:[UEA+84,'UEA, cópia arquivada · Do Candomblé de Queto, sobre Obá'],
+ uea85:[UEA+85,'UEA, cópia arquivada · Do Candomblé de Queto, itã de Obá'],
+ uea87:[UEA+87,'UEA, cópia arquivada · Do Candomblé de Queto, itã de Euá'],
+ uea89:[UEA+89,'UEA, cópia arquivada · Do Candomblé de Queto, cantiga de Euá'],
+ uea70:[UEA+70,'UEA, cópia arquivada · Do Candomblé de Queto, sobre Iroco'],
+ uea71:[UEA+71,'UEA, cópia arquivada · Do Candomblé de Queto, saudação de Iroco'],
+ uea72:[UEA+72,'UEA, cópia arquivada · Do Candomblé de Queto, itã de Iroco'],
+ uea73:[UEA+73,'UEA, cópia arquivada · Do Candomblé de Queto, fim do itã de Iroco'],
+ uea80:[UEA+80,'UEA, cópia arquivada · Do Candomblé de Queto, sobre Ibeji'],
+ uea81:[UEA+81,'UEA, cópia arquivada · Do Candomblé de Queto, Ibeji e erê'],
+ uea82:[UEA+82,'UEA, cópia arquivada · Do Candomblé de Queto, itã de Ibeji'],
  mae24:[MAE+24,'MAE UFPR · Deuses que Dançam, quadro de Ewá'],
  mae25:[MAE+25,'MAE UFPR · Deuses que Dançam, Ewá'],
  mae26:[MAE+26,'MAE UFPR · Deuses que Dançam, quadro de Obá'],
