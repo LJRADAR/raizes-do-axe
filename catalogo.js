@@ -156,7 +156,8 @@ const midias=[
   ['Jurema Sagrada','Malunguinho, em show','WBcotrD4a8E','Grupo Bongar','tradicao-jurema-sagrada'],
   ['Catimbó','Cobra Coral, em show','21vGnis__wU','Alessandra Leão','tradicao-catimbo'],
   ['Omolocô','Hino da Nação Omoloko','uC2gmDCAQPQ','Omoloko Ceará','tradicao-omoloco'],
-  ['Almas e Angola','Hino de Almas e Angola','y5Jwitd59cA','Ogãs de Floripa','umbanda-almas-e-angola']
+  ['Almas e Angola','Hino de Almas e Angola','y5Jwitd59cA','Ogãs de Floripa','umbanda-almas-e-angola'],
+  ['Babassuê','Criação em violão e guitarra, inspirada no Babassuê','2DFk83fJvjM','Junior Patreze','tradicao-babassue']
  ]],
  ['Para ver e entender',[
   ['Encantados','A Ilha de Dom Sebastião','bC0rRaHWTrA','Câmara dos Deputados','encantados'],
@@ -164,7 +165,12 @@ const midias=[
   ['Terecô','Janaína, filha de Bita do Barão, explica o Terecô','cHsXy9V0gtQ','Canal GNT','tradicao-tereco'],
   ['Nação Angola','Bate Folha: identidade ancestral','hcFehT8Lh6c','Terreiro Bate Folha','nacao-angola'],
   ['Nação Ijexá','Nação Ijexá, documentário','7a036vUVKhU','Núcleo de Estudos Afro-Baianos e Indígenas (UESC)','nacao-ijexa'],
-  ['Quimbanda','Mãe Ieda do Ogum explica a Quimbanda','CtCM1nbQPRk','Cassia Martins','tradicao-quimbanda']
+  ['Quimbanda','Mãe Ieda do Ogum explica a Quimbanda','CtCM1nbQPRk','Cassia Martins','tradicao-quimbanda'],
+  ['Candomblé de Caboclo','Sou Boiadeiro do Brasil, em Alagoinhas','RJxgyxI4VTc','Universidade da Gente','tradicao-candomble-de-caboclo'],
+  ['Candomblé de Caboclo','Kaabok, no sertão de Jequié','cTfiNq2Z4Wc','Kaabok','tradicao-candomble-de-caboclo'],
+  ['Candomblé de Caboclo','O Dono da Terra, livro de Jocélio Teles dos Santos','ZqJPMqGauek','A Tarde','tradicao-candomble-de-caboclo'],
+  ['Cabula','Conversa com o Alufá Baralejinan','qIDm3e2FRbg','Lets, Esfera Espiritual','tradicao-cabula'],
+  ['Cabula','Apresentação da Cabula','fg8O4Qp7d08','Cabula. org','tradicao-cabula']
  ]]
 ].flatMap(([grupo,videos])=>videos.map(([tema,titulo,youtube,canal,tradicao='tradicao-umbanda'])=>({tema,titulo,youtube,canal,grupo,tradicao})))
 
