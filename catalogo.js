@@ -1,0 +1,89 @@
+// Catálogo do guia: registros, relações e vídeos. O index.html lê este arquivo.
+// Os textos ficam em tradicoes.js. Aqui fica o que permite filtrar e ligar uma página à outra.
+// O id é permanente: ele é o final do endereço da página e não deve mudar.
+// situacao: rascunho (não entra neste arquivo, porque o repositório é público),
+// conferido (cada dado tem fonte lida) ou revisado (alguém da tradição também leu: preencher revisao).
+const Catalogo=(()=>{
+const regioes={nordeste:'Nordeste',sudeste:'Sudeste',sul:'Sul'}
+const matrizes={ioruba:'Iorubá ou nagô',jeje:'Jeje (ewe-fon)',banto:'Banto (Angola e Congo)',africanas:'Africana, de vários povos',indigena:'Indígena',catolicismo:'Catolicismo popular',espiritismo:'Espiritismo'}
+const tiposDeRelacao={'nacao-de':'Nação do','presente-em':'Também em'}
+
+// Fontes que só o catálogo usa. As outras chaves estão em tradicoes.js.
+const fontes={
+ caboclo8:['https://reginaldoprandi.fflch.usp.br/sites/reginaldoprandi.fflch.usp.br/files/inline-files/Candomble_de_caboclo_em_%20Sao_Paulo.pdf#page=8','USP · Reginaldo Prandi e outros, Candomblé de caboclo em São Paulo, p. 8']
+}
+
+// regioes e matrizes: cada valor traz as chaves das fontes que o sustentam.
+// A região é um lugar citado nos estudos, e não o limite de onde a tradição existe.
+const conferidoEm='2026-12-31'
+const registros=[
+ {id:'tradicao-candomble',tipo:'tradicao',nome:'Candomblé',
+  regioes:{nordeste:['mafro9','casabranca'],sul:['oro5']},
+  matrizes:{ioruba:['mafro10','mafro12'],jeje:['mafro10','mafro12'],banto:['mafro10','mafro12']}},
+ {id:'tradicao-umbanda',tipo:'tradicao',nome:'Umbanda',
+  regioes:{sudeste:['isaia3'],sul:['oro4']},
+  matrizes:{africanas:['oro4'],indigena:['oro4'],catolicismo:['oro4'],espiritismo:['oro4']}},
+ {id:'tradicao-tambor-de-mina',tipo:'tradicao',nome:'Tambor de Mina',
+  regioes:{nordeste:['voduns3','mdh']},matrizes:{jeje:['voduns3'],ioruba:['voduns4']}},
+ {id:'tradicao-batuque',tipo:'tradicao',nome:'Batuque',
+  regioes:{sul:['oro3']},matrizes:{ioruba:['oro5','prandi7'],jeje:['oro5']}},
+ {id:'tradicao-xango-do-nordeste',tipo:'tradicao',nome:'Xangô do Nordeste',
+  regioes:{nordeste:['adao6','quebra4']},matrizes:{ioruba:['adao6','prandi7']}},
+ {id:'nacao-ketu',tipo:'nacao',nome:'Ketu',parte:'Ketu',divindades:'Orixás',
+  regioes:{nordeste:['prandi6']},matrizes:{ioruba:['prandi6']}},
+ {id:'nacao-jeje',tipo:'nacao',nome:'Jeje',parte:'Jeje',divindades:'Voduns',
+  regioes:{nordeste:['prandi8']},matrizes:{jeje:['prandi8']}},
+ {id:'nacao-angola',tipo:'nacao',nome:'Angola',parte:'Angola e Congo',divindades:'Inquices',
+  regioes:{nordeste:['caboclo8']},matrizes:{banto:['prandi7','caboclo8']}},
+ {id:'nacao-congo',tipo:'nacao',nome:'Congo',parte:'Angola e Congo',divindades:'Inquices',
+  regioes:{nordeste:['caboclo8']},matrizes:{banto:['mafro12','caboclo8']}}
+].map(r=>({...r,situacao:'conferido',conferidoEm,revisao:null}))
+
+const relacoes=[
+ {de:'nacao-ketu',tipo:'nacao-de',para:'tradicao-candomble',fontes:['prandi6']},
+ {de:'nacao-jeje',tipo:'nacao-de',para:'tradicao-candomble',fontes:['prandi8']},
+ {de:'nacao-angola',tipo:'nacao-de',para:'tradicao-candomble',fontes:['prandi7','mafro12']},
+ {de:'nacao-congo',tipo:'nacao-de',para:'tradicao-candomble',fontes:['mafro12','caboclo8']},
+ {de:'nacao-jeje',tipo:'presente-em',para:'tradicao-tambor-de-mina',fontes:['voduns3']},
+ {de:'nacao-jeje',tipo:'presente-em',para:'tradicao-batuque',fontes:['oro5']}
+]
+
+// Vídeos indicados: só links para o YouTube, sem cópia de áudio ou letra. Cada linha é [tema, título, id do vídeo].
+const midias=[
+ ['Orixás',[
+  ['Oxum','Deusa do Ouro e do Amor','qUSRlVJmhnw'],
+  ['Iemanjá','Rainha do Mar','N-d-VmC3UIo'],
+  ['Xangô','Oito pontos de Xangô','6AzEXYQvCxo'],
+  ['Iansã','Ela é Oyá','LGiqxlN9LDM'],
+  ['Ogum','Coletânea de Ogum','XAzEY7A8B_I'],
+  ['Oxóssi','O Rei das Matas','Fm9cbGw39jk'],
+  ['Oxalá','Trinta pontos de Oxalá','kmZH3K75-6Q'],
+  ['Nanã','Reza a Nanã e Cordeiro de Nanã','W5IPrAZAs-k'],
+  ['Oxumarê','O arco-íris','3XLjDBLUE5w'],
+  ['Obaluaiê','Obaluaê · Caboclo Treme Terra','9DBks01s24E'],
+  ['Ossaim','Ossain e as ervas','2DloK1GyErA']
+ ]],
+ ['Linhas e entidades',[
+  ['Exus','Exu, a luz do meu caminho','IMg4xihC_54'],
+  ['Pombagiras','Maria Padilha','wIG0n8okOdA'],
+  ['Pretos-Velhos','Pontos de Pretos-Velhos','Y6ZPVOhm9Wk'],
+  ['Caboclos','Pontos de Caboclo com letra','QU0RkLsVUTA'],
+  ['Erês','Cosme e Damião, Erês e Ibejis','_iKaSktzUD4'],
+  ['Boiadeiros','Dezoito pontos de Boiadeiros','8y3wjY5vJaI'],
+  ['Marinheiros','Linha de Marinheiro','qUQUh8kLTUc'],
+  ['Baianos','Baianos na Umbanda Sagrada','5Gr24hKUVGk'],
+  ['Ciganos','Povo Cigano','AB9UP88_fks'],
+  ['Malandros','Roda de Malandro','Dut86s8eJLM']
+ ]],
+ ['Gira',[
+  ['Abertura','Abertura da gira','vvjJhNyGvbU'],
+  ['Encerramento','Abertura e encerramento nas sete linhas','NiWSuXTnLck']
+ ]]
+].flatMap(([grupo,videos])=>videos.map(([tema,titulo,youtube])=>({tema,titulo,youtube,grupo,tradicao:'tradicao-umbanda'})))
+
+function filtrar({tipo,regiao='',matriz=''},lista=registros){
+ return lista.filter(r=>r.situacao!=='rascunho'&&r.tipo===tipo&&(!regiao||r.regioes[regiao])&&(!matriz||r.matrizes[matriz]))
+}
+return {regioes,matrizes,tiposDeRelacao,fontes,registros,relacoes,midias,filtrar}
+})()
+if(typeof module!=='undefined')module.exports=Catalogo
