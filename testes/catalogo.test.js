@@ -85,5 +85,5 @@ test('os 23 pontos da Umbanda continuam, e os 21 vídeos novos têm canal e trad
  for(const m of midias){assert.match(m.youtube,/^[\w-]{11}$/);assert.ok(m.tema&&m.titulo&&m.canal&&ids.has(m.tradicao),m.titulo)}
 })
 test('a página carrega o catálogo antes do código principal',()=>{
- assert.match(pagina,/src="tradicoes\.js"><\/script><script src="catalogo\.js"><\/script><script>\r?\n/)
+ assert.match(pagina,/src="tradicoes\.js[^"]*"><\/script><script src="catalogo\.js[^"]*"><\/script><script>\r?\n/)
 })
