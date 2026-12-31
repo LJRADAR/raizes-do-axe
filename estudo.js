@@ -19,16 +19,29 @@ const glossario=[
 ['Babalorixá e ialorixá','Pai de santo e mãe de santo. São as pessoas que dirigem a vida religiosa de uma casa de orixá.',UEA+43,'UEA, cópia arquivada · Do Candomblé de Queto'],
 ['Calunga','Em casas de Umbanda, calunga pequena é o cemitério e calunga grande é o mar.','https://www.redalyc.org/journal/770/77075112011/77075112011.pdf#page=7','Afro-Ásia · Alexander Martins Vianna'],
 ['Cambone','Quem auxilia nas tarefas do terreiro. Muitas casas de Umbanda usam o nome para a pessoa que ajuda as entidades durante a gira.',UFMG+237,'UFMG · Fábio da Silva Gonçalves'],
+['Caruana','Na pajelança do litoral do Pará, encantado do fundo das águas que vem curar por meio do pajé.','https://www.scielo.br/j/ea/a/WNMqZ8vbRk3khRh5nRsTtQz/?lang=pt','Estudos Avançados · Heraldo Maués'],
+['Cidade da Jurema','Lugar sagrado onde moram os mestres. Os nomes e a quantidade de cidades mudam conforme a casa e a região.','https://cajapio.ufma.br/index.php/rpcsoc/article/download/2873/2692/14772#page=5','UFMA · Luiz Assunção, p. 5'],
 ['Congá','Altar da Umbanda, onde ficam imagens e objetos sagrados. Em algumas casas, a palavra nomeia também o cômodo em que eles são guardados.',UFMG+274,'UFMG · Fábio da Silva Gonçalves'],
+['Doutrina','No Tambor de Mina, nome dado aos cânticos dos voduns.','https://www.reginaldoprandi.fflch.usp.br/sites/reginaldoprandi.fflch.usp.br/files/inline-files/Nas_pegadas_dos_voduns.pdf#page=9','USP · Reginaldo Prandi, p. 9'],
 ['Ebó','Oferenda feita em prece ou agradecimento a um ou mais orixás. O que entra nela e como é feita depende da orientação de cada casa.',UEA+45,'UEA, cópia arquivada · Do Candomblé de Queto'],
+['Encantado','Ser que viveu na terra, desapareceu e passou a morar na encantaria, um lugar entre os mundos. Cada região explica de um jeito.','https://www.redalyc.org/pdf/3723/372346340003.pdf#page=4','Etnográfica · Martina Ahlert, p. 4'],
 ['Equede','Cargo feminino do Candomblé. A equede cuida dos orixás e das pessoas em transe, e ela mesma não entra em transe. Também se escreve equedi ou ekedi.',UEA+43,'UEA, cópia arquivada · Do Candomblé de Queto'],
 ['Falange','Grupo de espíritos que atendem pelo mesmo nome e trabalham de modo parecido. Por isso podem existir muitas Marias Padilha, em casas diferentes.',UFF+4,'Sede de Ler · Entre palavras e pontos'],
 ['Inquice','Nome dado às divindades nos Candomblés de tradição banta. Nas casas de tradição jeje, fala-se em voduns, e nas de Queto, em orixás.',UEA+48,'UEA, cópia arquivada · Do Candomblé de Queto'],
 ['Itã','Narrativa sagrada sobre a vida dos orixás. O mesmo acontecimento pode ter várias versões.',UEA+49,'UEA, cópia arquivada · Do Candomblé de Queto'],
+['Juremeiro e juremeira','Pessoa que pratica a Jurema Sagrada e trabalha com os mestres e as mestras.','https://fundaj.emnuvens.com.br/CAD/article/download/1338/1058/1402#page=3','Fundaj · Ivaldo Marciano, p. 3'],
+['Linha Cruzada','No Rio Grande do Sul, expressão religiosa que junta Batuque e Umbanda e inclui Exus e Pombagiras.','https://seer.ufrgs.br/index.php/debatesdoner/article/download/5244/2975/16679#page=4','UFRGS · Ari Pedro Oro, p. 12'],
+['Maracá','Chocalho sagrado. Marca as sessões da Jurema e também aparece na pajelança.','https://www.redalyc.org/pdf/770/77026210008.pdf#page=5','Afro-Ásia · Rodrigues e Campos, p. 5'],
+['Mestre e mestra','Na Jurema, espírito de alguém que viveu na terra e volta para aconselhar e curar.','https://fundaj.emnuvens.com.br/CAD/article/download/1338/1058/1402#page=3','Fundaj · Ivaldo Marciano, p. 3'],
 ['Ofá','Arco e flecha. É o principal símbolo de Oxóssi e também aparece com Logunedé.',UEA+57,'UEA, cópia arquivada · Do Candomblé de Queto'],
 ['Ogã','Cargo masculino do Candomblé. Conforme a função, o ogã toca os atabaques ou zela por partes da casa. Ele não entra em transe.',UEA+43,'UEA, cópia arquivada · Do Candomblé de Queto'],
+['Pajé','Na pajelança cabocla, quem recebe os caruanas para curar. Muitos preferem ser chamados de curadores. A palavra vem da cultura indígena.','https://www.scielo.br/j/ea/a/WNMqZ8vbRk3khRh5nRsTtQz/?lang=pt','Estudos Avançados · Heraldo Maués'],
 ['Ponto cantado','Cantiga que homenageia uma entidade e fala de sua história e de suas características.',UFMG+146,'UFMG · Fábio da Silva Gonçalves'],
 ['Racismo religioso','Violência ou discriminação contra as religiões de matriz africana, ligada à origem negra e africana dessas tradições.',RACISMO,'Entenda e saiba como denunciar'],
+['Toada','Cantiga da Jurema, em português. Conta a história da jurema e das suas entidades.','https://www.redalyc.org/pdf/770/77026210008.pdf#page=5','Afro-Ásia · Rodrigues e Campos, p. 5'],
+['Tobóssi','Na Casa das Minas, princesa menina, considerada filha dos voduns. As tobóssis já não vêm à casa.','https://www.reginaldoprandi.fflch.usp.br/sites/reginaldoprandi.fflch.usp.br/files/inline-files/Nas_pegadas_dos_voduns.pdf#page=5','USP · Reginaldo Prandi, p. 5'],
+['Toquém','Na Casa das Minas, vodum jovem que vem na frente e chama os outros.','https://www.reginaldoprandi.fflch.usp.br/sites/reginaldoprandi.fflch.usp.br/files/inline-files/Nas_pegadas_dos_voduns.pdf#page=5','USP · Reginaldo Prandi, p. 5'],
+['Vodum','Divindade dos povos fon, chamados de jejes no Brasil. Pode ser força da natureza ou antepassado que se tornou divino.','https://www.reginaldoprandi.fflch.usp.br/sites/reginaldoprandi.fflch.usp.br/files/inline-files/Nas_pegadas_dos_voduns.pdf#page=5','USP · Reginaldo Prandi, p. 5'],
 ['Xirê','No Candomblé, a parte da cerimônia em que os orixás são celebrados com cantos e danças.',UEA+45,'UEA, cópia arquivada · Do Candomblé de Queto']
 ]
 
@@ -58,7 +71,19 @@ const perguntas=[
 ['De onde vem a associação entre Exu e o diabo?','De uma leitura feita com ideias cristãs','Dos itãs iorubás','Das cantigas de Oxalá','A comparação criou uma imagem hostil que ainda alimenta o racismo religioso.','#orixa-exu'],
 ['Que número recebe denúncias de violações de direitos humanos?','Disque 100','Disque 188','Disque 192','O Disque 100 é gratuito e atende todos os dias, 24 horas.',RACISMO],
 ['O que a Constituição protege?','A crença, os cultos e os locais de culto','Só as religiões com mais fiéis','Só o culto feito em casa','O artigo 5º garante a liberdade de crença e a proteção aos locais de culto e às liturgias.',RACISMO],
-['O que se lembra em 21 de janeiro?','O combate à intolerância religiosa','A abolição da escravidão','A independência da Bahia','A data homenageia a ialorixá baiana Mãe Gilda de Ogum, morta em janeiro de 2000.',RACISMO]
+['O que se lembra em 21 de janeiro?','O combate à intolerância religiosa','A abolição da escravidão','A independência da Bahia','A data homenageia a ialorixá baiana Mãe Gilda de Ogum, morta em janeiro de 2000.',RACISMO],
+['O que kimbanda quer dizer em quimbundo, língua de Angola?','O sacerdote que também cura','Quem faz o mal','O tambor da festa','Para quem faz o mal, a língua tem outra palavra: muloji.','#tradicao-quimbanda'],
+['De que cidade do Maranhão o Terecô é a religião tradicional?','Codó','São Luís','Alcântara','O Terecô também é chamado de Tambor da Mata e parece ter se formado em povoados negros da região.','#tradicao-tereco'],
+['Como o povo do terreiro de Satiro, em Belém, chamava o próprio culto?','Batuque de Santa Bárbara','Babassuê','Tambor da Mata','Babassuê era o nome usado por gente de fora.','#tradicao-babassue'],
+['Na pajelança cabocla, quem se acredita que cura?','Os caruanas','Os orixás','Os pretos-velhos','Os caruanas são encantados do fundo das águas, e o pajé empresta o corpo a eles.','#tradicao-pajelanca'],
+['O que a palavra jurema pode nomear?','Uma árvore, uma bebida ritual e uma religião','Só uma árvore','Só uma festa','A árvore é do Nordeste e dá nome à bebida e aos cultos em que ela aparece.','#tradicao-jurema-sagrada'],
+['Que cidade da Paraíba é chamada de berço da Jurema?','Alhandra','Campina Grande','Cabedelo','Ali ficava o Sítio do Acais, da família de Maria do Acais.','#tradicao-jurema-sagrada'],
+['Por que o nome Catimbó pede cuidado?','Porque foi muito usado para ofender','Porque é segredo','Porque é o nome de uma pessoa','Hoje a religião é mais conhecida como Jurema Sagrada. Vale ouvir como cada casa prefere ser chamada.','#tradicao-catimbo'],
+['No Candomblé de Caboclo, como o caboclo costuma ser lembrado?','Como dono da terra','Como rei do mar','Como mensageiro da morte','Uma explicação conhecida diz que povos de origem banto passaram a honrar os ancestrais indígenas daqui.','#tradicao-candomble-de-caboclo'],
+['O que Tancredo da Silva Pinto defendia sobre a Umbanda?','Que ela vinha da África','Que ela nasceu em Portugal','Que ela devia deixar os tambores','Ele foi a voz mais conhecida do Omolocô e se opôs a quem queria afastar a Umbanda do que era africano.','#tradicao-omoloco'],
+['Que palavra da Cabula continua viva na Umbanda?','Cambone','Abebé','Toquém','Na Cabula, o cambone era o ajudante do chefe da mesa.','#tradicao-cabula'],
+['Que rei, no Maranhão, aparece encantado em touro?','Dom Sebastião','O Rei da Turquia','Xangô','Conta-se que ele vive encantado, com toda a corte, na Ilha dos Lençóis.','#encantados'],
+['Quem são os mestres e as mestras da Jurema?','Pessoas que viveram e voltam para ajudar','Os donos do terreiro','Santos católicos','Os juremeiros dizem que eles se encantaram ao morrer. Mestre Carlos e Maria do Acais são exemplos.','#mestres-da-jurema']
 ]
 
 const racismo={
