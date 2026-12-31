@@ -53,6 +53,7 @@ html:has(.withYT){scroll-padding-top:250px}
 .playBadge{display:grid;place-items:center;color:#fff6d8;background:repeating-radial-gradient(circle,#242720 0 3px,#393932 4px 5px);border-bottom:3px solid #29b56b}
 .pick button{border:none;font-size:23px;padding:6px;min-width:40px}
 #picks .tools button{padding:8px;font-size:13px}
+ .tabs{flex-wrap:wrap}.tabs button{font-size:clamp(11px,3vw,16px)}.emblem{display:block;width:100%;max-height:260px;background:#1e201c}.tile.entity{font-size:23px;overflow-wrap:anywhere}.tile.entity .emblem{width:72px}.gallery .tile.entity .emblem{width:100%}#book .ename{font-size:clamp(35px,9vw,51px)}#listen button{margin:6px 6px 0 0;color:var(--ink);white-space:normal}.part a{overflow-wrap:anywhere}@media(max-width:360px){.tabs button{font-size:10.5px}}
 </style><header><b>Guia afro-brasileiro</b><a href="#sobre">Sobre o guia</a></header><section><div><h1>Raízes<br><span>do Axé</span></h1><p>Religiões de matriz africana no Brasil</p></div></section><nav><button><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/></svg>Estudar</button><button><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3H19V18H12L7 22V18H3V3Z M9 9A3 3 0 1 1 13 12L12 13M12 15h.1"/></svg>Quiz</button><button><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5H21V21H3Z M7 3V7M17 3V7M3 10H21M8 15H11"/></svg>Agenda</button><button><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M18 12V21H3V5H11M8 16L9 12L19 2L22 5L12 15Z"/></svg>Diário</button><button><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 4H21V17H10L4 21V17H3Z M7 9H17 M7 12H14"/></svg>Sugestões</button><button><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 17V5L21 2V14M8 9L21 6"/><ellipse cx="5" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="15" rx="3" ry="2.5"/></svg>Pontos</button></nav><aside id=notice hidden>Armazenamento indisponível. Os registros desta sessão serão perdidos ao fechar.</aside><main></main>
 <footer id=sobre><b>Sobre o guia</b><p>Este guia introdutório apresenta algumas tradições afro-brasileiras. Os lugares citados são referências históricas e culturais. Cada casa tem seus próprios ensinamentos. Ao visitar, confirme as atividades abertas e peça permissão antes de gravar ou fotografar.</p><a href="https://educapes.capes.gov.br/bitstream/capes/1132889/2/Recurso%20did%C3%A1tico-%20Cartilha-%20Ros%C3%A3ngela.pdf#page=13">Leitura de apoio · eduCAPES ↗</a></footer>
 <script>
@@ -81,7 +82,7 @@ pref.onchange=()=>{personal=pref.checked;try{localStorage.axeHome=personal?'sim'
 $('.question').onclick=()=>readEntry(day)
 quickLinks()
 }
-function readEntry(i){if(i>=10){location.hash='orixa-'+orixas[i-10][1];return}
+function readEntry(i){if(i>=startEntities){location.hash="entidade-"+entities[i-startEntities][1];return}if(i>=10){location.hash='orixa-'+orixas[i-10][1];return}
 filter=Number(i>=5);study();const item=$('#list').querySelector('[data-num="'+String(i+1).padStart(2,'0')+'"]').parentElement
 item.open=true;item.querySelector('summary').focus({preventScroll:true});item.scrollIntoView({block:'center'})
 }
@@ -186,6 +187,82 @@ for(const [n,id,topic,greet,title,alt,lead,story,color,rel,parts] of more){
 
 data.push(...orixas.map((o,k)=>[o[0],'Orixás',o.slice(1,-1).join(' ')+' '+chapters[k].flat().join(' ')]))
 const picture=j=>'<div role="img" aria-label="'+orixas[j][5]+'" class="print p'+(j%4)+' sheet'+Math.floor(j/4)+'"></div>'
+const entitySources=["https://www.scielo.br/j/delta/a/QMNMzqWsRfcQZk54LbZ9JRK/?ilang=pt_BR&lang=pt","https://www.scielo.br/j/rs/a/Q6bJ5Kczs4xz5STbMncHL9H/?ilang=pt_BR&lang=pt","https://salveabanda.com.br/pontos/linhas-umbanda/caboclos","https://mediaserver.almg.gov.br/acervo/221/77/2221077.pdf#page=2","https://www.scielo.br/j/pe/a/Pr95jZQCdXnBypHX94bCCxv/?format=html","https://www.scielo.br/j/rieb/a/X4H65Gj37NQqctdySqMGS5c/","https://repositorio.ufgd.edu.br/jspui/bitstream/prefix/951/1/GeslianeSaraVieiraChaves.pdf#page=91","https://www.axeumbanda.com.br/entidades/boiadeiros/lacador/","https://periodicos.ufmg.br/index.php/memorandum/article/download/6670/4244/#page=22","https://www.machadodaluzdourada.com.br/Baianos.html","https://portal.iphan.gov.br/uploads/publicacao/mangueira_final_menor.pdf#page=118"]
+const entityLabels=['D.E.L.T.A. · Como são ouvidos os nossos pretos-velhos?','Religião & Sociedade · Comida de Criança','Salve a Banda · Repertório de caboclos','Assembleia de Minas Gerais · Erê','Psicologia em Estudo · Exus e Pombas-Giras','Revista do IEB · Performances de gênero na umbanda','UFGD · Pesquisa de Gesliane Chaves, p. 91','Axé Umbanda · Boiadeiro Laçador','Memorandum · Torrentes de sentidos','Machado da Luz Dourada · Baianos','IPHAN · Acervo sobre a Mangueira, p. 118']
+const entities=[
+['Pretos-Velhos','pretos-velhos','Voz e memória','#ffc877','M36 57H84V65H36ZM42 66L37 90M78 66L83 90M45 49Q59 41 48 28M61 49Q75 41 64 24',
+'Quando alguém pede a bênção a uma Vovó ou a um Pai numa gira de Pretos-Velhos, que parentesco está evocando? Em terreiros de Umbanda, essas palavras aproximam os mais velhos da experiência familiar de quem chega para conversar.',
+['Os nomes de família',0,'Tia, tio, avó, avô, mãe e pai aparecem em uma pesquisa sobre as vozes de Pretas-Velhas e Pretos-Velhos. São maneiras de se dirigir a ancestrais negros. A pesquisa inclui antepassados nascidos na África e no Brasil.','Há uma diferença entre ler a expressão “um ancestral” e ouvir alguém dizer “minha avó”. Na segunda forma, quem fala também se coloca dentro de uma relação.'],
+['Quem tem a palavra?',0,'A memória da escravidão está presente em muitos relatos. Numa consulta, é justamente a figura do antepassado a quem se recorre para pedir conselho. Quem veio em busca de orientação faz silêncio para escutar.','O estudo pergunta como o racismo influencia a maneira de ouvir essas falas. Ao contar o que aprendeu com uma Preta-Velha, experimente começar pelo conselho recebido. Imitar a voz pode transformar uma experiência de confiança em caricatura.']],
+['Caboclos','caboclos','Mata e caminho','#8fe29e','M34 85Q30 36 88 23Q92 79 34 85ZM34 85L75 39M48 69V46M60 57H80',
+'Em muitos pontos de Caboclos, a mata tem caminhos, obstáculos e lugares de chegada. Acompanhar esse percurso é uma forma de entender como o canto apresenta uma entidade à comunidade.',
+['Da mata ao terreiro',2,'No repertório reunido pelo Salve a Banda aparecem cipós, flechas e o nome Caboclo Sete Flechas. O canto aproxima dois lugares que podem estar muito distantes para quem mora numa cidade. De um lado há a mata. Do outro, o terreiro onde as pessoas cantam.','Ao ouvir um ponto, procure os verbos de movimento. Quem sai de um lugar? Quem pede passagem? Quem recebe o visitante? Cada resposta ajuda a reconstruir a cena.'],
+['Caboclas e ancestralidade',1,'Na pesquisa sobre entidades da Umbanda publicada em Religião & Sociedade, os autores relacionam caboclos à ancestralidade indígena. No repertório cantado, também encontramos caboclas em primeiro plano.','Uma imagem religiosa não dá conta da diversidade dos povos indígenas do Brasil. Se um ponto menciona uma aldeia, vale investigar separadamente como a casa interpreta esse lugar e como os povos da região contam a própria história.']],
+['Erês','eres','Brincadeira e partilha','#ffbdc5','M60 20L87 46L60 79L33 46ZM60 20V79Q76 88 58 95M33 46H87',
+'Um doce muda de mãos. Alguém oferece, uma criança escolhe, outra pede para dividir. O que acontece entre essas pessoas ajuda a entender por que pesquisadores acompanharam a circulação dos doces nas festas de crianças da Umbanda.',
+['Quem são as ibejadas?',1,'No estudo Comida de Criança, ibejadas é um dos nomes para as entidades infantis. Há quem as compreenda como espíritos de pessoas que morreram na infância. Outros interlocutores falam de espíritos que escolhem se apresentar como crianças.','A distinção é importante. Uma coisa é a idade atribuída ao espírito em uma história. Outra é o modo como a entidade se apresenta durante o encontro.'],
+['Erê em outra tradição',3,'Um material da Assembleia de Minas Gerais descreve o Erê no Candomblé como intermediário entre a pessoa e seu orixá. Já na Umbanda, a publicação destaca a manifestação infantil e a transmissão de conhecimentos pela brincadeira.','Ao encontrar os nomes Erê, Criança ou Ibejada, pergunte como aquela comunidade os utiliza. A palavra que aparece no título de uma festa pode ter outro sentido na história contada por outra casa.']],
+['Exus','exus','Ruas e passagens','#ff8c73','M26 89L54 55L38 25M94 89L66 55L82 25M33 55H87M60 22V91',
+'No guia há duas entradas próximas pelo nome. Exu, na seção Orixás, apresenta uma divindade iorubá. Aqui tratamos das entidades chamadas Exus em contextos de Umbanda. Como perceber de quem se está falando?',
+['O nome e o contexto',4,'Um estudo sobre os pontos cantados de Exus e Pombagiras recupera o papel de comunicação atribuído ao orixá Exu. A pesquisa também examina como a Umbanda elaborou outras formas de compreender Exu.','Uma pista está na conversa. Quem fala menciona a relação entre orixás e seres humanos ou relata uma consulta com uma entidade que se apresentou pelo nome? Se ainda houver dúvida, a explicação da própria casa é a melhor referência.'],
+['A rua como lugar de encontro',1,'Ruas e encruzilhadas aparecem associadas a Exus e Pombagiras em descrições da Umbanda. Pense numa esquina conhecida. Para quem chega por uma das ruas, ela pode ser o fim de um trajeto. Para outra pessoa, é o ponto de partida.','Essa imagem abre uma pergunta para a escuta. No ponto escolhido pela casa, a entidade está chegando, guardando uma passagem ou indicando uma direção? Evite atribuir o mesmo sentido a todas as encruzilhadas.']],
+['Pombagiras','pombagiras','Voz e autonomia','#ff929a','M60 90V58Q30 56 35 29L53 36L60 21L68 36L85 29Q89 55 60 58M60 80Q39 82 39 65Q58 65 60 80M60 71L79 61',
+'Quem pode falar de desejo, contestar uma imposição ou tomar a palavra diante de uma comunidade? Uma pesquisa realizada em seis terreiros escolheu observar como a presença de Pombagiras abre essas questões.',
+['A voz na gira',5,'O estudo sobre performances de gênero acompanha maneiras de representar o feminino na Umbanda. Quando uma Pombagira fala, importa tanto o que ela diz quanto a posição de quem a escuta e a autoridade que a comunidade lhe reconhece.','Experimente descrever uma cena começando por quem pede orientação e quem responde. O que você percebe que ficaria de fora de uma descrição concentrada apenas na roupa ou na aparência?'],
+['O que um ponto permite ouvir',4,'Outra pesquisa escolheu comparar as imagens de masculinidade e feminilidade em pontos de Exus e Pombagiras. A fonte muda. Em lugar de observar toda a gira, os pesquisadores se concentram no repertório cantado.','Ao ouvir um ponto de Maria Padilha, por exemplo, repare em quem conta a história. É a própria personagem que se apresenta ou um grupo que fala dela? Uma única cantiga oferece uma perspectiva entre muitas.']],
+['Boiadeiros','boiadeiros','Sertão e travessia','#f5ba72','M70 66C16 91 23 19 63 25C108 32 80 82 44 63C13 48 62 39 86 88',
+'Imagine uma estrada de terra e um grupo que precisa atravessá-la junto. Quem segue na frente percebe o caminho. Quem olha para trás percebe se alguém se perdeu. As duas tarefas ajudam a ler as histórias de Boiadeiros.',
+['O laço do vaqueiro',7,'No relato do portal Axé Umbanda sobre o Boiadeiro Laçador, o trabalho de conduzir o gado pelo sertão oferece uma imagem para reunir espíritos que se afastaram do grupo. O laço recebe um significado a partir da tarefa do vaqueiro.','Pense na distância entre quem conduz e quem ficou para trás. A imagem do laço sugere uma forma de alcançar alguém que já está longe. Essa é uma leitura do relato, e outras casas podem contar a passagem de outra maneira.'],
+['Onde cabe uma linha?',6,'Em pesquisa da Universidade Federal da Grande Dourados, a discussão sobre Boiadeiros aparece ao lado de Baianos e Marinheiros. A autora apresenta uma classificação em que esses grupos ocupam posições intermediárias.','A divisão do guia em cartões facilita a consulta. Numa gira, a organização pode ser outra. Ao visitar uma casa, observe em que ocasião se cantam os pontos de Boiadeiros e como a comunidade anuncia a chegada deles.']],
+['Marinheiros','marinheiros','Balanço e mar','#89d9fa','M60 20V66H34ZM65 30L86 65H65ZM24 73H96L80 85H40ZM25 93Q43 84 61 93T97 93',
+'Como o mar chega a um terreiro situado longe da praia? Em uma pesquisa sobre as águas na Umbanda, uma das respostas aparece no corpo de quem se movimenta durante a gira.',
+['O chão de um barco',8,'Graminha e Bairrão encontraram uma associação frequente entre o balanço e os Marinheiros, incluídos no chamado povo das águas. Para imaginar esse movimento, lembre o esforço necessário para ficar de pé sobre um barco.','Visto de fora, o corpo oscila. A bordo, essa oscilação pode ser justamente o que mantém o equilíbrio. Essa mudança de perspectiva oferece uma alternativa à leitura apressada de que todo balanço representa embriaguez.'],
+['Escutar a água',8,'No estudo Torrentes de sentidos, a água ganha significado nas experiências relatadas pelos participantes. Uma onda que leva algo embora e uma embarcação que se aproxima da margem sugerem movimentos diferentes.','Ao ouvir um ponto, tente desenhar o caminho da água e o do Marinheiro. Ele está em terra, a caminho ou no mar? Compare sua impressão com a explicação oferecida pela casa.']],
+['Baianos','baianos','Humor e movimento','#ffdb75','M28 77A32 32 0 0 1 92 77ZM60 21V32M22 39L33 49M98 39L87 49M30 87H90',
+'Uma pessoa chega preocupada, ouve uma brincadeira e encontra espaço para contar o que a trouxe. Essa cena imaginada ajuda a ler a descrição dos Baianos feita por uma casa de Umbanda do Cambuci, em São Paulo.',
+['Uma conversa que muda de tom',9,'A casa Machado da Luz Dourada destaca o gosto pela festa, pela comida e pela conversa bem-humorada. Na explicação da comunidade, a preocupação pode aumentar o peso de uma dificuldade. A brincadeira convida a pessoa a se movimentar.','O que acontece quando alguém consegue rir no meio de uma conversa difícil? A pergunta ajuda a entender o lugar que o humor ocupa nessa descrição específica.'],
+['Baiano e malandro',6,'Uma pesquisa da UFGD registra a possibilidade de Zé Pilintra se apresentar como baiano ou malandro em diferentes giras. O exemplo mostra por que a classificação de uma entidade pode surpreender quem aprendeu outra organização.','Ao encontrar a palavra Baiano numa programação, procure saber como a casa apresenta essa linha. Generalizar os traços de uma entidade para a população da Bahia apagaria a diversidade das pessoas e da própria tradição.']],
+['Ciganos','ciganos','Pertencimento e afinidade','#d7a6ff','M60 19L71 43L97 55L71 66L60 92L49 66L23 55L49 43ZM60 43L71 55L60 66L49 55Z',
+'O que significa pertencer a uma linha espiritual? Um registro publicado pelo IPHAN reúne duas respostas para essa pergunta ao tratar das entidades conhecidas como Ciganos e Ciganas.',
+['Duas histórias de pertencimento',10,'Na primeira explicação, a entidade teria pertencido a um povo cigano em outra vida. Na segunda, a aproximação com a linha acontece por afinidade espiritual. A fonte registra os dois modos de contar essa ligação.','Na primeira narrativa, o ponto de partida é uma história de vida. Na segunda, é uma relação construída por aproximação. Que diferença isso faz para a maneira como uma entidade se apresenta?'],
+['Comunidades e representações',10,'Uma descrição de entidades em um terreiro fala sobre as referências religiosas daquela comunidade. Para conhecer as vidas dos povos ciganos contemporâneos, é preciso também ouvir seus próprios integrantes.','Ao observar uma festa pública, separe o que você viu, a interpretação dada pela casa e o que ainda gostaria de perguntar. Assim, uma cor ou um objeto visto numa celebração não vira regra sobre um povo inteiro.']],
+['Malandros','malandros','Cidade e circulação','#9adfb1','M21 71Q60 81 99 71L82 62L76 28L60 34L44 28L38 62ZM38 62Q60 68 82 62M40 52Q60 58 80 52',
+'Em que parte do guia você procuraria Zé Pilintra? A dúvida entre a página dos Malandros e a dos Baianos já ensina algo sobre a maneira como as linhas se encontram na Umbanda.',
+['Um nome em mais de uma gira',6,'A pesquisa de Gesliane Chaves retoma relatos em que Zé Pilintra se apresenta como baiano e como malandro. O nome aparece ligado a giras de diferentes grupos, inclusive de Boiadeiros e Marinheiros.','Quem procura uma classificação única pode imaginar uma contradição. Vale olhar para a ocasião do encontro. Qual gira estava acontecendo? Como a entidade se apresentou e como foi recebida?'],
+['Como registrar uma história',6,'Imagine duas anotações feitas depois de visitas a casas diferentes. Uma pessoa ouviu o nome de Zé Pilintra durante uma gira de Baianos. Outra o encontrou entre Malandros. Ambas registraram uma experiência situada.','Ao guardar uma lembrança no diário, anote o contexto e diferencie o que você ouviu diretamente daquilo que interpretou depois. Preserve a privacidade dos presentes e deixe de fora qualquer informação reservada.']]]
+const startEntities=data.length
+data.push(...entities.map(e=>[e[0],'Entidades',e.slice(2).flat().join(' ')+' '+e[0].replaceAll('-',' ')]))
+function emblem(i){
+ const [name,,,color,path]=entities[i]
+ return '<svg class="emblem" aria-hidden="true" viewBox="0 0 120 110" style="color:'+color+'"><rect width="120" height="110" fill="currentColor"/><circle cx="60" cy="55" r="49" fill="#191915"/><circle cx="60" cy="55" r="45" stroke="currentColor" fill="none" stroke-dasharray="1 3"/><path d="'+path+'" stroke="currentColor" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>'
+}
+function entityTile(i,list){
+ const [name,id,theme]=entities[i],b=btn(list,'',()=>location.hash='entidade-'+id)
+ b.className='tile entity';b.innerHTML=emblem(i)+'<span><small>'+theme+'</small>'+name+'</span>'
+}
+function entityBook(i){
+ const [name,id,theme,color,path,lead,...parts]=entities[i]
+ if(personal){recent=name;try{localStorage.axeLast=name}catch{}quickLinks()}
+ book.style.setProperty('--ink',color)
+ book.innerHTML='<div class="bar"><small>Entidades · '+String(i+1).padStart(2,'0')+' / 10</small><button id="exitBook">Fechar ×</button></div>'+emblem(i)+'<div class="reading"><small>Umbanda · '+theme+'</small><h2 id="profile" class="ename">'+name+'</h2><p>'+lead+'</p><p class="note">As linhas e os nomes variam entre casas. As ilustrações são criações gráficas do guia.</p><div id="actions"></div><div id="listen"></div></div>'
+ $('#exitBook').onclick=dismiss
+ const label=()=>db[0].includes(name)?'Remover dos salvos':'Salvar'
+ const fav=btn($('#actions'),label(),()=>{db[0]=db[0].includes(name)?db[0].filter(x=>x!==name):db[0].concat(name);save();fav.textContent=label();if(tab===0)$('#list').parentNode.querySelector('input[type=search]').dispatchEvent(new Event('input'))})
+ const next=entities[(i+1)%entities.length]
+ btn($('#actions'),next[0]+' →',()=>location.replace('#entidade-'+next[1]))
+ btn($('#listen'),'Ver pontos · '+name,()=>{dismiss();pickFilter='Todos';pickSearch=name;openTab(5);$('#picks').scrollIntoView()})
+ if(i===3||i===9||i===7)btn($('#listen'),i===3?'Exu nos Orixás':i===9?'Ler sobre Baianos':'Ler sobre Malandros',()=>location.replace(i===3?'#orixa-exu':i===9?'#entidade-baianos':'#entidade-malandros'))
+ if(current)btn(book.querySelector('.bar'),audio.paused?'▶ Ouvir':'Ⅱ Pausar',toggle).id='bookPause'
+ const area=book.querySelector('.reading')
+ for(const [heading,ref,...paragraphs] of parts){
+ const section=document.createElement('div');section.className='part'
+ section.innerHTML='<h3>'+heading+'</h3>'+paragraphs.map(p=>'<p>'+p+'</p>').join('')+'<a target="_blank" rel="noopener noreferrer" href="'+entitySources[ref]+'">'+entityLabels[ref]+' ↗</a>'
+ area.insertBefore(section,$('#actions'))
+ }
+ if(!book.open){if(screenYT.hidden)book.showModal();else book.show()}
+ $('#exitBook').focus({preventScroll:true});book.scrollTop=0
+}
+
 function tile(j,list){
 const o=orixas[j],b=btn(list,'',()=>{location.hash='orixa-'+o[1]})
 b.className='tile';b.innerHTML=picture(j)+'<span><small>'+o[2]+'</small>'+o[0]+'</span>'
@@ -195,6 +272,8 @@ book.id='book';book.setAttribute('aria-labelledby','profile');document.body.appe
 function dismiss(){history.replaceState(null,'',location.pathname+location.search);book.close()}
 book.oncancel=e=>{e.preventDefault();dismiss()}
 function route(){
+const idx=entities.findIndex(e=>location.hash==='#entidade-'+e[1])
+if(idx>=0)return entityBook(idx)
 const j=orixas.findIndex(o=>location.hash==='#orixa-'+o[1])
 if(j<0){book.close();return}
 const [n,id,topic,greeting,title,alt,lead,story,ask,color]=orixas[j]
@@ -225,12 +304,12 @@ main.innerHTML='<input type=search aria-label="Buscar em todo o guia" placeholde
 let q=$('input'),list=$('#list')
 function show(){
 let search=norm(q.value.trim());list.replaceChildren();$('.tabs').replaceChildren()
-;['Tradições','Orixás','Glossário','Salvos'].forEach((n,k)=>{const i=[0,3,1,2][k];btn($('.tabs'),n,()=>{filter=i;q.value='';$('#today').hidden=false;show();if(i===3)document.querySelector('.tabs').scrollIntoView()},!search&&filter===i)})
-list.classList.toggle("gallery",filter===3&&!search)
+;['Tradições','Orixás','Entidades','Glossário','Salvos'].forEach((n,k)=>{const i=[0,3,4,1,2][k];btn($('.tabs'),n,()=>{filter=i;q.value='';$('#today').hidden=false;show();if(i===3||i===4)document.querySelector('.tabs').scrollIntoView()},!search&&filter===i)})
+list.classList.toggle("gallery",(filter===3||filter===4)&&!search)
 data.forEach(([n,l,t],i)=>{
 let saved=db[0].includes(n)
-if(!(search?norm(data[i].join(' ')).includes(search):filter===2?saved:filter===(i>=10?3:Number(i>=5))))return
-if(i>=10)return tile(i-10,list);let d=document.createElement('details');d.innerHTML='<summary><small>'+l+'</small>'+n+'</summary><p>'+t+'</p>';d.firstChild.dataset.num=String(i+1).padStart(2,'0');list.append(d)
+if(!(search?norm(data[i].join(' ')).includes(search):filter===2?saved:filter===(i>=startEntities?4:i>=10?3:Number(i>=5))))return
+if(i>=startEntities)return entityTile(i-startEntities,list);if(i>=10)return tile(i-10,list);let d=document.createElement('details');d.innerHTML='<summary><small>'+l+'</small>'+n+'</summary><p>'+t+'</p>';d.firstChild.dataset.num=String(i+1).padStart(2,'0');list.append(d)
 d.ontoggle=()=>{if(!personal||!d.open||!d.isConnected)return;recent=n;try{localStorage.axeLast=n}catch{}quickLinks()}
 let b=btn(d,saved?'Remover dos salvos':'Salvar',()=>{db[0]=saved?db[0].filter(x=>x!==n):db[0].concat(n);save();saved=!saved;b.textContent=saved?'Remover dos salvos':'Salvar';if(filter===2&&!search)show()})})
 if(!list.children.length)list.textContent=search?'Nenhum resultado. Tente outra palavra.':'Abra um verbete e toque em Salvar.'}
