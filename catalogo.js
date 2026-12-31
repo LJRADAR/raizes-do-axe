@@ -171,6 +171,9 @@ const midias=[
 function filtrar({tipo,regiao='',matriz=''},lista=registros){
  return lista.filter(r=>r.situacao!=='rascunho'&&r.tipo===tipo&&(!regiao||r.regioes[regiao])&&(!matriz||r.matrizes[matriz]))
 }
-return {regioes,matrizes,tiposDeRelacao,fontes,registros,relacoes,midias,filtrar}
+// Última vez em que os links das fontes foram abertos. Atualizar só depois de conferir de novo.
+const conferencia={data:'31 de dezembro de 2026',semResposta:['riut.utfpr.edu.br']}
+const notaDaConferencia=enderecos=>'Links das fontes conferidos em '+conferencia.data+'.'+(enderecos.some(u=>conferencia.semResposta.some(site=>u.includes(site)))?' Um deles não respondeu nesse dia.':'')
+return {notaDaConferencia,regioes,matrizes,tiposDeRelacao,fontes,registros,relacoes,midias,filtrar}
 })()
 if(typeof module!=='undefined')module.exports=Catalogo

@@ -87,3 +87,8 @@ test('os 23 pontos da Umbanda continuam, e os 21 vídeos novos têm canal e trad
 test('a página carrega o catálogo antes do código principal',()=>{
  assert.match(pagina,/src="tradicoes\.js[^"]*"><\/script><script src="catalogo\.js[^"]*"><\/script><script>\r?\n/)
 })
+test('a nota da conferência avisa quando uma fonte não respondeu',()=>{
+ const {notaDaConferencia}=require('../catalogo.js')
+ assert.match(notaDaConferencia(['https://exemplo.org/a']),/^Links das fontes conferidos em \d{1,2} de [a-zç]+ de \d{4}\.$/)
+ assert.match(notaDaConferencia(['https://exemplo.org/a','https://riut.utfpr.edu.br/x.pdf']),/Um deles não respondeu nesse dia\.$/)
+})
