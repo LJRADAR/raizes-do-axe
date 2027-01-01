@@ -209,9 +209,9 @@ function filtrar({tipo,regiao='',matriz=''},lista=registros){
  return lista.filter(r=>r.situacao!=='rascunho'&&r.tipo===tipo&&(!regiao||r.regioes[regiao])&&(!matriz||r.matrizes[matriz]))
 }
 // Última vez em que os links das fontes foram abertos. Atualizar só depois de conferir de novo.
-const conferencia={data:'31 de dezembro de 2026',semResposta:['riut.utfpr.edu.br'],
+const conferencia={data:'31 de dezembro de 2026',semResposta:['cajapio.ufma.br'],
  // Fontes que entraram depois dessa data. A página só com elas mostra o dia em que foram abertas.
- depois:{data:'1 de janeiro de 2027',sites:['repositorio.ufpb.br/jspui/bitstream/123456789/12208','repositorio.ufpe.br/bitstream/123456789/56756','repositorio.uel.br/bitstreams/f250b538','periodicos.ufac.br/index.php/RFIR/article/download/3260',
+ depois:{data:'1 de janeiro de 2027',sites:['bitstreams/5cb5ae31-d2dd','politicaetrabalho/article/download/6838','enancib/2019/paper/download/1095','repositorio.ufpb.br/jspui/bitstream/123456789/12208','repositorio.ufpe.br/bitstream/123456789/56756','repositorio.uel.br/bitstreams/f250b538','periodicos.ufac.br/index.php/RFIR/article/download/3260',
   'historia.uff.br/tempo/wp-content/uploads/2024/11/artg6-5.pdf','tde-18042022-121557','riufcg/34474','mutiro/article/download/258221','CAD/article/download/1338',
   'pantheon.ufrj.br/bitstream/11422/29713','dowload-post/94201',
   'redalyc.org/journal/770/77055186002','equatorial/article/download/16527','etn/v29n1/0873-6561-etn-29-01-51','redalyc.org/pdf/381/38129105005','revistatrespontos/article/download/3279','riufc/7169','travessia/article/download/790','redalyc.org/pdf/3054/305423783008','memorandum/article/download/26330','debatesdoner/article/download/101375','bitstreams/16635795-ed87','redalyc.org/pdf/3723/372346340003','anuarioantropologico/article/download/54506','csr/article/download/8669436']}}
@@ -221,7 +221,7 @@ function diaDaConferencia(enderecos){
  if(!novas)return data
  return novas===enderecos.length?depois.data:data+' e '+depois.data
 }
-const notaDaConferencia=enderecos=>'Links das fontes conferidos em '+diaDaConferencia(enderecos)+'.'+(enderecos.some(u=>conferencia.semResposta.some(site=>u.includes(site)))?' Um deles não respondeu nesse dia.':'')
+const notaDaConferencia=enderecos=>'Links das fontes conferidos em '+diaDaConferencia(enderecos)+'.'+(enderecos.some(u=>conferencia.semResposta.some(site=>u.includes(site)))?' Um deles não respondeu.':'')
 return {notaDaConferencia,regioes,matrizes,tiposDeRelacao,fontes,registros,relacoes,midias,nomeDaTradicao,filtrar}
 })()
 if(typeof module!=='undefined')module.exports=Catalogo

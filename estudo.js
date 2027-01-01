@@ -20,7 +20,7 @@ const glossario=[
 ['Calunga','Em casas de Umbanda, calunga pequena é o cemitério e calunga grande é o mar.','https://www.redalyc.org/journal/770/77075112011/77075112011.pdf#page=7','Afro-Ásia · Alexander Martins Vianna'],
 ['Cambone','Quem auxilia nas tarefas do terreiro. Muitas casas de Umbanda usam o nome para a pessoa que ajuda as entidades durante a gira.',UFMG+237,'UFMG · Fábio da Silva Gonçalves'],
 ['Caruana','Na pajelança do litoral do Pará, encantado do fundo das águas que vem curar por meio do pajé.','https://www.scielo.br/j/ea/a/WNMqZ8vbRk3khRh5nRsTtQz/?lang=pt','Estudos Avançados · Heraldo Maués'],
-['Cidade da Jurema','Lugar sagrado onde moram os mestres. Os nomes e a quantidade de cidades mudam conforme a casa e a região.','https://cajapio.ufma.br/index.php/rpcsoc/article/download/2873/2692/14772#page=5','UFMA · Luiz Assunção, p. 5'],
+['Cidade da Jurema','Lugar sagrado onde moram os mestres. Os nomes e a quantidade de cidades mudam conforme a casa e a região.','https://repositorio.ufpb.br/jspui/bitstream/123456789/12208/1/Arquivototal.pdf#page=49','UFPB · Luís Felipe Cardoso Mont’mor, p. 49'],
 ['Congá','Altar da Umbanda, onde ficam imagens e objetos sagrados. Em algumas casas, a palavra nomeia também o cômodo em que eles são guardados.',UFMG+274,'UFMG · Fábio da Silva Gonçalves'],
 ['Doutrina','No Tambor de Mina, nome dado aos cânticos dos voduns.','https://www.reginaldoprandi.fflch.usp.br/sites/reginaldoprandi.fflch.usp.br/files/inline-files/Nas_pegadas_dos_voduns.pdf#page=9','USP · Reginaldo Prandi, p. 9'],
 ['Ebó','Oferenda feita em prece ou agradecimento a um ou mais orixás. O que entra nela e como é feita depende da orientação de cada casa.',UEA+45,'UEA, cópia arquivada · Do Candomblé de Queto'],

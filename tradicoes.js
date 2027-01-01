@@ -169,13 +169,15 @@ const fontes={
  lima4:[LIMA+4,'Fundaj · Ivaldo Marciano de França Lima, a Jurema no Recife, p. 4'],
  lima10:[LIMA+10,'Fundaj · Ivaldo Marciano de França Lima, a Jurema no Recife, p. 8 a 10'],
  assun3:[ASSUNCAO+3,'UFMA · Luiz Carvalho de Assunção, a tradição do Acais, p. 3 a 5'],
- assun5:[ASSUNCAO+5,'UFMA · Luiz Carvalho de Assunção, as sete cidades, p. 5'],
+ acais36:['https://repositorio.ufpb.br/jspui/bitstream/123456789/12208/1/Arquivototal.pdf#page=36','UFPB · Luís Felipe Cardoso Mont’mor, a família do Acais, p. 36'],
+ acais5:['https://conferencias.ufsc.br/index.php/enancib/2019/paper/download/1095/711#page=5','ENANCIB · Carla Maria de Almeida e Carlos Xavier de Azevedo Netto, a memória da Jurema em Alhandra, p. 2 e 5'],
+ cidades49:['https://repositorio.ufpb.br/jspui/bitstream/123456789/12208/1/Arquivototal.pdf#page=49','UFPB · Luís Felipe Cardoso Mont’mor, as sete cidades, p. 49 e 67'],
  paes3:['https://seer.assis.unesp.br/index.php/pem/article/download/2906/2304/13120#page=3','UNESP · Carla Regina Santos Paes, Zé Pelintra, p. 3 e 14'],
  ahlert4:['https://www.redalyc.org/pdf/3723/372346340003.pdf#page=4','Etnográfica · Martina Ahlert, os encantados em Codó, p. 4'],
  touro1:[TOURO+1,'UFMA · Sergio Ferretti, Encantaria maranhense de Dom Sebastião, p. 1, 3 e 6'],
  touro5:[TOURO+5,'UFMA · Sergio Ferretti, Encantaria maranhense de Dom Sebastião, p. 5'],
  touro10:[TOURO+10,'UFMA · Sergio Ferretti, Encantaria maranhense de Dom Sebastião, p. 10'],
- lencois2:['https://cajapio.ufma.br/index.php/rpcsoc/article/download/65/46/174#page=2','UFMA · Madian Frazão Pereira, a Ilha dos Lençóis, p. 2']
+ lencois2:['https://periodicos.ufpb.br/ojs/index.php/politicaetrabalho/article/download/6838/4273/9750#page=2','Política & Trabalho · Madian Frazão Pereira, a Ilha dos Lençóis, p. 2']
 }
 
 // dado: palavra ou tradição da lista do guia que abre a página. leia: [texto, endereço].
@@ -409,9 +411,9 @@ abre:'O orixá costuma falar pelos búzios. O mestre fala em português, direto 
 partes:[
 ['Gente que viveu',['lima3','lima10'],'Mestres e mestras são espíritos de homens e mulheres que viveram na terra. Os juremeiros dizem que, ao morrer, eles se encantaram e voltam para trabalhar.','São procurados para curar doenças, conseguir emprego, resolver casos de amor e abrir caminhos. O cuidado espiritual não substitui o médico. Um dos juremeiros ouvidos na pesquisa se tratou dos dois lados.'],
 ['Alguns nomes',['lima3','lima4'],'Entre as mestras, o estudo cita Ritinha, Paulina, Maria Cabaré, Aninha e Maria do Acais. Entre os mestres, Carlos, José Sibamba, Zé Bebinho, Major do Dias, Junqueiro e Zé Pilintra.','A lista não termina aí. Alguns juremeiros chamam mestre Carlos de rei da Jurema. Outros dão esse lugar a Malunguinho.'],
-['Maria do Acais, de mulher a mestra',['assun3'],'Maria Eugênia Gonçalves Guimarães morou no Recife e se mudou para o Acais, em Alhandra, por volta de 1910. Sua fama correu longe. Gente de muitos lugares ia pedir sua ajuda.','Ela morreu em 1937. Hoje é chamada nos terreiros como mestra. O pesquisador Luiz Assunção acredita que foi essa fama entre o povo que manteve viva a sua memória.'],
+['Maria do Acais, de mulher a mestra',['acais36','acais5','assun3'],'Maria Eugênia Gonçalves Guimarães morou no Recife e se mudou para o Acais, em Alhandra, por volta de 1910. Sua fama correu longe. Gente de muitos lugares ia pedir sua ajuda.','Ela morreu em 1937. Hoje é chamada nos terreiros como mestra. O pesquisador Luiz Assunção acredita que foi essa fama entre o povo que manteve viva a sua memória.'],
 ['Zé Pilintra, mestre e malandro',['paes3','lima3'],'Conta-se que Zé Pilintra nasceu em Pernambuco. Na Jurema, ele é mestre. No Rio de Janeiro, ficou conhecido como o malandro da Lapa, de terno branco e chapéu.','É uma entidade que atravessa religiões. Na Umbanda, ele costuma ser visto com os malandros. Uma casa não precisa contar a história dele igual à outra.'],
-['As cidades encantadas',['assun5','lima3'],'Os mestres moram em cidades encantadas. Na tradição do Acais, são sete: Vajucá, Junça, Catucá, Manacá, Angico, Aroeira e Jurema. No Recife, a lista de reinos é outra.','Por isso, a lista muda conforme a casa e a região. A mesa, com copos e taças de água, representa a cidade da Jurema dentro da casa.']],
+['As cidades encantadas',['cidades49','lima3'],'Os mestres moram em cidades encantadas. Na tradição do Acais, são sete: Vajucá, Junça, Catucá, Manacá, Angico, Aroeira e Jurema. No Recife, a lista de reinos é outra.','Por isso, a lista muda conforme a casa e a região. A mesa, com copos e taças de água, representa a cidade da Jurema dentro da casa.']],
 leia:[['Jurema Sagrada','#tradicao-jurema-sagrada'],['Catimbó','#tradicao-catimbo'],['Zé Pilintra','#entidade-ze-pilintra'],['Malunguinho','#entidade-malunguinho'],['Malandros','#entidade-malandros']]},
 
 {id:'encantados',nome:'Encantados',dado:'Encantados',tema:'Maranhão e Amazônia',cor:'#80deea',
