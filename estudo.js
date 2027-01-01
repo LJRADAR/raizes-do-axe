@@ -6,7 +6,7 @@ const UFMG='https://repositorio.ufmg.br/server/api/core/bitstreams/a6bd7656-0d2f
 const MAFRO='https://mafro.ceao.ufba.br/sites/mafro.ceao.ufba.br/files/material_do_professor_-_afro-brasileiro.pdf#page='
 const UFF='https://www.periodicos.uff.br/sededeler/article/download/68755/40600/254030#page='
 const PLANALTO='https://www.planalto.gov.br/ccivil_03/'
-const GUIA='https://www.gov.br/igualdaderacial/pt-br/assuntos/programas-e-projetos/guia-denuncias-racismo-religioso'
+const GUIA='https://www.gov.br/igualdaderacial/pt-br/assuntos/programas-e-projetos/guia-denuncias-racismo-religioso/202606guiadenunciasracismoreligioso.pdf/@@display-file/file'
 const RACISMO='#racismo-religioso'
 
 // [palavra, explicação, endereço da fonte, nome da fonte]
@@ -24,7 +24,7 @@ const glossario=[
 ['Congá','Altar da Umbanda, onde ficam imagens e objetos sagrados. Em algumas casas, a palavra nomeia também o cômodo em que eles são guardados.',UFMG+274,'UFMG · Fábio da Silva Gonçalves'],
 ['Doutrina','No Tambor de Mina, nome dado aos cânticos dos voduns.','https://www.reginaldoprandi.fflch.usp.br/sites/reginaldoprandi.fflch.usp.br/files/inline-files/Nas_pegadas_dos_voduns.pdf#page=9','USP · Reginaldo Prandi, p. 9'],
 ['Ebó','Oferenda feita em prece ou agradecimento a um ou mais orixás. O que entra nela e como é feita depende da orientação de cada casa.',UEA+45,'UEA, cópia arquivada · Do Candomblé de Queto'],
-['Encantado','Ser que viveu na terra, desapareceu e passou a morar na encantaria, um lugar entre os mundos. Cada região explica de um jeito.','https://www.redalyc.org/pdf/3723/372346340003.pdf#page=4','Etnográfica · Martina Ahlert, p. 4'],
+['Encantado','Ser que viveu na terra, desapareceu e passou a morar na encantaria, um lugar entre os mundos. Cada região explica de um jeito. Na Jurema, também se diz de quem morreu e se encantou.','https://www.redalyc.org/pdf/3723/372346340003.pdf#page=4','Etnográfica · Martina Ahlert, p. 4'],
 ['Equede','Cargo feminino do Candomblé. A equede cuida dos orixás e das pessoas em transe, e ela mesma não entra em transe. Também se escreve equedi ou ekedi.',UEA+43,'UEA, cópia arquivada · Do Candomblé de Queto'],
 ['Falange','Grupo de espíritos que atendem pelo mesmo nome e trabalham de modo parecido. Por isso podem existir muitas Marias Padilha, em casas diferentes.',UFF+4,'Sede de Ler · Entre palavras e pontos'],
 ['Inquice','Nome dado às divindades nos Candomblés de tradição banta. Nas casas de tradição jeje, fala-se em voduns, e nas de Queto, em orixás.',UEA+48,'UEA, cópia arquivada · Do Candomblé de Queto'],
@@ -38,10 +38,10 @@ const glossario=[
 ['Pajé','Na pajelança cabocla, quem recebe os caruanas para curar. Muitos preferem ser chamados de curadores. A palavra vem da cultura indígena.','https://www.scielo.br/j/ea/a/WNMqZ8vbRk3khRh5nRsTtQz/?lang=pt','Estudos Avançados · Heraldo Maués'],
 ['Ponto cantado','Cantiga que homenageia uma entidade e fala de sua história e de suas características.',UFMG+146,'UFMG · Fábio da Silva Gonçalves'],
 ['Racismo religioso','Violência ou discriminação contra as religiões de matriz africana, ligada à origem negra e africana dessas tradições.',RACISMO,'Entenda e saiba como denunciar'],
-['Toada','Cantiga da Jurema, em português. Conta a história da jurema e das suas entidades.','https://www.redalyc.org/pdf/770/77026210008.pdf#page=5','Afro-Ásia · Rodrigues e Campos, p. 5'],
+['Toada','Na Jurema, cantiga em português que conta a história da jurema e das suas entidades. Outras tradições, como o Xangô do Recife, também usam a palavra.','https://www.redalyc.org/pdf/770/77026210008.pdf#page=5','Afro-Ásia · Rodrigues e Campos, p. 5'],
 ['Tobóssi','Na Casa das Minas, princesa menina, considerada filha dos voduns. As tobóssis já não vêm à casa.','https://www.reginaldoprandi.fflch.usp.br/sites/reginaldoprandi.fflch.usp.br/files/inline-files/Nas_pegadas_dos_voduns.pdf#page=5','USP · Reginaldo Prandi, p. 5'],
 ['Toquém','Na Casa das Minas, vodum jovem que vem na frente e chama os outros.','https://www.reginaldoprandi.fflch.usp.br/sites/reginaldoprandi.fflch.usp.br/files/inline-files/Nas_pegadas_dos_voduns.pdf#page=5','USP · Reginaldo Prandi, p. 5'],
-['Vodum','Divindade dos povos fon, chamados de jejes no Brasil. Pode ser força da natureza ou antepassado que se tornou divino.','https://www.reginaldoprandi.fflch.usp.br/sites/reginaldoprandi.fflch.usp.br/files/inline-files/Nas_pegadas_dos_voduns.pdf#page=5','USP · Reginaldo Prandi, p. 5'],
+['Vodum','Divindade dos povos ewe-fon, chamados de jejes no Brasil. Pode ser força da natureza ou antepassado que se tornou divino.','https://www.reginaldoprandi.fflch.usp.br/sites/reginaldoprandi.fflch.usp.br/files/inline-files/Nas_pegadas_dos_voduns.pdf#page=5','USP · Reginaldo Prandi, p. 5'],
 ['Xirê','No Candomblé, a parte da cerimônia em que os orixás são celebrados com cantos e danças.',UEA+45,'UEA, cópia arquivada · Do Candomblé de Queto']
 ]
 
@@ -59,7 +59,7 @@ const perguntas=[
 ['Como os gêmeos Ibeji venceram a Morte?','Tocando tambor sem parar','Fugindo para o mar','Lutando com espadas','Eles se revezaram no tambor até a Morte se cansar de dançar.','#orixa-ibeji'],
 ['O que a nação de um terreiro indica hoje?','A tradição religiosa que predomina na casa','O país onde a pessoa nasceu','O tamanho da comunidade','Pessoas de qualquer origem podem pertencer a uma nação.','#nacoes'],
 ['O que foi o Quebra de 1912?','A destruição de terreiros em Maceió','Uma festa de São Luís','Um congresso de Umbanda','Depois do ataque, muita gente passou a rezar baixo, sem tambor.','#tradicao-xango-do-nordeste'],
-['No Batuque gaúcho, que nome costuma ser dado a Exu?','Bará','Averequete','Taiwo','Averequete é um vodum da Mina, e Taiwo é um dos gêmeos Ibeji.','#tradicao-batuque'],
+['No Batuque gaúcho, que orixá se aproxima de Exu?','Bará','Averequete','Taiwo','Averequete é um vodum da Mina, e Taiwo é um dos gêmeos Ibeji.','#tradicao-batuque'],
 ['Qual orixá é ligado ao conhecimento das folhas?','Ossaim','Ogum','Iemanjá','Ossaim conhece as folhas e seus segredos.','#orixa-ossaim'],
 ['O que é uma falange?','Um grupo de espíritos que atendem pelo mesmo nome','Uma dança de abertura','Um tipo de tambor','Por isso existem várias Marias Padilha e vários Tranca Ruas, cada um com seu jeito.','#entidade-falanges-de-tranca-ruas'],
 ['O que é a calunga grande?','O mar','O cemitério','A encruzilhada','A calunga pequena é o cemitério, e a calunga grande é o mar.','#entidade-rosa-caveira'],
