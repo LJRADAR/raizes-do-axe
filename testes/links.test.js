@@ -13,8 +13,9 @@ test('as fontes dos textos e do index entram na lista',()=>{
 test('recusa ao robô vira dúvida, e site fora do ar vira falha',()=>{
  assert.equal(avaliar({status:200}).grupo,'abriu')
  for(const status of [403,429,468])assert.equal(avaliar({status}).grupo,'duvida')
+ assert.equal(avaliar({erro:'UND_ERR_CONNECT_TIMEOUT'}).grupo,'duvida')
  assert.equal(avaliar({erro:'UNABLE_TO_VERIFY_LEAF_SIGNATURE'}).grupo,'duvida')
- for(const caso of [{status:404},{status:500},{erro:'ENOTFOUND'},{erro:'TimeoutError'}])assert.equal(avaliar(caso).grupo,'falhou')
+ for(const caso of [{status:404},{status:500},{erro:'ENOTFOUND'}])assert.equal(avaliar(caso).grupo,'falhou')
 })
 test('só é falha quando o link falha duas vezes',async()=>{
  let vezes=0
@@ -29,4 +30,16 @@ test('o relatório separa o que não abriu do que precisa ser conferido à mão'
  assert.match(texto,/1 de 3 abriram/)
  assert.match(texto,/## Não abriram \(1\)\n\n- https:\/\/a\.org\/2/)
  assert.match(texto,/## Conferir à mão \(1\)\n\n- https:\/\/b\.org\//)
+})
+test('abre no máximo 12 sites ao mesmo tempo e não repete nem pula nenhum',async()=>{
+ let agora=0,maximo=0
+ const lista=Array.from({length:40},(_,k)=>'https://s'+k+'.org/')
+ const feitos=await conferirTodos(lista,async()=>{maximo=Math.max(maximo,++agora);await new Promise(ok=>setTimeout(ok,2));agora--;return {status:200}},0)
+ assert.equal(maximo,12)
+ assert.deepEqual(feitos.map(r=>r.url),[...lista].sort())
+})
+test('quando falha demais, o relatório avisa que a culpa deve ser da conferência',()=>{
+ const caso=falhas=>relatorio(Array.from({length:9},(_,k)=>({url:'https://a.org/'+k,grupo:k<falhas?'falhou':'abriu',motivo:''})))
+ assert.match(caso(5),/Falhas demais/)
+ assert.doesNotMatch(caso(4),/Falhas demais/)
 })
