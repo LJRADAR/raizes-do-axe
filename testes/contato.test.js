@@ -17,8 +17,15 @@ test('o comentário leva o nome e o endereço da página',()=>{
 })
 test('acentos, & e # não quebram a mensagem',()=>assert.equal(new URL(Contato.link('Orixás & #1?',FICTICIO)).searchParams.get('text'),'Orixás & #1?'))
 test('a página carrega o contato antes do código principal',()=>assert.match(pagina,/src="contato\.js\?v=[0-9a-f]{8}"><\/script>.*<script>\r?\n/))
-test('sem número, o convite não aparece',()=>assert.match(pagina,/const url=Contato\.daPagina[^\n]+\r?\n if\(!url\)return/))
 test('o aviso de Sugestões fica no formulário, e não na faixa sem internet',()=>{
  assert.match(pagina,/status=\$\('main form \[role=status\]'\)/)
  assert.doesNotMatch(pagina,/\$\('\[role=status\]'\)/)
 })
+test('o formulário leva o nome da página',()=>{
+ const url=new URL(Contato.formulario('Oxum & Nanã #1'))
+ assert.equal(url.origin,'https://docs.google.com')
+ assert.match(url.pathname,/^\/forms\/d\/e\/[\w-]+\/viewform$/)
+ assert.equal(url.searchParams.get('entry.1717051174'),'Oxum & Nanã #1')
+ assert.equal(new URL(Contato.formulario()).search,'')
+})
+test('sem número, só o formulário aparece no convite',()=>assert.match(pagina,/\.form'\)\.href=Contato\.formulario\(title\.textContent\)\r?\n if\(url\)\{/))
