@@ -1,6 +1,6 @@
 // Rodar: node --test testes/estudo.test.js
 const test=require('node:test'),assert=require('node:assert'),fs=require('node:fs'),path=require('node:path')
-const {glossario,perguntas,racismo,rodada}=require('../estudo.js'),Perfis=require('../perfis.js'),Tradicoes=require('../tradicoes.js')
+const {glossario,perguntas,racismo,visita,rodada}=require('../estudo.js'),Perfis=require('../perfis.js'),Tradicoes=require('../tradicoes.js')
 const pagina=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8')
 const ids=new Set([...Tradicoes.paginas.map(p=>p.id),...Perfis.orixas.map(o=>'orixa-'+o.id),...[...Perfis.pombagiras,...Perfis.linhas].map(e=>'entidade-'+e.id)])
 const existe=h=>h==='#racismo-religioso'||ids.has(h.slice(1))||pagina.includes("'"+h.replace(/^#(orixa|entidade)-/,'')+"'")
@@ -45,5 +45,13 @@ test('a página de denúncia tem 190, 100, WhatsApp oficial e só fontes https',
  for(const [titulo,textos,fontes] of racismo.partes){
   assert.ok(textos.length&&fontes.length,titulo)
   for(const [,url] of fontes)assert.equal(new URL(url).protocol,'https:')
+ }
+})
+test('a primeira visita tem cinco leituras, com fonte e endereços que existem',()=>{
+ assert.equal(visita.partes.length,5)
+ for(const [titulo,textos,leia,fontes] of visita.partes){
+  assert.ok(textos.length&&fontes.length,titulo)
+  for(const [,destino] of leia)assert.ok(typeof destino==='number'?[0,3,4].includes(destino):existe(destino),String(destino))
+  for(const f of fontes)assert.equal(new URL(Array.isArray(f)?f[1]:Tradicoes.fontes[f][0]).protocol,'https:')
  }
 })
