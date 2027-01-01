@@ -178,8 +178,11 @@ function filtrar({tipo,regiao='',matriz=''},lista=registros){
  return lista.filter(r=>r.situacao!=='rascunho'&&r.tipo===tipo&&(!regiao||r.regioes[regiao])&&(!matriz||r.matrizes[matriz]))
 }
 // Última vez em que os links das fontes foram abertos. Atualizar só depois de conferir de novo.
-const conferencia={data:'31 de dezembro de 2026',semResposta:['riut.utfpr.edu.br']}
-const notaDaConferencia=enderecos=>'Links das fontes conferidos em '+conferencia.data+'.'+(enderecos.some(u=>conferencia.semResposta.some(site=>u.includes(site)))?' Um deles não respondeu nesse dia.':'')
+const conferencia={data:'31 de dezembro de 2026',semResposta:['riut.utfpr.edu.br'],
+ // Fontes que entraram depois dessa data. A página só com elas mostra o dia em que foram abertas.
+ depois:{data:'1 de janeiro de 2027',sites:['repositorio.ufpb.br/jspui/bitstream/123456789/12208','repositorio.ufpe.br/bitstream/123456789/56756','repositorio.uel.br/bitstreams/f250b538','periodicos.ufac.br/index.php/RFIR/article/download/3260']}}
+const soNovas=enderecos=>enderecos.length>0&&enderecos.every(u=>conferencia.depois.sites.some(site=>u.includes(site)))
+const notaDaConferencia=enderecos=>'Links das fontes conferidos em '+(soNovas(enderecos)?conferencia.depois.data:conferencia.data)+'.'+(enderecos.some(u=>conferencia.semResposta.some(site=>u.includes(site)))?' Um deles não respondeu nesse dia.':'')
 return {notaDaConferencia,regioes,matrizes,tiposDeRelacao,fontes,registros,relacoes,midias,filtrar}
 })()
 if(typeof module!=='undefined')module.exports=Catalogo
