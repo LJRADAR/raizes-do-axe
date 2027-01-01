@@ -1,0 +1,16 @@
+/* Páginas de leitura para os buscadores. Mesmas cores e letras do guia. */
+@font-face{font-family:BC;font-weight:800;font-display:swap;src:url(../midia/barlow-condensed-800.woff2) format("woff2")}
+@font-face{font-family:DM;font-weight:400;font-display:swap;src:url(../midia/dm-sans-400.woff2) format("woff2")}
+@font-face{font-family:DM;font-weight:700;font-display:swap;src:url(../midia/dm-sans-700.woff2) format("woff2")}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:720px;padding:0 20px 80px;background:#10110f;color:#fff7df;font:18px/1.65 DM,sans-serif;color-scheme:dark;overflow-wrap:anywhere}
+nav{display:flex;flex-wrap:wrap;gap:4px 24px;padding:12px 0;border-bottom:1px solid #353630}
+a{color:#ffca24;text-underline-offset:4px}
+a:focus-visible{outline:3px solid #ffca24;outline-offset:3px}
+nav a,li a,p>a:only-child{display:inline-block;padding:8px 0}
+h1{margin:16px 0;font:800 clamp(44px,11vw,68px)/1 BC,sans-serif;text-transform:uppercase}
+h2{margin:44px 0 12px;color:#ffca24;font:800 32px/1.1 BC,sans-serif}
+h3{margin:24px 0 8px}
+ul{padding-left:22px}
+.nota{color:#c8c8bd;font-size:15px}
+.abrir{margin-top:20px;padding:12px 20px!important;border-radius:8px;background:#ffca24;color:#10110f;font-weight:700;text-decoration:none}
