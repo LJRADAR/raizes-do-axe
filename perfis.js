@@ -12,6 +12,9 @@ const UFMG='https://repositorio.ufmg.br/server/api/core/bitstreams/a6bd7656-0d2f
 const MIRIM='https://www.redalyc.org/pdf/188/18817109.pdf#page='
 const UFPB='https://repositorio.ufpb.br/jspui/bitstream/123456789/12208/1/Arquivototal.pdf#page='
 const UFPE='https://repositorio.ufpe.br/bitstream/123456789/56756/1/DISSERTA%c3%87%c3%83O%20Jo%c3%a3o%20Gabriel%20Louren%c3%a7o%20da%20Silva%20Santos.pdf#page='
+const TEMPO='https://www2.historia.uff.br/tempo/wp-content/uploads/2024/11/artg6-5.pdf#page='
+const BARRETO='https://www.teses.usp.br/teses/disponiveis/8/8134/tde-18042022-121557/publico/2021_MarcusViniciusRiosBarreto_VCorr.pdf#page='
+const UFCG='https://bdtd.ufcg.edu.br/bitstream/riufcg/34474/1/A%20INFLU%c3%8aNCIA%20DO%20NEGRO%20NA%20JUREMA%20-%20I%20SEMIN%c3%81RIO%20NACIONAL%20FONTES%20HIST%c3%93RICAS%20GT%209%202009.pdf#page='
 const UEL='https://repositorio.uel.br/bitstreams/f250b538-2a41-4cc0-a0ae-c15b1c1a2e6b/download#page='
 
 const fontes={
@@ -71,7 +74,19 @@ const fontes={
  uel98:[UEL+98,'UEL · Vanessa Caroline Mauro, a condução da casa'],
  uel113:[UEL+113,'UEL · Vanessa Caroline Mauro, a cerveja e o cigarro'],
  uel115:[UEL+115,'UEL · Vanessa Caroline Mauro, a vida contada pela entidade'],
- ufac7:['https://periodicos.ufac.br/index.php/RFIR/article/download/3260/2239#page=7','UFAC · Rodrigo de Sousa da Silva, p. 139']
+ ufac7:['https://periodicos.ufac.br/index.php/RFIR/article/download/3260/2239#page=7','UFAC · Rodrigo de Sousa da Silva, p. 139'],
+ tempo7:[TEMPO+7,'Revista Tempo · Marcus Carvalho, o quilombo perto do Recife'],
+ tempo8:[TEMPO+8,'Revista Tempo · Marcus Carvalho, a reunião de 1827'],
+ tempo14:[TEMPO+14,'Revista Tempo · Marcus Carvalho, o nome e o último líder'],
+ mutiro7:['https://periodicos.ufpe.br/revistas/mutiro/article/download/258221/44006/227864#page=7','Revista Mutirõ · João Paulo Gomes de Oliveira, as matas até Goiana'],
+ ufcg7:[UFCG+7,'UFCG · Amanda Peixoto de Carvalho, o quilombo e os estrepes'],
+ usp60:[BARRETO+60,'USP · Marcus Vinícius Barreto, João Batista e a primeira festa'],
+ usp65:[BARRETO+65,'USP · Marcus Vinícius Barreto, a procissão e os brinquedos'],
+ usp92:[BARRETO+92,'USP · Marcus Vinícius Barreto, a lei de 2007'],
+ ufpe40:[UFPE+40,'UFPE · João Gabriel Santos, o Rei da Jurema'],
+ ufpb71:[UFPB+71,'UFPB · Luís Felipe Cardoso Mont’Mor, mestre, caboclo ou Exu'],
+ ufpb86:[UFPB+86,'UFPB · Luís Felipe Cardoso Mont’Mor, a fala de Pai Jeová'],
+ lima4:['https://fundaj.emnuvens.com.br/CAD/article/download/1338/1058/1402#page=4','Fundaj · Ivaldo Marciano de França Lima, mestre Carlos e Malunguinho']
 }
 
 // leia: posição do orixá relacionado na lista do guia. capa: fontes do quadro inicial.
@@ -187,7 +202,17 @@ partes:[
 ['De onde ele veio?',['ufpe84','ufpe86','uel115','ufac7'],'Recife, Alagoas, Caruaru, Alhandra. Cada relato dá um lugar. O pesquisador João Gabriel Santos comparou vários estudos e encontrou um ponto em comum: Zé Pilintra é nordestino, mesmo nas histórias em que vai morar no Rio de Janeiro.','A morte também muda. Há pontos em que Maria Navalha, sua companheira, o mata. Num terreiro de Foz do Iguaçu, no Paraná, a própria entidade contou outra história: era formado em direito e morreu ao cair de uma escada.','Um artigo da Universidade Federal do Acre ajuda a entender. Vários espíritos podem se apresentar com esse nome, cada um com a lembrança de sua vida. Uma história diferente não torna a outra falsa.'],
 ['O terno branco e o chapéu de couro',['uel76','ufac7'],'Terno branco, gravata vermelha e chapéu formam a imagem mais conhecida, a do malandro da Lapa. Mas um filho de santo ouvido em Foz do Iguaçu lembra de outro Zé Pilintra, visto em Santa Catarina. Esse vinha do sertão, com roupa de couro e chapéu de boiadeiro.','Na Umbanda, ele pode vir entre os malandros, os Exus ou os pretos-velhos. Depende da casa.'],
 ['O malandro que fala em caridade',['uel92','uel98','uel113'],'No terreiro de Foz do Iguaçu, ele brinca, dá conselhos e ajuda a dirigir a casa. Uma filha de santo conta que o que a convenceu foi a seriedade: ele avisou que não estava ali para tirar dinheiro de ninguém.','A cerveja e o cigarro fazem parte do rito naquela casa. O próprio Zé Pilintra critica o exagero e usa a vida que levou como exemplo do que não fazer.'],
-['Ele ainda vem?',['ufpe83','ufpb78'],'Alguns juremeiros dizem que o primeiro Zé Pilintra já evoluiu e não volta mais. Em outras casas, ele continua chegando, conversando e atendendo.','As duas respostas vêm de gente da religião. Para saber qual vale num lugar, pergunte a quem cuida dele.']]}
+['Ele ainda vem?',['ufpe83','ufpb78'],'Alguns juremeiros dizem que o primeiro Zé Pilintra já evoluiu e não volta mais. Em outras casas, ele continua chegando, conversando e atendendo.','As duas respostas vêm de gente da religião. Para saber qual vale num lugar, pergunte a quem cuida dele.']]},
+{nome:'Malunguinho',id:'malunguinho',tema:'Rei da Jurema e líder de quilombo',cor:'#9adfb1',leia:'ze-pilintra',outros:'Reis Malunguinho Rei Malunguinho Catucá',
+veja:[['Mestres e mestras da Jurema','#mestres-da-jurema'],['Jurema Sagrada','#tradicao-jurema-sagrada']],
+arte:'M34 56V30L47 42L60 24L73 42L86 30V56ZM60 96V68M60 86Q48 86 44 74Q56 72 60 82M60 86Q72 86 76 74Q64 72 60 82',
+abre:'Uma procissão entra na mata, em Pernambuco, e para diante de uma árvore. As pessoas levam frutas e brinquedos para um líder de quilombo do século XIX.',
+partes:[
+['O quilombo perto do Recife',['tempo7','tempo8','mutiro7','ufcg7'],'O quilombo do Catucá começava quase na saída do Recife e de Olinda. Seguia pelas matas entre os engenhos, na direção de Goiana. Cresceu depois das revoltas de 1817 e 1824, quando os senhores brigavam entre si e ficou mais fácil fugir.','Em janeiro de 1827, o governo se reuniu para combatê-lo. As autoridades temiam que Malunguinho e seu povo atacassem o Recife. A cabeça dele foi posta a prêmio.'],
+['Um nome, mais de um homem',['tempo14','usp60','ufcg7'],'Malungo era como se chamavam as pessoas trazidas da África no mesmo navio. Queria dizer companheiro. Daí veio Malunguinho.','O nome pode ter passado de um líder para outro. O último conhecido foi João Batista. A data de sua morte muda: juremeiros que consultaram os documentos lembram 18 de setembro de 1835, mas um artigo do historiador Marcus Carvalho diz 1837.'],
+['De líder a Rei da Jurema',['ufpe40','ufpb71','ufpb86','lima4'],'Na Jurema, ele protege as matas e quem vive nelas. Há casas em que a sessão começa cantando para ele. Muitos juremeiros o chamam de rei. Outros dão esse lugar a mestre Carlos.','Ele pode vir como mestre, caboclo ou Exu. Em Alhandra, na Paraíba, Pai Jeová explicou assim: pelo lado direito, Malunguinho é caboclo. Pelo esquerdo, é da encruzilhada.'],
+['Quem tira os espinhos do caminho',['ufcg7'],'Os quilombolas fincavam paus pontudos no chão para deter os soldados. Eram os estrepes. Na Jurema, as pessoas pedem a Malunguinho que tire os estrepes do caminho.','Para Marcus Carvalho, a fé guardou ali uma lembrança do quilombo.'],
+['A festa na mata',['usp60','usp65','usp92'],'Em 2006, juremeiros e pesquisadores criaram o Kipupa Malunguinho, um encontro em setembro. O primeiro reuniu cerca de 50 pessoas. Depois de 2013, segundo os organizadores, eram umas 5 mil por ano.','Os brinquedos da procissão têm uma explicação possível: em muitos terreiros de Pernambuco, a imagem dele é a de um menino negro. Os próprios organizadores não deram uma resposta única.','Em 2007, uma lei de Pernambuco criou uma semana da cultura afro-pernambucana em torno do dia 18 de setembro, em reconhecimento a Malunguinho.']]}
 ]
 return {fontes,orixas,pombagiras,linhas}
 })()
