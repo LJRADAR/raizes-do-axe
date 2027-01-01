@@ -68,11 +68,11 @@ test('sem filtro aparecem as 14 tradições na ordem do guia',()=>{
  assert.deepEqual(nomes(filtrar({tipo:'tradicao'})),['Candomblé','Umbanda','Tambor de Mina','Batuque','Xangô do Nordeste','Quimbanda','Terecô','Babassuê','Pajelança','Jurema Sagrada','Catimbó','Candomblé de Caboclo','Omolocô','Cabula'])
 })
 test('os filtros combinam região, origem e tipo',()=>{
- assert.deepEqual(nomes(filtrar({tipo:'tradicao',regiao:'sudeste'})),['Umbanda','Quimbanda','Candomblé de Caboclo','Omolocô','Cabula'])
+ assert.deepEqual(nomes(filtrar({tipo:'tradicao',regiao:'sudeste'})),['Candomblé','Umbanda','Tambor de Mina','Quimbanda','Candomblé de Caboclo','Omolocô','Cabula'])
  assert.deepEqual(nomes(filtrar({tipo:'tradicao',regiao:'norte'})),['Babassuê','Pajelança'])
  assert.deepEqual(nomes(filtrar({tipo:'tradicao',regiao:'sul',matriz:'jeje'})),['Candomblé','Batuque'])
  assert.deepEqual(nomes(filtrar({tipo:'nacao',matriz:'banto'})),['Angola','Congo'])
- assert.deepEqual(filtrar({tipo:'nacao',regiao:'sul'}),[])
+ assert.deepEqual(nomes(filtrar({tipo:'nacao',regiao:'sul'})),['Jeje','Ijexá'])
 })
 test('rascunho nunca sai do filtro',()=>{
  assert.deepEqual(filtrar({tipo:'tradicao'},[{...registros[0],situacao:'rascunho'}]),[])

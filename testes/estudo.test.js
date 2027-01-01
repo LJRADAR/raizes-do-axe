@@ -12,6 +12,16 @@ test('glossário tem palavras únicas, com texto e fonte',()=>{
   assert.ok(url==='#racismo-religioso'||new URL(url).protocol==='https:',palavra)
  }
 })
+test('nenhuma palavra do glossário se repete entre o estudo.js e a página',()=>{
+ const linha=pagina.split('\n').find(l=>l.startsWith('...Object.entries({')&&l.includes("'Glossário'"))
+ assert.ok(linha)
+ for(const [palavra] of glossario)assert.ok(!linha.includes("'"+palavra+"':"),palavra)
+})
+test('perfil de Marabô e fontes usam o nome completo do autor e a tradição da casa',()=>{
+ assert.match(pagina,/entityTradition=\{'exu-marabo':'Quimbanda'\}/)
+ const textos=pagina+JSON.stringify(Tradicoes.fontes)
+ assert.ok(!/Martins Toledo(?! Guidotti)|João Victor Guidotti/.test(textos))
+})
 test('perguntas têm três opções diferentes, explicação e página existente',()=>{
  assert.equal(new Set(perguntas.map(p=>p[0])).size,perguntas.length)
  for(const [q,a,b,c,explica,ler] of perguntas){
