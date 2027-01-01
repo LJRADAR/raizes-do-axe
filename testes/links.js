@@ -2,7 +2,7 @@
 // Rodar: node testes/links.js
 const fs=require('node:fs'),path=require('node:path'),net=require('node:net')
 const raiz=path.join(__dirname,'..')
-const DADOS=['tradicoes','estudo','perfis','catalogo']
+const DADOS=['tradicoes','estudo','perfis','linhas','catalogo']
 // Não são fontes: o próprio guia, o WhatsApp do Disque 100, os vídeos e um endereço técnico.
 const FORA=new Set(['ljradar.github.io','wa.me','www.youtube.com','www.youtube-nocookie.com','www.w3.org'])
 const LIMITE=20000,PAUSA=8000,JUNTOS=12
