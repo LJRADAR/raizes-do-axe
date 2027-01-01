@@ -10,6 +10,8 @@ const AGENTE='Mozilla/5.0 (compatible; conferencia-de-links)'
 // 468 é a resposta do repositório da UFBA a programas.
 const RECUSAS=new Set([401,403,405,406,429,468])
 const CERTIFICADO=new Set(['UNABLE_TO_VERIFY_LEAF_SIGNATURE','UNABLE_TO_GET_ISSUER_CERT_LOCALLY','UNABLE_TO_GET_ISSUER_CERT'])
+// O GitHub acessa de fora do Brasil, e alguns sites daqui não atendem. Pode abrir no navegador.
+const SEM_CONTATO=new Set(['UND_ERR_CONNECT_TIMEOUT','ETIMEDOUT','TimeoutError'])
 
 function textos(valor){
  if(typeof valor==='string')return [valor]
@@ -27,7 +29,8 @@ function avaliar({status,erro}){
  if(status>=200&&status<300)return {grupo:'abriu',motivo:''}
  if(RECUSAS.has(status))return {grupo:'duvida',motivo:'o site recusou o robô ('+status+')'}
  if(CERTIFICADO.has(erro))return {grupo:'duvida',motivo:'certificado incompleto; no navegador pode abrir'}
- return {grupo:'falhou',motivo:status?'resposta '+status:erro==='ENOTFOUND'||erro==='EAI_AGAIN'?'site não encontrado':erro==='TimeoutError'?'demorou demais':'sem conexão ('+erro+')'}
+ if(SEM_CONTATO.has(erro))return {grupo:'duvida',motivo:'não atendeu a tempo; pode barrar acessos de fora do Brasil'}
+ return {grupo:'falhou',motivo:status?'resposta '+status:erro==='ENOTFOUND'||erro==='EAI_AGAIN'?'site não encontrado':'sem conexão ('+erro+')'}
 }
 async function abrir(url,buscar){
  try{
@@ -37,8 +40,8 @@ async function abrir(url,buscar){
  }catch(e){return {erro:e.cause?.code||e.name}}
 }
 async function conferir(url,buscar=fetch,pausa=PAUSA){
- const primeira=avaliar(await abrir(url,buscar))
- if(primeira.grupo!=='falhou')return {url,...primeira}
+ const resposta=await abrir(url,buscar),primeira=avaliar(resposta)
+ if(primeira.grupo==='abriu'||RECUSAS.has(resposta.status))return {url,...primeira}
  await new Promise(ok=>setTimeout(ok,pausa))
  return {url,...avaliar(await abrir(url,buscar))}
 }
@@ -53,8 +56,8 @@ async function conferirTodos(lista,buscar,pausa){
  await Promise.all(Array.from({length:JUNTOS},fila))
  return feitos.sort((a,b)=>a.url<b.url?-1:1)
 }
-// Quando quase tudo falha, o problema é da conferência ou da rede, não das fontes.
-const suspeita=resultados=>resultados.filter(r=>r.grupo==='falhou').length>resultados.length/3
+// Quando a maior parte não abre, o problema é da conferência ou da rede, não das fontes.
+const suspeita=resultados=>resultados.filter(r=>r.grupo==='abriu').length<resultados.length/2
 function relatorio(resultados){
  const parte=(titulo,grupo)=>{
   const itens=resultados.filter(r=>r.grupo===grupo)

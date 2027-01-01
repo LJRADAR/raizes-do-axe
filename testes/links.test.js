@@ -13,8 +13,9 @@ test('as fontes dos textos e do index entram na lista',()=>{
 test('recusa ao robô vira dúvida, e site fora do ar vira falha',()=>{
  assert.equal(avaliar({status:200}).grupo,'abriu')
  for(const status of [403,429,468])assert.equal(avaliar({status}).grupo,'duvida')
+ assert.equal(avaliar({erro:'UND_ERR_CONNECT_TIMEOUT'}).grupo,'duvida')
  assert.equal(avaliar({erro:'UNABLE_TO_VERIFY_LEAF_SIGNATURE'}).grupo,'duvida')
- for(const caso of [{status:404},{status:500},{erro:'ENOTFOUND'},{erro:'TimeoutError'}])assert.equal(avaliar(caso).grupo,'falhou')
+ for(const caso of [{status:404},{status:500},{erro:'ENOTFOUND'}])assert.equal(avaliar(caso).grupo,'falhou')
 })
 test('só é falha quando o link falha duas vezes',async()=>{
  let vezes=0
@@ -39,6 +40,6 @@ test('abre no máximo 12 sites ao mesmo tempo e não repete nem pula nenhum',asy
 })
 test('quando falha demais, o relatório avisa que a culpa deve ser da conferência',()=>{
  const caso=falhas=>relatorio(Array.from({length:9},(_,k)=>({url:'https://a.org/'+k,grupo:k<falhas?'falhou':'abriu',motivo:''})))
- assert.match(caso(4),/Falhas demais/)
- assert.doesNotMatch(caso(3),/Falhas demais/)
+ assert.match(caso(5),/Falhas demais/)
+ assert.doesNotMatch(caso(4),/Falhas demais/)
 })
