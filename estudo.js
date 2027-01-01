@@ -167,6 +167,32 @@ partes:[
 'Se acontecer agora, ligue 190. Para denunciar, ligue 100, de graça, a qualquer hora. Quem presenciou também pode denunciar.'],
 [['Racismo religioso: entenda e saiba como denunciar',RACISMO]],
 [['Ministério da Igualdade Racial · Guia de denúncias',GUIA],['Constituição · artigo 5º, inciso VI',PLANALTO+'constituicao/constituicao.htm'],['Lei 7.716/1989 · artigo 20',PLANALTO+'leis/l7716.htm']]]]}
-return {glossario,perguntas,racismo,visita,rodada}
+// Palavras do glossário explicadas dentro dos textos: [palavra do glossário, formas que aparecem no texto].
+// A inicial minúscula conta: "axé" entra, "Ilê Axé Opô Afonjá" não. Ficam de fora palavras com outro sentido
+// em algumas páginas, como "doutrina", "mestre" e "assentamento".
+const termos=[
+['Abebé','abebé'],['Atabaque','atabaque','atabaques'],['Axé','axé'],['Babalaô','babalaô','babalaôs'],
+['Babalorixá e ialorixá','babalorixá','babalorixás','ialorixá','ialorixás'],['Calunga','calunga'],['Cambone','cambone','cambones','cambono','cambonos'],
+['Caruana','caruana','caruanas'],['Cidade da Jurema','cidade da Jurema'],['Congá','congá'],['Ebó','ebó','ebós'],
+['Encantado','encantado','encantados'],['Equede','equede','equedes','ekedi','equedi'],['Falange','falange','falanges'],
+['Gira','gira','giras'],['Inquice','inquice','inquices'],['Itã','itã','itãs'],['Linha Cruzada','Linha Cruzada'],
+['Maracá','maracá','maracás'],['Nação','nação','nações'],['Ofá','ofá'],['Ogã','ogã','ogãs'],['Orixá','orixá','orixás'],
+['Pajé','pajé','pajés'],['Ponto cantado','ponto cantado','pontos cantados'],['Racismo religioso','racismo religioso'],
+['Terreiro','terreiro','terreiros'],['Toada','toada','toadas'],['Tobóssi','tobóssi','tobóssis'],['Vodum','vodum','voduns'],['Xirê','xirê']]
+const palavraDaForma=new Map(termos.flatMap(([palavra,...formas])=>formas.map(f=>[f,palavra])))
+// Separa o texto em pedaços: texto comum, ou {forma,palavra} na primeira vez de cada palavra ainda não vista.
+function separarTermos(texto,vistas=[]){
+ const busca=new RegExp('(^|[^\\p{L}-])('+[...palavraDaForma.keys()].join('|')+')(?![\\p{L}-])','gu')
+ const novas=new Set(vistas),pedacos=[]
+ let fim=0
+ for(const achado of texto.matchAll(busca)){
+  const forma=achado[2],palavra=palavraDaForma.get(forma),inicio=achado.index+achado[1].length
+  // Em "o corpo se inclina e gira", gira é verbo.
+  if(novas.has(palavra)||forma==='gira'&&texto.slice(0,inicio).endsWith(' e '))continue
+  novas.add(palavra);pedacos.push(texto.slice(fim,inicio),{forma,palavra});fim=inicio+forma.length
+ }
+ return [...pedacos,texto.slice(fim)].filter(Boolean)
+}
+return {glossario,perguntas,racismo,visita,termos,separarTermos,rodada}
 })()
 if(typeof module!=='undefined')module.exports=Estudo

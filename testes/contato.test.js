@@ -32,6 +32,6 @@ test('sem número, só o formulário aparece no convite',()=>assert.match(pagina
 test('o aviso sobre IA está no rodapé e no fim de cada página',()=>{
  assert.match(pagina,/id="como-e-feito"><h2 tabindex="-1">Como este guia é feito/)
  assert.match(pagina,/ainda não revisado por pessoas das tradições\. <a href="#como-e-feito">Saiba mais/)
- assert.match(pagina,/function route\(\)\{openPage\(\);checkedNote\(\);aiNote\(\)/)
+ assert.match(pagina,/function route\(\)\{openPage\(\);.*checkedNote\(\);aiNote\(\)/)
  assert.match(pagina,/\$\('#formAviso'\)\.href=Contato\.formulario\(\)/)
 })

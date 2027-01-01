@@ -1,6 +1,6 @@
 // Rodar: node --test testes/estudo.test.js
 const test=require('node:test'),assert=require('node:assert'),fs=require('node:fs'),path=require('node:path')
-const {glossario,perguntas,racismo,visita,rodada}=require('../estudo.js'),Perfis=require('../perfis.js'),Tradicoes=require('../tradicoes.js')
+const {glossario,perguntas,racismo,visita,termos,separarTermos,rodada}=require('../estudo.js'),Perfis=require('../perfis.js'),Tradicoes=require('../tradicoes.js')
 const pagina=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8')
 const ids=new Set([...Tradicoes.paginas.map(p=>p.id),...Perfis.orixas.map(o=>'orixa-'+o.id),...[...Perfis.pombagiras,...Perfis.linhas].map(e=>'entidade-'+e.id)])
 const existe=h=>h==='#racismo-religioso'||ids.has(h.slice(1))||pagina.includes("'"+h.replace(/^#(orixa|entidade)-/,'')+"'")
@@ -57,4 +57,16 @@ test('a primeira visita tem cinco leituras, com fonte e endereços que existem',
 })
 test('o topo do guia leva à página de denúncia',()=>{
  assert.match(pagina,/<header>.*<a [^>]*href="#racismo-religioso"[^>]*>Denunciar<\/a>.*<\/header>/)
+})
+test('toda palavra explicada no texto existe no glossário',()=>{
+ const palavras=new Set([...glossario.map(g=>g[0]),'Gira','Nação','Orixá','Terreiro'])
+ for(const [palavra,...formas] of termos){assert.ok(palavras.has(palavra),palavra);assert.ok(formas.length,palavra)}
+})
+test('marca só a primeira vez, a palavra inteira, e não muda o texto',()=>{
+ const marcadas=(t,vistas)=>separarTermos(t,vistas).filter(p=>p.palavra).map(p=>p.forma)
+ const texto='O axé do terreiro. Nos terreiros, axé é força; os orixás dançam.'
+ assert.deepEqual(marcadas(texto),['axé','terreiro','orixás'])
+ assert.deepEqual(marcadas(texto,['Axé','Orixá']),['terreiro'])
+ assert.equal(separarTermos(texto).map(p=>p.forma||p).join(''),texto)
+ for(const nao of ['Ilê Axé Opô Afonjá','Tranca Gira de Embaré','o corpo se inclina e gira','girar','babalorixá-mor','A doutrina do mestre'])assert.deepEqual(marcadas(nao),[],nao)
 })
