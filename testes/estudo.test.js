@@ -55,3 +55,6 @@ test('a primeira visita tem cinco leituras, com fonte e endereços que existem',
   for(const f of fontes)assert.equal(new URL(Array.isArray(f)?f[1]:Tradicoes.fontes[f][0]).protocol,'https:')
  }
 })
+test('o topo do guia leva à página de denúncia',()=>{
+ assert.match(pagina,/<header>.*<a [^>]*href="#racismo-religioso"[^>]*>Denunciar<\/a>.*<\/header>/)
+})
