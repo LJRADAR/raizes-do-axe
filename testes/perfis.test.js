@@ -4,8 +4,8 @@ const {fontes,orixas,pombagiras,linhas,malandros}=require('../perfis.js')
 const pagina=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8')
 const entidades=[...pombagiras,...linhas],todos=[...orixas,...entidades],comPartes=[...todos,{nome:'Malandros',...malandros}]
 
-test('são 5 orixás, 6 Pombagiras, Exu Mirim, Zé Pilintra, Maria Navalha e Malunguinho, sem repetir o que já existe',()=>{
- assert.deepEqual([orixas.length,pombagiras.length,linhas.length],[5,6,4])
+test('são 5 orixás, 6 Pombagiras, Exu Mirim, Zé Pilintra, Maria Navalha, Zé Pretinho e Malunguinho, sem repetir o que já existe',()=>{
+ assert.deepEqual([orixas.length,pombagiras.length,linhas.length],[5,6,5])
  assert.equal(new Set(todos.map(p=>p.id)).size,todos.length)
  for(const p of todos)assert.ok(!pagina.includes("['"+p.nome+"','"+p.id+"'"),p.nome)
 })
@@ -37,8 +37,8 @@ test('as páginas indicadas em veja existem',()=>{
  for(const p of [...entidades,malandros])for(const [nome,destino] of p.veja||[])assert.ok(nome&&ids.has(destino),destino)
 })
 test('a página só com fontes novas mostra o dia em que elas foram abertas',()=>{
- const {notaDaConferencia}=require('../catalogo.js'),novos=linhas.filter(p=>['ze-pilintra','maria-navalha','malunguinho'].includes(p.id))
- assert.equal(novos.length,3)
+ const {notaDaConferencia}=require('../catalogo.js'),novos=linhas.filter(p=>['ze-pilintra','maria-navalha','ze-pretinho','malunguinho'].includes(p.id))
+ assert.equal(novos.length,4)
  for(const p of novos){
   const links=p.partes.flatMap(x=>x[1]).map(c=>fontes[c][0])
   assert.match(notaDaConferencia(links),/1 de janeiro de 2027/,p.nome)
