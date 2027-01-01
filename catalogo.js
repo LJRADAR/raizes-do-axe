@@ -181,7 +181,8 @@ function filtrar({tipo,regiao='',matriz=''},lista=registros){
 const conferencia={data:'31 de dezembro de 2026',semResposta:['riut.utfpr.edu.br'],
  // Fontes que entraram depois dessa data. A página só com elas mostra o dia em que foram abertas.
  depois:{data:'1 de janeiro de 2027',sites:['repositorio.ufpb.br/jspui/bitstream/123456789/12208','repositorio.ufpe.br/bitstream/123456789/56756','repositorio.uel.br/bitstreams/f250b538','periodicos.ufac.br/index.php/RFIR/article/download/3260',
-  'historia.uff.br/tempo/wp-content/uploads/2024/11/artg6-5.pdf','tde-18042022-121557','riufcg/34474','mutiro/article/download/258221','CAD/article/download/1338']}}
+  'historia.uff.br/tempo/wp-content/uploads/2024/11/artg6-5.pdf','tde-18042022-121557','riufcg/34474','mutiro/article/download/258221','CAD/article/download/1338',
+  'pantheon.ufrj.br/bitstream/11422/29713','dowload-post/94201']}}
 const soNovas=enderecos=>enderecos.length>0&&enderecos.every(u=>conferencia.depois.sites.some(site=>u.includes(site)))
 const notaDaConferencia=enderecos=>'Links das fontes conferidos em '+(soNovas(enderecos)?conferencia.depois.data:conferencia.data)+'.'+(enderecos.some(u=>conferencia.semResposta.some(site=>u.includes(site)))?' Um deles não respondeu nesse dia.':'')
 return {notaDaConferencia,regioes,matrizes,tiposDeRelacao,fontes,registros,relacoes,midias,filtrar}

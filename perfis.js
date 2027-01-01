@@ -12,6 +12,7 @@ const UFMG='https://repositorio.ufmg.br/server/api/core/bitstreams/a6bd7656-0d2f
 const MIRIM='https://www.redalyc.org/pdf/188/18817109.pdf#page='
 const UFPB='https://repositorio.ufpb.br/jspui/bitstream/123456789/12208/1/Arquivototal.pdf#page='
 const UFPE='https://repositorio.ufpe.br/bitstream/123456789/56756/1/DISSERTA%c3%87%c3%83O%20Jo%c3%a3o%20Gabriel%20Louren%c3%a7o%20da%20Silva%20Santos.pdf#page='
+const UFRJ='https://pantheon.ufrj.br/bitstream/11422/29713/1/GLSilva.pdf#page='
 const TEMPO='https://www2.historia.uff.br/tempo/wp-content/uploads/2024/11/artg6-5.pdf#page='
 const BARRETO='https://www.teses.usp.br/teses/disponiveis/8/8134/tde-18042022-121557/publico/2021_MarcusViniciusRiosBarreto_VCorr.pdf#page='
 const UFCG='https://bdtd.ufcg.edu.br/bitstream/riufcg/34474/1/A%20INFLU%c3%8aNCIA%20DO%20NEGRO%20NA%20JUREMA%20-%20I%20SEMIN%c3%81RIO%20NACIONAL%20FONTES%20HIST%c3%93RICAS%20GT%209%202009.pdf#page='
@@ -86,7 +87,23 @@ const fontes={
  ufpe40:[UFPE+40,'UFPE · João Gabriel Santos, o Rei da Jurema'],
  ufpb71:[UFPB+71,'UFPB · Luís Felipe Cardoso Mont’Mor, mestre, caboclo ou Exu'],
  ufpb86:[UFPB+86,'UFPB · Luís Felipe Cardoso Mont’Mor, a fala de Pai Jeová'],
- lima4:['https://fundaj.emnuvens.com.br/CAD/article/download/1338/1058/1402#page=4','Fundaj · Ivaldo Marciano de França Lima, mestre Carlos e Malunguinho']
+ lima4:['https://fundaj.emnuvens.com.br/CAD/article/download/1338/1058/1402#page=4','Fundaj · Ivaldo Marciano de França Lima, mestre Carlos e Malunguinho'],
+ ufrj78:[UFRJ+78,'UFRJ · Genilson Leite da Silva, as imagens do santuário'],
+ ufrj93:[UFRJ+93,'UFRJ · Genilson Leite da Silva, Camisa Preta e a capoeira'],
+ ufrj152:[UFRJ+152,'UFRJ · Genilson Leite da Silva, a gira das Marias'],
+ ufrj154:[UFRJ+154,'UFRJ · Genilson Leite da Silva, o que os malandros contam'],
+ ufrj170:[UFRJ+170,'UFRJ · Genilson Leite da Silva, o grupo dos malandros'],
+ ufrj182:[UFRJ+182,'UFRJ · Genilson Leite da Silva, Zé Pretinho'],
+ ufrj276:[UFRJ+276,'UFRJ · Genilson Leite da Silva, o jeito de Maria Navalha'],
+ ufrj280:[UFRJ+280,'UFRJ · Genilson Leite da Silva, a retirada das imagens'],
+ ufrj281:[UFRJ+281,'UFRJ · Genilson Leite da Silva, a volta das imagens'],
+ ufrj295:[UFRJ+295,'UFRJ · Genilson Leite da Silva, o novo santuário'],
+ ufrj300:[UFRJ+300,'UFRJ · Genilson Leite da Silva, o abraço da policial'],
+ ufpe15:[UFPE+15,'UFPE · João Gabriel Santos, malandros que são mestres'],
+ ufpe25:[UFPE+25,'UFPE · João Gabriel Santos, a mestra de uma jovem juremeira'],
+ ufpe88:[UFPE+88,'UFPE · João Gabriel Santos, o sonho com Maria Navalha'],
+ ufpe90:[UFPE+90,'UFPE · João Gabriel Santos, a lista de outros malandros'],
+ atena4:['https://atenaeditora.com.br/catalogo/dowload-post/94201#page=4','Atena Editora · Paulo Henrique Prado da Silva e colegas, os pontos das malandras']
 }
 
 // leia: posição do orixá relacionado na lista do guia. capa: fontes do quadro inicial.
@@ -194,7 +211,7 @@ partes:[
 ['O que a rua deixou','uem7','Sulivan Charles Barros entrevistou Exus Mirins em Brasília, em 2003. Pela voz dos médiuns, eles falam de fome, de noites ao relento, de pancadas em casa e da polícia. A revolta atravessa as falas.','Um deles conta também o que faz hoje. Ajuda crianças que vivem na rua e as que se envolveram com drogas, além de famílias com filhos revoltados.','O pesquisador aproxima esses relatos dos depoimentos de meninos de rua reais. Ler as duas coisas juntas muda a pergunta. Em vez de por que são maus, o que fizeram com eles?'],
 ['Quem os acolhe?','mir11','As casas não reagem da mesma forma. Uma mãe de santo se orgulha de nunca ter precisado deles e teme que façam, sem medir as consequências, tudo o que lhes pedirem.','Outra médium foi aconselhada a afastar o seu e recusou. Falava dele com carinho. Num terceiro terreiro, um Exu Mirim agradece ao chefe da casa a oportunidade de trabalhar.','O estudo compara essas hesitações às que a sociedade tem diante das crianças de rua. Incluir, ali, também dá trabalho.']]},
 {nome:'Zé Pilintra',id:'ze-pilintra',tema:'Mestre e malandro',cor:'#9adfb1',leia:'malandros',outros:'Zé Pelintra Seu Zé Mestre Zé Pilintra',
-veja:[['Mestres e mestras da Jurema','#mestres-da-jurema'],['Jurema Sagrada','#tradicao-jurema-sagrada']],
+veja:[['Maria Navalha','#entidade-maria-navalha'],['Mestres e mestras da Jurema','#mestres-da-jurema'],['Jurema Sagrada','#tradicao-jurema-sagrada']],
 arte:'M26 50Q60 66 94 50M40 54L45 26Q60 34 75 26L80 54M42 44Q60 52 78 44M58 94V72Q58 64 66 64Q74 64 74 72',
 abre:'Ele recebe um chapéu e uma bengala e fica de pé para trabalhar. Logo outro Zé chega, e os dois começam a se desafiar cantando.',
 partes:[
@@ -203,6 +220,16 @@ partes:[
 ['O terno branco e o chapéu de couro',['uel76','ufac7'],'Terno branco, gravata vermelha e chapéu formam a imagem mais conhecida, a do malandro da Lapa. Mas um filho de santo ouvido em Foz do Iguaçu lembra de outro Zé Pilintra, visto em Santa Catarina. Esse vinha do sertão, com roupa de couro e chapéu de boiadeiro.','Na Umbanda, ele pode vir entre os malandros, os Exus ou os pretos-velhos. Depende da casa.'],
 ['O malandro que fala em caridade',['uel92','uel98','uel113'],'No terreiro de Foz do Iguaçu, ele brinca, dá conselhos e ajuda a dirigir a casa. Uma filha de santo conta que o que a convenceu foi a seriedade: ele avisou que não estava ali para tirar dinheiro de ninguém.','A cerveja e o cigarro fazem parte do rito naquela casa. O próprio Zé Pilintra critica o exagero e usa a vida que levou como exemplo do que não fazer.'],
 ['Ele ainda vem?',['ufpe83','ufpb78'],'Alguns juremeiros dizem que o primeiro Zé Pilintra já evoluiu e não volta mais. Em outras casas, ele continua chegando, conversando e atendendo.','As duas respostas vêm de gente da religião. Para saber qual vale num lugar, pergunte a quem cuida dele.']]},
+{nome:'Maria Navalha',id:'maria-navalha',tema:'Malandra',cor:'#ff929a',leia:'malandros',outros:'Dona Maria Navalha Mãe Navalha Malandra',
+veja:[['Zé Pilintra','#entidade-ze-pilintra'],['Pombagiras','#entidade-pombagiras']],
+arte:'M22 50Q60 66 98 50M38 54L45 28Q60 36 75 28L82 54M42 46Q60 54 78 46M30 90L68 76L74 86L36 100ZM71 81L94 68',
+abre:'Ela avisou ao pesquisador que ele podia tentar, mas não conseguiria fotografar o rosto dela. A foto saiu borrada.',
+partes:[
+['A chegada',['ufrj152'],'Foi numa gira na Lapa, em julho de 2023, feita em homenagem às Marias Navalhas. Quem dirigia a roda a apresentou como parceira de Zé Pilintra.','As mulheres foram chamadas primeiro, de três em três. Um rapaz que já havia recebido Seu Tranca-Ruas teve de esperar fora da roda até todas as convidadas chegarem.'],
+['Calça branca e navalha na mão',['ufrj78'],'No santuário da Lapa, a imagem dela usa calça branca, blusa listrada de vermelho e branco e chapéu panamá. A navalha fica na mão direita, cruzada na frente do corpo.','Ali, ela é descrita como mestra na capoeira, alguém que sabia se defender.'],
+['Mãe Navalha',['ufrj276'],'O pesquisador a viu muitas vezes pôr homens no seu devido lugar. Viu também outra coisa: pessoas em situação de rua pediam a bênção a ela e a chamavam de Mãe Navalha.','Em terra, ela gosta de conversar com todo mundo. A médium que a recebia era bem mais reservada.'],
+['Malandra, pombagira ou mestra?',['ufrj78','ufrj152','ufpe25','ufpe88'],'Depende de quem a recebe. Naquela gira da Lapa, ela foi homenageada entre as pombagiras. No santuário, é a malandra. Em Caruaru, Pernambuco, uma jovem juremeira a tem como mestra.','Essa jovem contou que Maria Navalha apareceu primeiro em sonho. Ela acordava com um pedaço de ponto na cabeça e, noite após noite, tentava juntar o resto.'],
+['A imagem que voltou ao altar',['ufrj280','ufrj281','ufrj295'],'Uma das direções do santuário retirou as imagens de Maria Navalha e de Miguel Camisa Preta. O argumento era que o lugar pertencia só a Zé Pilintra. Muita gente protestou, principalmente as mulheres.','As duas imagens voltaram em 7 de setembro de 2024, com festa. Outro grupo trabalha para erguer, ali perto, um santuário dedicado a ela. Até a pesquisa ser concluída, em 2025, ele ainda não tinha sido construído.']]},
 {nome:'Malunguinho',id:'malunguinho',tema:'Rei da Jurema e líder de quilombo',cor:'#9adfb1',leia:'ze-pilintra',outros:'Reis Malunguinho Rei Malunguinho Catucá',
 veja:[['Mestres e mestras da Jurema','#mestres-da-jurema'],['Jurema Sagrada','#tradicao-jurema-sagrada']],
 arte:'M34 56V30L47 42L60 24L73 42L86 30V56ZM60 96V68M60 86Q48 86 44 74Q56 72 60 82M60 86Q72 86 76 74Q64 72 60 82',
@@ -214,6 +241,15 @@ partes:[
 ['Quem tira os espinhos do caminho',['ufcg7'],'Os quilombolas fincavam paus pontudos no chão para deter os soldados. Eram os estrepes. Na Jurema, as pessoas pedem a Malunguinho que tire os estrepes do caminho.','Para Marcus Carvalho, a fé guardou ali uma lembrança do quilombo.'],
 ['A festa na mata',['usp60','usp65','usp92'],'Em 2006, juremeiros e pesquisadores criaram o Kipupa Malunguinho, um encontro em setembro. O primeiro reuniu cerca de 50 pessoas. Depois de 2013, segundo os organizadores, eram umas 5 mil por ano.','Os brinquedos da procissão têm uma explicação possível: em muitos terreiros de Pernambuco, a imagem dele é a de um menino negro. Os próprios organizadores não deram uma resposta única.','Em 2007, uma lei de Pernambuco criou uma semana da cultura afro-pernambucana em torno do dia 18 de setembro, em reconhecimento a Malunguinho.']]}
 ]
-return {fontes,orixas,pombagiras,linhas}
+// Capítulos que entram na página dos Malandros, antes dos dois que já estavam nela.
+const malandros={outros:'Zé Pretinho Zé da Lapa Miguel Camisa Preta Zé Malandro Malandrinho Camisa Listrada Zé da Navalha Maria do Cais Malandra Maria Quitéria',
+veja:[['Zé Pilintra','#entidade-ze-pilintra'],['Maria Navalha','#entidade-maria-navalha'],['Mestres e mestras da Jurema','#mestres-da-jurema']],
+partes:[
+['Uma noite na Lapa',['ufrj152'],'Era julho de 2023, no Rio de Janeiro. A gira foi montada na rua, perto dos Arcos da Lapa, com os postes cercados por fita. Primeiro vieram as malandras e as pombagiras. Depois, os malandros, um a um. Às quatro da manhã, ainda havia gente à espera de uma consulta.','O pesquisador Genilson Leite da Silva aproveitou a calmaria e perguntou a Zé da Lapa o que o separava de Zé Pelintra. Ele chamou os outros para rir da pergunta.'],
+['Quem são eles?',['ufrj154','ufrj170','ufpe15','ufpe83'],'Nas histórias que contam, os malandros viveram da noite, do samba, da capoeira e do jogo. Muitos morreram com violência. Voltam para conversar e atender, cada um com seu nome e sua lembrança.','Em muitas casas de Umbanda, Zé Pilintra é o mais importante entre eles. Na Jurema, alguns desses nomes são recebidos como mestres e mestras.'],
+['Três nomes além de Zé Pilintra',['ufrj78','ufrj93','ufrj154','ufrj182','ufpe90'],'Zé Pretinho costuma vestir preto e branco e trabalhar de pés no chão. Diz que Zé Pilintra lhe ensinou a viver no Rio. Sobre a origem dele, a pesquisa guardou dois relatos: um fala de Minas Gerais, e o outro, do Morro de São Carlos, no Rio.','Zé da Lapa também conta que foi criado por Zé Pilintra, mas seguiu outro caminho. Prefere observar antes de agir.','Miguel Camisa Preta usa terno preto. Um dirigente conta a história ao contrário: foi Camisa Preta quem acolheu Zé Pilintra, recém-chegado do Recife, e lhe ensinou a malandragem carioca. Na Lapa, o nome dele também é lembrado como o de um capoeirista.','Há muitos outros, como Zé Malandro, Malandrinho, Camisa Listrada, Zé da Navalha e Maria do Cais.'],
+['As malandras',['ufpe83','atena4'],'A malandragem também é das mulheres. Maria Navalha é a mais conhecida. Um estudo feito em Pernambuco cita ainda a Malandra Maria Quitéria.','Três pesquisadores ouviram com atenção os pontos cantados para malandras e pombagiras. Encontraram ali histórias de violência contra mulheres, e também a resposta delas. Na gira, quem foi desprezada em vida é recebida com respeito.'],
+['O abraço da policial',['ufrj300'],'Cantava-se um ponto sobre a chegada da polícia quando uma viatura desceu a ladeira. Alguns olharam para ela. Outros olharam para o chão.','Uma policial saiu do carro, foi até Maria Navalha e pediu um abraço. As duas trocaram bênçãos, e a festa continuou.','O pesquisador lembra por que a cena o marcou. Pelo Código Penal de 1890, práticas como essas podiam ser caso de polícia.']]}
+return {fontes,orixas,pombagiras,linhas,malandros}
 })()
 if(typeof module!=='undefined')module.exports=Perfis
