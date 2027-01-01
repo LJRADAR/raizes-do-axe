@@ -125,6 +125,25 @@ const midias=[
   ['Obaluaiê','Obaluaê · Caboclo Treme Terra','9DBks01s24E','Essência de Umbanda'],
   ['Ossaim','Ossain e as ervas','2DloK1GyErA','Pontos de Umbanda']
  ]],
+ ['Orixás no Candomblé',[
+  ['Oxum','Oxum','5wWzF9gkz84','Grupo Ofá','nacao-ketu'],
+  ['Iemanjá','Yemanjá','S6DTp94RYSo','Grupo Ofá','nacao-ketu'],
+  ['Xangô','Xangô','jAhFDWQAMhs','Ilé Wọ̀pọ̀ Olójúkàn, terreiro de Belo Horizonte','nacao-ketu'],
+  ['Iansã','Oyá','_4Do184eWiU','Ilé Wọ̀pọ̀ Olójúkàn, terreiro de Belo Horizonte','nacao-ketu'],
+  ['Ogum','Ogum','OBp6PjKpljw','Ilé Wọ̀pọ̀ Olójúkàn, terreiro de Belo Horizonte','nacao-ketu'],
+  ['Oxóssi','Oxóssi','Nd9MBT3Wv30','Ilé Wọ̀pọ̀ Olójúkàn, terreiro de Belo Horizonte','nacao-ketu'],
+  ['Oxalá','O Fururu Loorere','rVBVZpqxey4','Grupo Ofá','nacao-ketu'],
+  ['Exu','Exú','aLOJUQayzFg','Ilé Wọ̀pọ̀ Olójúkàn, terreiro de Belo Horizonte','nacao-ketu'],
+  ['Nanã','Nanã','ypeAosQLud8','Grupo Ofá','nacao-ketu'],
+  ['Oxumarê','Oxumarê','fGRdQa9XO4Y','Ilé Wọ̀pọ̀ Olójúkàn, terreiro de Belo Horizonte','nacao-ketu'],
+  ['Obaluaiê','Obaluaiyê','hGeU7Scxe48','Ilé Wọ̀pọ̀ Olójúkàn, terreiro de Belo Horizonte','nacao-ketu'],
+  ['Ossaim','Ossain','PL8HaRLsVbU','Ilé Wọ̀pọ̀ Olójúkàn, terreiro de Belo Horizonte','nacao-ketu'],
+  ['Obá','Obá','f6EV576bsEg','Ilé Wọ̀pọ̀ Olójúkàn, terreiro de Belo Horizonte','nacao-ketu'],
+  ['Logunedé','Logun Edé','VGJGUUVgfBY','Ilé Wọ̀pọ̀ Olójúkàn, terreiro de Belo Horizonte','nacao-ketu'],
+  ['Ewá','Ewá Léyin','zbrlnPOQ4jY','Grupo Ofá','nacao-ketu'],
+  ['Iroko','Irôko','_MOvj0e4tiE','Grupo Ofá','nacao-ketu'],
+  ['Ibeji','Canto para Ibeji','zPE4kEnBMe8','Mestres Navegantes, com Mãe Lúcia','tradicao-candomble']
+ ]],
  ['Linhas e entidades',[
   ['Exus','Exu, a luz do meu caminho','IMg4xihC_54','Sandro Luiz'],
   ['Pombagiras','Maria Padilha','wIG0n8okOdA','Radio Toques de Axé'],
@@ -174,6 +193,11 @@ const midias=[
  ]]
 ].flatMap(([grupo,videos])=>videos.map(([tema,titulo,youtube,canal,tradicao='tradicao-umbanda'])=>({tema,titulo,youtube,canal,grupo,tradicao})))
 
+// Nome da tradição como aparece ao lado de um vídeo.
+function nomeDaTradicao(id){
+ const {tipo,nome}=registros.find(r=>r.id===id)
+ return (tipo==='nacao'?'Nação ':'')+nome
+}
 function filtrar({tipo,regiao='',matriz=''},lista=registros){
  return lista.filter(r=>r.situacao!=='rascunho'&&r.tipo===tipo&&(!regiao||r.regioes[regiao])&&(!matriz||r.matrizes[matriz]))
 }
@@ -185,6 +209,6 @@ const conferencia={data:'31 de dezembro de 2026',semResposta:['riut.utfpr.edu.br
   'pantheon.ufrj.br/bitstream/11422/29713','dowload-post/94201']}}
 const soNovas=enderecos=>enderecos.length>0&&enderecos.every(u=>conferencia.depois.sites.some(site=>u.includes(site)))
 const notaDaConferencia=enderecos=>'Links das fontes conferidos em '+(soNovas(enderecos)?conferencia.depois.data:conferencia.data)+'.'+(enderecos.some(u=>conferencia.semResposta.some(site=>u.includes(site)))?' Um deles não respondeu nesse dia.':'')
-return {notaDaConferencia,regioes,matrizes,tiposDeRelacao,fontes,registros,relacoes,midias,filtrar}
+return {notaDaConferencia,regioes,matrizes,tiposDeRelacao,fontes,registros,relacoes,midias,nomeDaTradicao,filtrar}
 })()
 if(typeof module!=='undefined')module.exports=Catalogo

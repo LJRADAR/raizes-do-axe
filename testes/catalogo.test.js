@@ -77,15 +77,25 @@ test('os filtros combinam região, origem e tipo',()=>{
 test('rascunho nunca sai do filtro',()=>{
  assert.deepEqual(filtrar({tipo:'tradicao'},[{...registros[0],situacao:'rascunho'}]),[])
 })
-test('os 23 pontos da Umbanda continuam, e os 27 das outras tradições têm canal e tradição',()=>{
- assert.equal(midias.length,50);assert.equal(new Set(midias.map(m=>m.youtube)).size,50)
+test('os 23 pontos da Umbanda continuam, e os 44 das outras tradições têm canal e tradição',()=>{
+ assert.equal(midias.length,67);assert.equal(new Set(midias.map(m=>m.youtube)).size,67)
  assert.equal(midias.filter(m=>m.tradicao==='tradicao-umbanda').length,23)
  const total=g=>midias.filter(m=>m.grupo===g).length
- assert.deepEqual([total('Orixás'),total('Linhas e entidades'),total('Gira'),total('Cantos e toques'),total('Para ver e entender')],[11,10,2,16,11])
+ assert.deepEqual([total('Orixás'),total('Orixás no Candomblé'),total('Linhas e entidades'),total('Gira'),total('Cantos e toques'),total('Para ver e entender')],[11,17,10,2,16,11])
  const da=t=>midias.filter(m=>m.tradicao===t).length
  assert.deepEqual([da('tradicao-candomble-de-caboclo'),da('tradicao-cabula'),da('tradicao-babassue')],[3,2,1])
  assert.match(midias.find(m=>m.tradicao==='tradicao-babassue').titulo,/^Criação .*inspirada/)
  for(const m of midias){assert.match(m.youtube,/^[\w-]{11}$/);assert.ok(m.tema&&m.titulo&&m.canal&&ids.has(m.tradicao),m.titulo)}
+})
+test('cada um dos 17 orixás tem um vídeo de Candomblé, sem trocar o de Umbanda',()=>{
+ const novos=midias.filter(m=>m.grupo==='Orixás no Candomblé'),temas=novos.map(m=>m.tema)
+ assert.equal(new Set(temas).size,17)
+ for(const m of novos)assert.ok(['nacao-ketu','tradicao-candomble'].includes(m.tradicao),m.titulo)
+ for(const o of require('../perfis.js').orixas)assert.ok(temas.includes(o.nome),o.nome)
+ for(const m of midias.filter(m=>m.grupo==='Orixás'))assert.ok(temas.includes(m.tema)&&m.tradicao==='tradicao-umbanda',m.tema)
+})
+test('o nome da tradição de um vídeo diz quando é nação',()=>{
+ assert.deepEqual(['tradicao-umbanda','nacao-ketu','tradicao-candomble','voduns'].map(Catalogo.nomeDaTradicao),['Umbanda','Nação Ketu','Candomblé','Voduns'])
 })
 test('a página carrega o catálogo antes do código principal',()=>{
  assert.match(pagina,/src="tradicoes\.js[^"]*"><\/script><script src="catalogo\.js[^"]*"><\/script><script>\r?\n/)
