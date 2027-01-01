@@ -11,7 +11,7 @@ const tiposDeRelacao={'nacao-de':'Nação do','presente-em':'Também em','verten
 // Fontes que só o catálogo usa. As outras chaves estão em tradicoes.js.
 const fontes={
  caboclo8:['https://reginaldoprandi.fflch.usp.br/sites/reginaldoprandi.fflch.usp.br/files/inline-files/Candomble_de_caboclo_em_%20Sao_Paulo.pdf#page=8','USP · Reginaldo Prandi e outros, Candomblé de caboclo em São Paulo, p. 8'],
- terec17:['https://www.gpmina.ufma.br/wp-content/uploads/2017/03/Encantaria-de-Barba-Soeira.pdf#page=17','UFMA · Mundicarmo Ferretti, a ligação do Terecô com a cultura banto, p. 17']
+ terec17:['https://web.archive.org/web/20240720003519/https://www.gpmina.ufma.br/wp-content/uploads/2017/03/Encantaria-de-Barba-Soeira.pdf#page=17','UFMA · Mundicarmo Ferretti, a ligação do Terecô com a cultura banto, p. 17']
 }
 
 // regioes e matrizes: cada valor traz as chaves das fontes que o sustentam.

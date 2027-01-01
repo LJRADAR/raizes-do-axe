@@ -11,6 +11,6 @@ test('nenhum arquivo do guia fica sem código',()=>{
 })
 test('nenhuma fonte usa endereço que saiu do ar',()=>{
  const tudo=['index.html','perfis.js','linhas.js','estudo.js','tradicoes.js','catalogo.js'].map(n=>fs.readFileSync(path.join(__dirname,'..',n),'utf8')).join('\n')
- for(const morto of ['portal.iphan.gov.br','www.centroafrobogota.com','ppgla.uea.edu.br','www.cienciaecultura.ufba.br'])
+ for(const morto of ['portal.iphan.gov.br','www.centroafrobogota.com','ppgla.uea.edu.br','www.cienciaecultura.ufba.br','cmfolclore.ufma.br','www.gpmina.ufma.br','repositorio.ufpe.br/bitstream/123456789/56756'])
   assert.ok(!tudo.includes('"https://'+morto)&&!tudo.includes("'https://"+morto),morto)
 })
