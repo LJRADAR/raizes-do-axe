@@ -77,13 +77,14 @@ test('os filtros combinam região, origem e tipo',()=>{
 test('rascunho nunca sai do filtro',()=>{
  assert.deepEqual(filtrar({tipo:'tradicao'},[{...registros[0],situacao:'rascunho'}]),[])
 })
-test('os 23 pontos da Umbanda continuam, e os 44 das outras tradições têm canal e tradição',()=>{
- assert.equal(midias.length,67);assert.equal(new Set(midias.map(m=>m.youtube)).size,67)
+test('os 23 pontos da Umbanda continuam, e os 51 das outras tradições têm canal e tradição',()=>{
+ assert.equal(midias.length,74);assert.equal(new Set(midias.map(m=>m.youtube)).size,74)
  assert.equal(midias.filter(m=>m.tradicao==='tradicao-umbanda').length,23)
  const total=g=>midias.filter(m=>m.grupo===g).length
- assert.deepEqual([total('Orixás'),total('Orixás no Candomblé'),total('Linhas e entidades'),total('Gira'),total('Cantos e toques'),total('Para ver e entender')],[11,17,10,2,16,11])
+ assert.deepEqual([total('Orixás'),total('Orixás no Candomblé'),total('Linhas e entidades'),total('Gira'),total('Cantos e toques'),total('Para ver e entender')],[11,17,10,2,18,16])
  const da=t=>midias.filter(m=>m.tradicao===t).length
  assert.deepEqual([da('tradicao-candomble-de-caboclo'),da('tradicao-cabula'),da('tradicao-babassue')],[3,2,1])
+ assert.deepEqual([da('nacao-jeje'),da('voduns'),da('inquices'),da('nacao-angola')],[2,3,2,4])
  assert.match(midias.find(m=>m.tradicao==='tradicao-babassue').titulo,/^Criação .*inspirada/)
  for(const m of midias){assert.match(m.youtube,/^[\w-]{11}$/);assert.ok(m.tema&&m.titulo&&m.canal&&ids.has(m.tradicao),m.titulo)}
 })
