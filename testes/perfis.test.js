@@ -4,22 +4,22 @@ const {fontes,orixas,pombagiras,linhas}=require('../perfis.js')
 const pagina=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8')
 const entidades=[...pombagiras,...linhas],todos=[...orixas,...entidades]
 
-test('são 5 orixás, 6 Pombagiras e Exu Mirim, sem repetir o que já existe',()=>{
- assert.deepEqual([orixas.length,pombagiras.length,linhas.length],[5,6,1])
+test('são 5 orixás, 6 Pombagiras, Exu Mirim e Zé Pilintra, sem repetir o que já existe',()=>{
+ assert.deepEqual([orixas.length,pombagiras.length,linhas.length],[5,6,2])
  assert.equal(new Set(todos.map(p=>p.id)).size,todos.length)
  for(const p of todos)assert.ok(!pagina.includes("['"+p.nome+"','"+p.id+"'"),p.nome)
 })
-test('todo perfil tem 3 ou 4 capítulos, e todo capítulo tem fonte e texto',()=>{
+test('todo perfil tem de 3 a 5 capítulos, e todo capítulo tem fonte e texto',()=>{
  for(const p of todos){
-  assert.ok([3,4].includes(p.partes.length),p.nome)
+  assert.ok([3,4,5].includes(p.partes.length),p.nome)
   for(const [titulo,chave,...textos] of p.partes){
-   assert.ok(titulo&&fontes[chave],p.nome+' · '+titulo)
+   assert.ok(titulo&&[chave].flat().every(c=>fontes[c]),p.nome+' · '+titulo)
    assert.ok(textos.length>=2&&textos.every(t=>t.length>40),p.nome+' · '+titulo)
   }
  }
 })
 test('fontes são https, têm nome e são todas usadas',()=>{
- const usadas=new Set([...todos.flatMap(p=>p.partes.map(x=>x[1])),...orixas.flatMap(o=>o.capa)])
+ const usadas=new Set([...todos.flatMap(p=>p.partes.flatMap(x=>x[1])),...orixas.flatMap(o=>o.capa)])
  for(const [chave,[url,nome]] of Object.entries(fontes)){
   assert.equal(new URL(url).protocol,'https:');assert.ok(nome);assert.ok(usadas.has(chave),chave)
  }
@@ -31,4 +31,14 @@ test('os perfis relacionados existem',()=>{
 })
 test('o texto não contém marcação que quebre a página',()=>{
  for(const p of todos)assert.ok(!/[<>]/.test(JSON.stringify({...p,arte:''})),p.nome)
+})
+test('as páginas indicadas em veja existem',()=>{
+ const {paginas}=require('../tradicoes.js'),ids=new Set(paginas.map(p=>'#'+p.id))
+ for(const p of entidades)for(const [nome,destino] of p.veja||[])assert.ok(nome&&ids.has(destino),destino)
+})
+test('a página só com fontes novas mostra o dia em que elas foram abertas',()=>{
+ const {notaDaConferencia}=require('../catalogo.js'),ze=linhas.find(p=>p.id==='ze-pilintra')
+ const links=ze.partes.flatMap(x=>x[1]).map(c=>fontes[c][0])
+ assert.match(notaDaConferencia(links),/1 de janeiro de 2027/)
+ assert.match(notaDaConferencia([...links,'https://teses.usp.br/a.pdf']),/31 de dezembro de 2026/)
 })

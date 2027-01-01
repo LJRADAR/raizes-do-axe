@@ -399,7 +399,7 @@ partes:[
 ['Maria do Acais, de mulher a mestra',['assun3'],'Maria Eugênia Gonçalves Guimarães morou no Recife e se mudou para o Acais, em Alhandra, por volta de 1910. Sua fama correu longe. Gente de muitos lugares ia pedir sua ajuda.','Ela morreu em 1937. Hoje é chamada nos terreiros como mestra. O pesquisador Luiz Assunção acredita que foi essa fama entre o povo que manteve viva a sua memória.'],
 ['Zé Pilintra, mestre e malandro',['paes3','lima3'],'Conta-se que Zé Pilintra nasceu em Pernambuco. Na Jurema, ele é mestre. No Rio de Janeiro, ficou conhecido como o malandro da Lapa, de terno branco e chapéu.','É uma entidade que atravessa religiões. Na Umbanda, ele costuma ser visto com os malandros. Uma casa não precisa contar a história dele igual à outra.'],
 ['As cidades encantadas',['assun5','lima3'],'Os mestres moram em cidades encantadas. Na tradição do Acais, são sete: Vajucá, Junça, Catucá, Manacá, Angico, Aroeira e Jurema. No Recife, a lista de reinos é outra.','Por isso, a lista muda conforme a casa e a região. A mesa, com copos e taças de água, representa a cidade da Jurema dentro da casa.']],
-leia:[['Jurema Sagrada','#tradicao-jurema-sagrada'],['Catimbó','#tradicao-catimbo'],['Malandros','#entidade-malandros']]},
+leia:[['Jurema Sagrada','#tradicao-jurema-sagrada'],['Catimbó','#tradicao-catimbo'],['Zé Pilintra','#entidade-ze-pilintra'],['Malandros','#entidade-malandros']]},
 
 {id:'encantados',nome:'Encantados',dado:'Encantados',tema:'Maranhão e Amazônia',cor:'#80deea',
 resumo:'Seres que viveram na terra, desapareceram e foram morar na encantaria. De lá, vêm para dançar, aconselhar e curar.',

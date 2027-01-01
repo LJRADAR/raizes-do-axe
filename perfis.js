@@ -1,5 +1,5 @@
 // Perfis acrescentados ao guia. O index.html lê este arquivo e os junta aos demais.
-// Cada capítulo é [título, chave da fonte, ...parágrafos]. A página no link é a do PDF.
+// Cada capítulo é [título, chave da fonte ou lista de chaves, ...parágrafos]. A página no link é a do PDF.
 const Perfis=(()=>{
 const UEA='https://web.archive.org/web/20240719190155/http://ppgla.uea.edu.br/wp-content/uploads/2021/06/Do-Candomble-de-Queto-consideracoes-acerca-da-tradicao-Brasileira-das-culturas-Afro-Americanas.pdf#page='
 const MAE='https://mae.ufpr.br/docs/livros/catalogo_deusesquedancam_maeufpr.pdf#page='
@@ -10,6 +10,9 @@ const AFRO='https://www.redalyc.org/journal/770/77075112011/77075112011.pdf#page
 const METODISTA='https://repositorio.metodista.br/bitstreams/112a3081-4e56-4f90-b50a-b1a581baa051/download#page='
 const UFMG='https://repositorio.ufmg.br/server/api/core/bitstreams/a6bd7656-0d2f-4a08-9dd3-8893eeae63a2/content#page='
 const MIRIM='https://www.redalyc.org/pdf/188/18817109.pdf#page='
+const UFPB='https://repositorio.ufpb.br/jspui/bitstream/123456789/12208/1/Arquivototal.pdf#page='
+const UFPE='https://repositorio.ufpe.br/bitstream/123456789/56756/1/DISSERTA%c3%87%c3%83O%20Jo%c3%a3o%20Gabriel%20Louren%c3%a7o%20da%20Silva%20Santos.pdf#page='
+const UEL='https://repositorio.uel.br/bitstreams/f250b538-2a41-4cc0-a0ae-c15b1c1a2e6b/download#page='
 
 const fontes={
  uea75:[UEA+75,'UEA, cópia arquivada · Do Candomblé de Queto, sobre Logum Edé'],
@@ -56,7 +59,19 @@ const fontes={
  ref3:['https://www.redalyc.org/pdf/381/38129105005.pdf#page=3','Estudos Feministas · Mariana Leal de Barros, p. 510'],
  uem7:['https://periodicos.uem.br/ojs/index.php/RbhrAnpuh/article/download/30313/15902#page=7','UEM · Sulivan Charles Barros, p. 181'],
  mir11:[MIRIM+11,'Psicologia: Reflexão e Crítica · José Bairrão, p. 70'],
- mir12:[MIRIM+12,'Psicologia: Reflexão e Crítica · José Bairrão, p. 71']
+ mir12:[MIRIM+12,'Psicologia: Reflexão e Crítica · José Bairrão, p. 71'],
+ ufpb66:[UFPB+66,'UFPB · Luís Felipe Cardoso Mont’Mor, a mesa com dois Zés'],
+ ufpb78:[UFPB+78,'UFPB · Luís Felipe Cardoso Mont’Mor, a fala de outro Zé'],
+ ufpe58:[UFPE+58,'UFPE · João Gabriel Santos, o mestre das ervas'],
+ ufpe83:[UFPE+83,'UFPE · João Gabriel Santos, o primeiro Zé'],
+ ufpe84:[UFPE+84,'UFPE · João Gabriel Santos, os lugares de origem'],
+ ufpe86:[UFPE+86,'UFPE · João Gabriel Santos, a origem nordestina e a morte'],
+ uel76:[UEL+76,'UEL · Vanessa Caroline Mauro, o Zé Pilintra do sertão'],
+ uel92:[UEL+92,'UEL · Vanessa Caroline Mauro, a seriedade'],
+ uel98:[UEL+98,'UEL · Vanessa Caroline Mauro, a condução da casa'],
+ uel113:[UEL+113,'UEL · Vanessa Caroline Mauro, a cerveja e o cigarro'],
+ uel115:[UEL+115,'UEL · Vanessa Caroline Mauro, a vida contada pela entidade'],
+ ufac7:['https://periodicos.ufac.br/index.php/RFIR/article/download/3260/2239#page=7','UFAC · Rodrigo de Sousa da Silva, p. 139']
 }
 
 // leia: posição do orixá relacionado na lista do guia. capa: fontes do quadro inicial.
@@ -162,7 +177,17 @@ abre:'São crianças, mas não chegam com as brincadeiras dos Erês. Muitas cont
 partes:[
 ['Os que chegaram depois','mir12','Uma médium ouvida pelo pesquisador José Bairrão lembra que antes só se ouvia falar deles, como erês virados. Aos poucos começaram a aparecer em sua casa e, com o tempo, passaram a vir em toda gira de esquerda.','O artigo, publicado em 2004, descreve essa passagem. Uma figura antiga e rara do grupo dos Exus se tornava uma categoria cada vez mais presente.','A médium vê um sentido nisso. Para ela, conviver com esses espíritos ensina a lidar com a infância abandonada que está nas ruas de verdade.'],
 ['O que a rua deixou','uem7','Sulivan Charles Barros entrevistou Exus Mirins em Brasília, em 2003. Pela voz dos médiuns, eles falam de fome, de noites ao relento, de pancadas em casa e da polícia. A revolta atravessa as falas.','Um deles conta também o que faz hoje. Ajuda crianças que vivem na rua e as que se envolveram com drogas, além de famílias com filhos revoltados.','O pesquisador aproxima esses relatos dos depoimentos de meninos de rua reais. Ler as duas coisas juntas muda a pergunta. Em vez de por que são maus, o que fizeram com eles?'],
-['Quem os acolhe?','mir11','As casas não reagem da mesma forma. Uma mãe de santo se orgulha de nunca ter precisado deles e teme que façam, sem medir as consequências, tudo o que lhes pedirem.','Outra médium foi aconselhada a afastar o seu e recusou. Falava dele com carinho. Num terceiro terreiro, um Exu Mirim agradece ao chefe da casa a oportunidade de trabalhar.','O estudo compara essas hesitações às que a sociedade tem diante das crianças de rua. Incluir, ali, também dá trabalho.']]}
+['Quem os acolhe?','mir11','As casas não reagem da mesma forma. Uma mãe de santo se orgulha de nunca ter precisado deles e teme que façam, sem medir as consequências, tudo o que lhes pedirem.','Outra médium foi aconselhada a afastar o seu e recusou. Falava dele com carinho. Num terceiro terreiro, um Exu Mirim agradece ao chefe da casa a oportunidade de trabalhar.','O estudo compara essas hesitações às que a sociedade tem diante das crianças de rua. Incluir, ali, também dá trabalho.']]},
+{nome:'Zé Pilintra',id:'ze-pilintra',tema:'Mestre e malandro',cor:'#9adfb1',leia:'malandros',outros:'Zé Pelintra Seu Zé Mestre Zé Pilintra',
+veja:[['Mestres e mestras da Jurema','#mestres-da-jurema'],['Jurema Sagrada','#tradicao-jurema-sagrada']],
+arte:'M26 50Q60 66 94 50M40 54L45 26Q60 34 75 26L80 54M42 44Q60 52 78 44M58 94V72Q58 64 66 64Q74 64 74 72',
+abre:'Ele recebe um chapéu e uma bengala e fica de pé para trabalhar. Logo outro Zé chega, e os dois começam a se desafiar cantando.',
+partes:[
+['Uma mesa de Jurema',['ufpb66','ufpe58'],'A cena foi vista pelo pesquisador Luís Felipe Cardoso Mont’Mor, entre juremeiros da região de Alhandra, na Paraíba. Muita gente fez pedidos a Zé Pilintra naquele dia.','Na Jurema, ele é mestre, o espírito de alguém que viveu na terra e volta para ajudar. Juremeiros ouvidos em outra pesquisa, em Pernambuco, falam dele como conhecedor das ervas que curam.'],
+['De onde ele veio?',['ufpe84','ufpe86','uel115','ufac7'],'Recife, Alagoas, Caruaru, Alhandra. Cada relato dá um lugar. O pesquisador João Gabriel Santos comparou vários estudos e encontrou um ponto em comum: Zé Pilintra é nordestino, mesmo nas histórias em que vai morar no Rio de Janeiro.','A morte também muda. Há pontos em que Maria Navalha, sua companheira, o mata. Num terreiro de Foz do Iguaçu, no Paraná, a própria entidade contou outra história: era formado em direito e morreu ao cair de uma escada.','Um artigo da Universidade Federal do Acre ajuda a entender. Vários espíritos podem se apresentar com esse nome, cada um com a lembrança de sua vida. Uma história diferente não torna a outra falsa.'],
+['O terno branco e o chapéu de couro',['uel76','ufac7'],'Terno branco, gravata vermelha e chapéu formam a imagem mais conhecida, a do malandro da Lapa. Mas um filho de santo ouvido em Foz do Iguaçu lembra de outro Zé Pilintra, visto em Santa Catarina. Esse vinha do sertão, com roupa de couro e chapéu de boiadeiro.','Na Umbanda, ele pode vir entre os malandros, os Exus ou os pretos-velhos. Depende da casa.'],
+['O malandro que fala em caridade',['uel92','uel98','uel113'],'No terreiro de Foz do Iguaçu, ele brinca, dá conselhos e ajuda a dirigir a casa. Uma filha de santo conta que o que a convenceu foi a seriedade: ele avisou que não estava ali para tirar dinheiro de ninguém.','A cerveja e o cigarro fazem parte do rito naquela casa. O próprio Zé Pilintra critica o exagero e usa a vida que levou como exemplo do que não fazer.'],
+['Ele ainda vem?',['ufpe83','ufpb78'],'Alguns juremeiros dizem que o primeiro Zé Pilintra já evoluiu e não volta mais. Em outras casas, ele continua chegando, conversando e atendendo.','As duas respostas vêm de gente da religião. Para saber qual vale num lugar, pergunte a quem cuida dele.']]}
 ]
 return {fontes,orixas,pombagiras,linhas}
 })()

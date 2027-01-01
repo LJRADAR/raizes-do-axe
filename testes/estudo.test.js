@@ -18,7 +18,7 @@ test('nenhuma palavra do glossário se repete entre o estudo.js e a página',()=
  for(const [palavra] of glossario)assert.ok(!linha.includes("'"+palavra+"':"),palavra)
 })
 test('perfil de Marabô e fontes usam o nome completo do autor e a tradição da casa',()=>{
- assert.match(pagina,/entityTradition=\{'exu-marabo':'Quimbanda'\}/)
+ assert.match(pagina,/entityTradition=\{'exu-marabo':'Quimbanda'/)
  const textos=pagina+JSON.stringify(Tradicoes.fontes)
  assert.ok(!/Martins Toledo(?! Guidotti)|João Victor Guidotti/.test(textos))
 })
