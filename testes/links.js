@@ -1,11 +1,11 @@
 // Abre cada fonte do guia e lista as que não responderam. Não muda nenhum arquivo.
 // Rodar: node testes/links.js
-const fs=require('node:fs'),path=require('node:path')
+const fs=require('node:fs'),path=require('node:path'),net=require('node:net')
 const raiz=path.join(__dirname,'..')
 const DADOS=['tradicoes','estudo','perfis','catalogo']
 // Não são fontes: o próprio guia, o WhatsApp do Disque 100, os vídeos e um endereço técnico.
 const FORA=new Set(['ljradar.github.io','wa.me','www.youtube.com','www.youtube-nocookie.com','www.w3.org'])
-const LIMITE=20000,PAUSA=8000
+const LIMITE=20000,PAUSA=8000,JUNTOS=12
 const AGENTE='Mozilla/5.0 (compatible; conferencia-de-links)'
 // 468 é a resposta do repositório da UFBA a programas.
 const RECUSAS=new Set([401,403,405,406,429,468])
@@ -42,25 +42,30 @@ async function conferir(url,buscar=fetch,pausa=PAUSA){
  await new Promise(ok=>setTimeout(ok,pausa))
  return {url,...avaliar(await abrir(url,buscar))}
 }
-// Sites diferentes ao mesmo tempo; no mesmo site, um endereço por vez.
+// Até JUNTOS sites ao mesmo tempo; no mesmo site, um endereço por vez.
 async function conferirTodos(lista,buscar,pausa){
  const sites=[...new Set(lista.map(u=>new URL(u).host))]
- const grupos=await Promise.all(sites.map(async site=>{
-  const feitos=[]
-  for(const u of lista.filter(x=>new URL(x).host===site))feitos.push(await conferir(u,buscar,pausa))
-  return feitos
- }))
- return grupos.flat()
+ const feitos=[]
+ const fila=async()=>{
+  for(let site=sites.shift();site;site=sites.shift())
+   for(const u of lista.filter(x=>new URL(x).host===site))feitos.push(await conferir(u,buscar,pausa))
+ }
+ await Promise.all(Array.from({length:JUNTOS},fila))
+ return feitos.sort((a,b)=>a.url<b.url?-1:1)
 }
+// Quando quase tudo falha, o problema é da conferência ou da rede, não das fontes.
+const suspeita=resultados=>resultados.filter(r=>r.grupo==='falhou').length>resultados.length/3
 function relatorio(resultados){
  const parte=(titulo,grupo)=>{
   const itens=resultados.filter(r=>r.grupo===grupo)
   return itens.length?['','## '+titulo+' ('+itens.length+')','',...itens.map(r=>'- '+r.url+' — '+r.motivo)]:[]
  }
  const abriram=resultados.filter(r=>r.grupo==='abriu').length
- return ['# Links das fontes','',abriram+' de '+resultados.length+' abriram.',...parte('Não abriram','falhou'),...parte('Conferir à mão','duvida'),''].join('\n')
+ return ['# Links das fontes','',abriram+' de '+resultados.length+' abriram.',...(suspeita(resultados)?['','**Falhas demais. O problema deve ser da conferência ou da rede, e não das fontes. Rodar de novo.**']:[]),...parte('Não abriram','falhou'),...parte('Conferir à mão','duvida'),''].join('\n')
 }
 async function principal(){
+ // O padrão do Node é 250 ms por tentativa, pouco para sites distantes.
+ net.setDefaultAutoSelectFamilyAttemptTimeout(5000)
  const resultados=await conferirTodos(doGuia()),texto=relatorio(resultados)
  console.log(texto)
  if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,texto)

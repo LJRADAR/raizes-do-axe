@@ -30,3 +30,15 @@ test('o relatório separa o que não abriu do que precisa ser conferido à mão'
  assert.match(texto,/## Não abriram \(1\)\n\n- https:\/\/a\.org\/2/)
  assert.match(texto,/## Conferir à mão \(1\)\n\n- https:\/\/b\.org\//)
 })
+test('abre no máximo 12 sites ao mesmo tempo e não repete nem pula nenhum',async()=>{
+ let agora=0,maximo=0
+ const lista=Array.from({length:40},(_,k)=>'https://s'+k+'.org/')
+ const feitos=await conferirTodos(lista,async()=>{maximo=Math.max(maximo,++agora);await new Promise(ok=>setTimeout(ok,2));agora--;return {status:200}},0)
+ assert.equal(maximo,12)
+ assert.deepEqual(feitos.map(r=>r.url),[...lista].sort())
+})
+test('quando falha demais, o relatório avisa que a culpa deve ser da conferência',()=>{
+ const caso=falhas=>relatorio(Array.from({length:9},(_,k)=>({url:'https://a.org/'+k,grupo:k<falhas?'falhou':'abriu',motivo:''})))
+ assert.match(caso(4),/Falhas demais/)
+ assert.doesNotMatch(caso(3),/Falhas demais/)
+})

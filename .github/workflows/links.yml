@@ -16,3 +16,6 @@ jobs:
         with:
           persist-credentials: false
       - run: node testes/links.js
+        env:
+          # Um site fora do ar não pode segurar a busca do endereço dos outros.
+          UV_THREADPOOL_SIZE: 32
