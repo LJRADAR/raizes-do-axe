@@ -11,7 +11,7 @@ const METODISTA='https://repositorio.metodista.br/bitstreams/112a3081-4e56-4f90-
 const UFMG='https://repositorio.ufmg.br/server/api/core/bitstreams/a6bd7656-0d2f-4a08-9dd3-8893eeae63a2/content#page='
 const MIRIM='https://www.redalyc.org/pdf/188/18817109.pdf#page='
 const UFPB='https://repositorio.ufpb.br/jspui/bitstream/123456789/12208/1/Arquivototal.pdf#page='
-const UFPE='https://repositorio.ufpe.br/bitstream/123456789/56756/1/DISSERTA%c3%87%c3%83O%20Jo%c3%a3o%20Gabriel%20Louren%c3%a7o%20da%20Silva%20Santos.pdf#page='
+const UFPE='https://web.archive.org/web/20261030033908/https://repositorio.ufpe.br/bitstream/123456789/56756/1/DISSERTA%c3%87%c3%83O%20Jo%c3%a3o%20Gabriel%20Louren%c3%a7o%20da%20Silva%20Santos.pdf#page='
 const UFRJ='https://pantheon.ufrj.br/bitstream/11422/29713/1/GLSilva.pdf#page='
 const TEMPO='https://www2.historia.uff.br/tempo/wp-content/uploads/2024/11/artg6-5.pdf#page='
 const BARRETO='https://www.teses.usp.br/teses/disponiveis/8/8134/tde-18042022-121557/publico/2021_MarcusViniciusRiosBarreto_VCorr.pdf#page='
