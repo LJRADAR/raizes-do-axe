@@ -33,7 +33,16 @@ const LIMA='https://fundaj.emnuvens.com.br/CAD/article/download/1338/1058/1402#p
 const ASSUNCAO='https://cajapio.ufma.br/index.php/rpcsoc/article/download/2873/2692/14772#page='
 const TOURO='https://rlec.pt/index.php/rlec/article/download/1726/1712/1860#page='
 
+const AHLERT='https://www.redalyc.org/pdf/3723/372346340003.pdf#page='
+const MORADA='https://periodicos.unb.br/index.php/anuarioantropologico/article/download/54506/40421/187806#page='
+const PUREZA='https://periodicos.sbu.unicamp.br/ojs/index.php/csr/article/download/8669436/28738/124630#page='
+
 const fontes={
+ ahlert4:[AHLERT+4,'Etnográfica · Martina Ahlert, p. 276'],
+ ahlert8:[AHLERT+8,'Etnográfica · Martina Ahlert, p. 280'],
+ morada10:[MORADA+10,'Anuário Antropológico · Martina Ahlert e outros, p. 179'],
+ pureza4:[PUREZA+4,'Ciências Sociais e Religião · Mundicarmo Ferretti, p. 78'],
+ pureza5:[PUREZA+5,'Ciências Sociais e Religião · Mundicarmo Ferretti, p. 79'],
  prandi3:[PRANDI+3,'USP · Reginaldo Prandi, Deuses africanos no Brasil, p. 3'],
  prandi6:[PRANDI+6,'USP · Reginaldo Prandi, Deuses africanos no Brasil, p. 6'],
  prandi7:[PRANDI+7,'USP · Reginaldo Prandi, Deuses africanos no Brasil, p. 7'],
@@ -252,7 +261,9 @@ partes:[
 ['Uma noite em Santo Antônio',['terec59'],'O pesquisador Octávio da Costa Eduardo esteve no povoado entre 1943 e 1944. Os encontros aconteciam a cada um ou dois meses, num sábado, da noite até o amanhecer.','Dançava-se em volta do poste central do salão. Tocavam um tambor de cano longo, berimbaus e maracás. Os cantos misturavam o português com palavras africanas.'],
 ['Os encantados',['terec61'],'Em Santo Antônio, os encantados eram vistos como enviados de Santa Bárbara e de outros chefes. Podiam curar, proteger a colheita, ajudar num parto e achar o que se perdeu.','Santa Bárbara, chamada também de Barba Soeira, é a patrona do Terecô. Averequete, vodum ligado a São Benedito, costuma ser chamado na abertura do toque.'],
 ['Quem é Légua Bogi',['terec105'],'Légua Bogi Buá, também escrito Boji Buá, é o chefe da linha da mata de Codó. Contam que entrava na cidade montado ao contrário num burro, provocando os brancos e quem tinha dinheiro.','Sobre a origem dele, há mais de uma resposta. Para Dona Antoninha, mãe de santo de Codó, era um preto-velho angolano. Para Dona Deni, da Casa das Minas, é um vodum cambinda. O pai de santo Jorge Itaci via nele a união de dois voduns jejes, Legba e Polibogi.'],
-['Mais do que a fama',['terec16'],'Em 1994, um programa de televisão chamou Codó de capital da magia negra. Entidades negras de São Luís protestaram contra essa imagem.','Ferretti responde com o que viu em campo: o Terecô é uma religião, com tradição própria. Ele também chegou a outros lugares, pela linha da Mata de Codó, presente em terreiros de Mina, Umbanda e Jurema.']],
+['Mais do que a fama',['terec16'],'Em 1994, um programa de televisão chamou Codó de capital da magia negra. Entidades negras de São Luís protestaram contra essa imagem.','Ferretti responde com o que viu em campo: o Terecô é uma religião, com tradição própria. Ele também chegou a outros lugares, pela linha da Mata de Codó, presente em terreiros de Mina, Umbanda e Jurema.'],
+['Uma família com mais de quinhentos',['ahlert4','morada10'],'A antropóloga Martina Ahlert viveu em Codó por cerca de um ano, entre 2010 e 2011. Ela conta que a família de Seu Légua tem mais de quinhentos encantados, entre filhos, netos e irmãos.','Uma das histórias diz que ele passou por Trinidad antes de chegar ao Maranhão. Em Codó, acolheu também quem não era do seu sangue. Quem foi recebido por ele já é um Légua.'],
+['A tenda de Dona Luiza',['ahlert8'],'Dona Luiza quebrou coco babaçu, vendeu laranja, costurou e criou três filhos. Também se tornou mãe de santo. Sua tenda de Terecô ficava ao lado da cozinha de casa.','O espaço começou humilde e cresceu aos poucos, com a ajuda de filhos de santo, parentes, visitantes e, como ela conta, dos próprios encantados.']],
 leia:[['Encantados','#encantados'],['Tambor de Mina','#tradicao-tambor-de-mina'],['Babassuê','#tradicao-babassue']]},
 
 {id:'tradicao-babassue',nome:'Babassuê',dado:'Babassuê',tema:'Belém, Pará',cor:'#ffb36b',
@@ -376,7 +387,9 @@ partes:[
 ['Uma família real',['voduns5','voduns6'],'Na Casa das Minas, os voduns se organizam em famílias. A família de Davice reúne a realeza de Abomé, no antigo Daomé, atual Benim. Zomadônu, um de seus chefes, é o dono da casa.','Nochê Naê é a mais velha, a mãe ancestral do clã. Doçu é um jovem cavaleiro, poeta e boêmio. Contam que ele recusou a coroa do pai, e o irmão Bedigá a aceitou.'],
 ['Terra, raio e astros',['voduns7'],'A família de Dambirá cuida da terra, das doenças e das curas. Acóssi conhece o remédio para todos os males e adoeceu de tanto tratar dos outros.','Na família de Quevioçô, Sobô é o raio e o trovão, e Badé é o corisco. Lissá representa o sol. Abé é uma estrela que caiu nas águas do mar.'],
 ['Os jovens que abrem caminho',['voduns5','voduns8'],'Os toquéns são voduns jovens, de uns quinze anos. Vêm na frente e chamam os mais velhos. Averequete é um deles.','Havia também as tobóssis, princesas meninas. Cada uma vinha numa só pessoa e partia para sempre quando ela morria. Elas não vêm mais à Casa das Minas, porque parte da iniciação se perdeu.'],
-['Vodum não é orixá com outro nome',['voduns8'],'Há parentescos. O estudo aproxima Badé de Xangô e Abé de Iemanjá. Mas cada vodum tem família, história e jeito próprios.','As casas também não pensam igual. Legba não tem culto organizado na Casa das Minas, mas ocupa lugar importante em outros terreiros de São Luís.']],
+['Vodum não é orixá com outro nome',['voduns8'],'Há parentescos. O estudo aproxima Badé de Xangô e Abé de Iemanjá. Mas cada vodum tem família, história e jeito próprios.','As casas também não pensam igual. Legba não tem culto organizado na Casa das Minas, mas ocupa lugar importante em outros terreiros de São Luís.'],
+['Uma visita entre casas',['pureza5'],'Em janeiro, a Casa das Minas festejava São Sebastião com uma obrigação para Acóssi. Na terceira noite de toque, os voduns costumavam sair pela rua para visitar os da Casa de Nagô.','Quem conta é a pesquisadora Mundicarmo Ferretti, num estudo de 2001. Antes do fim do toque, havia ainda uma homenagem a um terreiro cambinda de Codó que já não existia.'],
+['Duas casas de mulheres',['pureza4'],'A Casa das Minas e a Casa de Nagô sempre foram chefiadas por mulheres, e nenhuma das duas admitia homens na roda dos voduns. A chegada das divindades era discreta. Na Casa de Nagô, podia passar despercebida até para um observador atento.','Entre 1914 e 1954, Mãe Andresa Maria chefiou a Casa das Minas. Gente de outros terreiros e de outras cidades ia até ela em busca de orientação.']],
 leia:[['Tambor de Mina','#tradicao-tambor-de-mina'],['Nações do Candomblé','#nacoes'],['Encantados','#encantados']]},
 
 {id:'inquices',nome:'Inquices',dado:'Inquices',tema:'Candomblé de nação Angola e Congo',cor:'#9ccc65',
