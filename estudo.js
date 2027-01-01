@@ -129,6 +129,44 @@ partes:[
 const embaralhar=(lista,sorte=Math.random)=>lista.map(x=>[sorte(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])
 // Sorteia uma rodada. Cada pergunta sai com as opções misturadas.
 const rodada=(quantas,sorte=Math.random)=>embaralhar(perguntas,sorte).slice(0,quantas).map(([pergunta,certa,b,c,explica,ler])=>({pergunta,certa,opcoes:embaralhar([certa,b,c],sorte),explica,ler}))
-return {glossario,perguntas,racismo,rodada}
+// Primeira visita: cinco leituras curtas para quem nunca teve contato.
+// partes: [título, [parágrafos ou lista], [[texto, endereço ou número da aba do guia]], [chave da fonte em tradicoes.js ou [nome, endereço]]]
+const CORREIO='https://www.correio24horas.com.br/salvador/de-trajes-a-servicos-saiba-quais-sao-as-regras-para-frequentar-um-terreiro-0825'
+const visita={
+titulo:'Primeira visita',
+abre:'Nunca teve contato? Comece por aqui. Cinco leituras curtas.',
+conferido:'1 de janeiro de 2027',
+partes:[
+['São várias religiões',[
+'Povos africanos diferentes foram trazidos à força para o Brasil. Aqui, recriaram suas formas de crer, e muitas vezes elas se encontraram com saberes indígenas e com o catolicismo popular.',
+'Por isso não existe uma religião afro-brasileira só. Há o Candomblé, a Umbanda, o Batuque no Rio Grande do Sul, o Tambor de Mina no Maranhão, a Jurema Sagrada no Nordeste e outras. Dentro de cada uma, as casas também têm seu próprio jeito.'],
+[['Ver todas as tradições',0]],['mafro10','mafro12','oro4','voduns3','jurema1']],
+['Candomblé e Umbanda',[
+'As duas têm terreiros, cantos e uma vida em comunidade. E as duas podem cultuar orixás.',
+'No Candomblé, as casas seguem nações, como Ketu, Jeje e Angola, com línguas e cantos próprios. O aprendizado vem aos poucos, com a iniciação e a convivência.',
+'A Umbanda se formou no Brasil e reúne heranças africanas, indígenas, católicas e espíritas. Os cantos costumam ser em português. Nas giras, guias como caboclos e pretos-velhos conversam com as pessoas e dão orientação.',
+'Uma não é melhor nem mais verdadeira que a outra.'],
+[['Candomblé','#tradicao-candomble'],['Umbanda','#tradicao-umbanda'],['Nações do Candomblé','#nacoes']],['prandi3','prandi7','oro4',['Correio · Regras para frequentar um terreiro',CORREIO]]],
+['Orixás e entidades',[
+'Orixás são divindades de origem iorubá, como Oxum, Ogum e Iemanjá. Em casas de outras tradições, as divindades podem ser voduns ou inquices.',
+'Entidades são espíritos que trabalham nos terreiros, como caboclos, pretos-velhos, boiadeiros e marinheiros. Muitas têm nome e uma história de vida para contar.',
+'Um nome pode aparecer nos dois lados. Exu é um orixá, e também é como se chamam várias entidades da Umbanda e da Quimbanda. Não são a mesma coisa, e nenhum deles é o diabo.'],
+[['Ver os orixás',3],['Ver as entidades',4],['Exu, o orixá','#orixa-exu'],['Exus, as entidades','#entidade-exus'],['Voduns','#voduns'],['Inquices','#inquices']],['prandi3','prandi7','mafro12']],
+['Antes de visitar um terreiro',[
+'O terreiro é um lugar sagrado. Chegue com o respeito que teria em qualquer templo.',
+['<b>Antes de ir:</b> confirme o dia e pergunte se a atividade é aberta a visitantes.',
+'<b>Roupa:</b> evite peças muito curtas. Muitas casas preferem branco ou roupa clara. Na dúvida, pergunte.',
+'<b>Ao chegar:</b> diga que é sua primeira vez e pergunte onde ficar.',
+'<b>Celular:</b> deixe no silencioso. Só fotografe ou grave se a casa permitir.',
+'<b>Durante:</b> não entre onde não foi chamado. Algumas coisas são reservadas, e a resposta pode ser “isso não se conta”.'],
+'Cada casa tem suas regras. A palavra de quem cuida dela vale mais que esta lista.'],
+[],[['Correio · Regras para frequentar um terreiro, 21 de agosto de 2025',CORREIO]]],
+['Respeito também é lei',[
+'Terreiros são invadidos, e pessoas são ofendidas por causa da sua fé. Quando o alvo são as religiões de matriz africana, isso se chama racismo religioso.',
+'A Constituição protege a liberdade de crença e os locais de culto. Discriminar alguém por causa da religião é crime.',
+'Se acontecer agora, ligue 190. Para denunciar, ligue 100, de graça, a qualquer hora. Quem presenciou também pode denunciar.'],
+[['Racismo religioso: entenda e saiba como denunciar',RACISMO]],
+[['Ministério da Igualdade Racial · Guia de denúncias',GUIA],['Constituição · artigo 5º, inciso VI',PLANALTO+'constituicao/constituicao.htm'],['Lei 7.716/1989 · artigo 20',PLANALTO+'leis/l7716.htm']]]]}
+return {glossario,perguntas,racismo,visita,rodada}
 })()
 if(typeof module!=='undefined')module.exports=Estudo
